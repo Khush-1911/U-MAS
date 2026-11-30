@@ -117,6 +117,8 @@ urlpatterns = [
     path('send_student_notification', HodViews.send_student_notification,name="send_student_notification"),
     path('send_staff_notification', HodViews.send_staff_notification,name="send_staff_notification"),
     path('send_bulk_notification', HodViews.send_bulk_notification, name="send_bulk_notification"),
+    path('superuser_manage_students', SuperuserViews.superuser_manage_students, name='superuser_manage_students'
+),
 
                   #     Staff URL Path
 

@@ -109,3 +109,16 @@ def superuser_profile_save(request):
     except Exception as e:
         messages.error(request, f"Failed to Update Profile: {str(e)}")
     return HttpResponseRedirect(reverse("superuser_profile"))
+
+def superuser_manage_students(request):
+    institution = request.user.institution
+
+    students = Students.objects.filter(
+        admin__institution=institution
+    ).select_related('admin')
+
+    return render(
+        request,
+        "superuser_template/manage_students.html",
+        {"students": students}
+    )
