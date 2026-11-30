@@ -830,6 +830,14 @@ def admin_send_notification(request):
     students = Students.objects.select_related("admin", "class_id__department").order_by("admin__first_name", "admin__last_name", "id")
     hods = HOD.objects.select_related("admin", "department").order_by("admin__first_name", "admin__last_name", "id")
     departments = Department.objects.order_by("department_name")
+
+    institution = getattr(request.user, "institution", None)
+    if institution and str(getattr(request.user, "user_type", "")) not in {"1", "4"}:
+        staffs = staffs.filter(admin__institution=institution)
+        students = students.filter(admin__institution=institution)
+        hods = hods.filter(admin__institution=institution)
+        departments = departments.filter(institution=institution)
+
     admin_to_staff = {staff.admin_id: staff.id for staff in staffs}
     staff_department_map = {staff.id: [] for staff in staffs}
     for staff_admin_id, department_id in Subjects.objects.values_list("staff_id", "class_id__department_id").distinct():
@@ -912,6 +920,12 @@ def send_bulk_notification(request):
             return HttpResponseRedirect(reverse("admin_send_notification"))
         student_qs = department_students.filter(id__in=selected_student_ids)
 
+    institution = getattr(request.user, "institution", None)
+    if institution and str(getattr(request.user, "user_type", "")) not in {"1", "4"}:
+        staff_qs = staff_qs.filter(admin__institution=institution)
+        student_qs = student_qs.filter(admin__institution=institution)
+        hod_qs = hod_qs.filter(admin__institution=institution)
+
     staff_recipients = list(staff_qs)
     student_recipients = list(student_qs)
     hod_recipients = list(hod_qs)
@@ -922,6 +936,12 @@ def send_bulk_notification(request):
 
     if staff_recipients:
         create_staff_notifications(
+            staff_recipients,
+            sender_name=sender_name,
+            title=title,
+            message=message,
+        )
+        send_staff_notification_emails(
             staff_recipients,
             sender_name=sender_name,
             title=title,
@@ -986,10 +1006,19 @@ def send_student_notification(request):
         "to":token
     }
     headers={"Content-Type":"application/json","Authorization":"key=SERVER_KEY_HERE"}
-    data=requests.post(url,data=json.dumps(body),headers=headers)
+    try:
+        data=requests.post(url,data=json.dumps(body),headers=headers,timeout=5)
+        print(data.text)
+    except Exception:
+        pass
     notification=NotificationStudent(student_id=student,sender_name=sender_name,title=title,message=message)
     notification.save()
-    print(data.text)
+    send_student_notification_emails(
+        [student],
+        sender_name=sender_name,
+        title=title,
+        message=message,
+    )
     return HttpResponse("True")
 
 def send_staff_notification(request):
@@ -1010,8 +1039,17 @@ def send_staff_notification(request):
         "to":token
     }
     headers={"Content-Type":"application/json","Authorization":"key=SERVER_KEY_HERE"}
-    data=requests.post(url,data=json.dumps(body),headers=headers)
+    try:
+        data=requests.post(url,data=json.dumps(body),headers=headers,timeout=5)
+        print(data.text)
+    except Exception:
+        pass
     notification=NotificationStaffs(staff_id=staff,sender_name=sender_name,title=title,message=message)
     notification.save()
-    print(data.text)
+    send_staff_notification_emails(
+        [staff],
+        sender_name=sender_name,
+        title=title,
+        message=message,
+    )
     return HttpResponse("True")

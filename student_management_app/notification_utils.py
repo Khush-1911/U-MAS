@@ -1,18 +1,51 @@
+import logging
+from typing import Iterable, List, Optional, Sequence, Union
+
 from django.conf import settings
 from django.core.mail import send_mail
 
+from student_management_app.brevo_service import (
+    get_brevo_sender,
+    render_notification_email_html,
+)
 from student_management_app.models import (
+    CustomUser,
+    HOD,
     NotificationHOD,
     NotificationStaffs,
     NotificationStudent,
+    Staffs,
+    Students,
 )
 
+logger = logging.getLogger(__name__)
 
-def _send_notification_emails(recipients, *, sender_name, title, message):
-    if not recipients:
+
+def _send_notification_emails(
+    recipients: Sequence[str],
+    *,
+    sender_name: str,
+    title: str,
+    message: str,
+    fail_silently: bool = True,
+) -> int:
+    """
+    Send formatted campus notice / notification email to a list of email addresses.
+    Routes through BrevoEmailBackend (or active Django EMAIL_BACKEND).
+    """
+    cleaned_recipients = [r.strip() for r in recipients if r and r.strip()]
+    if not cleaned_recipients:
         return 0
 
-    from_email = getattr(settings, "DEFAULT_FROM_EMAIL", None) or "no-reply@u-mas.local"
+    brevo_sender = get_brevo_sender()
+    sender_display = brevo_sender.get("name") or "U-MAS University"
+    sender_email = brevo_sender.get("email") or getattr(settings, "DEFAULT_FROM_EMAIL", "no-reply@u-mas.local")
+
+    if "<" in sender_email:
+        from_email = sender_email
+    else:
+        from_email = f"{sender_display} <{sender_email}>"
+
     email_body = "\n\n".join(
         [
             f"Sent by {sender_name}",
@@ -21,13 +54,31 @@ def _send_notification_emails(recipients, *, sender_name, title, message):
             "This notification is also available in the U-MAS app.",
         ]
     )
-    return send_mail(
-        subject=title,
-        message=email_body,
-        from_email=from_email,
-        recipient_list=recipients,
-        fail_silently=False,
+
+    html_body = render_notification_email_html(
+        title=title,
+        sender_name=sender_name,
+        message=message,
     )
+
+    try:
+        return send_mail(
+            subject=title,
+            message=email_body,
+            html_message=html_body,
+            from_email=from_email,
+            recipient_list=list(cleaned_recipients),
+            fail_silently=False,
+        )
+    except Exception as exc:
+        logger.error(
+            "Failed to send notification email to %s: %s",
+            cleaned_recipients,
+            exc,
+        )
+        if not fail_silently:
+            raise
+        return 0
 
 
 def create_student_notifications(students, *, sender_name, title, message):
@@ -45,7 +96,7 @@ def create_student_notifications(students, *, sender_name, title, message):
     return len(notifications)
 
 
-def send_student_notification_emails(students, *, sender_name, title, message):
+def send_student_notification_emails(students, *, sender_name, title, message, fail_silently=True):
     recipients = []
     for student in students:
         email = (
@@ -57,7 +108,11 @@ def send_student_notification_emails(students, *, sender_name, title, message):
             recipients.append(email)
 
     return _send_notification_emails(
-        recipients, sender_name=sender_name, title=title, message=message
+        recipients,
+        sender_name=sender_name,
+        title=title,
+        message=message,
+        fail_silently=fail_silently,
     )
 
 
@@ -76,7 +131,7 @@ def create_staff_notifications(staffs, *, sender_name, title, message):
     return len(notifications)
 
 
-def send_staff_notification_emails(staffs, *, sender_name, title, message):
+def send_staff_notification_emails(staffs, *, sender_name, title, message, fail_silently=True):
     recipients = []
     for staff in staffs:
         email = (
@@ -88,7 +143,11 @@ def send_staff_notification_emails(staffs, *, sender_name, title, message):
             recipients.append(email)
 
     return _send_notification_emails(
-        recipients, sender_name=sender_name, title=title, message=message
+        recipients,
+        sender_name=sender_name,
+        title=title,
+        message=message,
+        fail_silently=fail_silently,
     )
 
 
@@ -107,7 +166,7 @@ def create_hod_notifications(hods, *, sender_name, title, message):
     return len(notifications)
 
 
-def send_hod_notification_emails(hods, *, sender_name, title, message):
+def send_hod_notification_emails(hods, *, sender_name, title, message, fail_silently=True):
     recipients = []
     for hod in hods:
         email = (
@@ -119,5 +178,30 @@ def send_hod_notification_emails(hods, *, sender_name, title, message):
             recipients.append(email)
 
     return _send_notification_emails(
-        recipients, sender_name=sender_name, title=title, message=message
+        recipients,
+        sender_name=sender_name,
+        title=title,
+        message=message,
+        fail_silently=fail_silently,
+    )
+
+
+def send_user_notification_emails(users: Iterable[CustomUser], *, sender_name: str, title: str, message: str, fail_silently: bool = True) -> int:
+    """Send notification email directly to CustomUser instances."""
+    recipients = []
+    for user in users:
+        email = (
+            getattr(user, "notification_email", "")
+            or getattr(user, "email", "")
+            or ""
+        ).strip()
+        if email:
+            recipients.append(email)
+
+    return _send_notification_emails(
+        recipients,
+        sender_name=sender_name,
+        title=title,
+        message=message,
+        fail_silently=fail_silently,
     )

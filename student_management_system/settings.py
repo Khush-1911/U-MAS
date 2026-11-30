@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 import os
 import dj_database_url
 from dotenv import load_dotenv
+from decouple import config
 
 # Load .env file if it exists
 load_dotenv()
@@ -163,10 +164,17 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-EMAIL_BACKEND = os.getenv(
-    "EMAIL_BACKEND",
-    "django.core.mail.backends.filebased.EmailBackend",
+# Sendinblue (Brevo) settings
+BREVO_API_KEY = config("BREVO_API_KEY", default="")
+BREVO_SENDER_EMAIL = config("BREVO_SENDER_EMAIL", default="umas.notitification@gmail.com")
+BREVO_SENDER_NAME = config("BREVO_SENDER_NAME", default="U-MAS University")
+
+DEFAULT_EMAIL_BACKEND = (
+    "student_management_app.brevo_backend.BrevoEmailBackend"
+    if BREVO_API_KEY
+    else "django.core.mail.backends.filebased.EmailBackend"
 )
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", DEFAULT_EMAIL_BACKEND)
 
 if EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
     EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp-relay.brevo.com")
@@ -175,21 +183,21 @@ if EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
     EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
     EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
     EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "False").lower() == "true"
-    DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
+    DEFAULT_FROM_EMAIL = os.getenv(
+        "DEFAULT_FROM_EMAIL",
+        f"{BREVO_SENDER_NAME} <{BREVO_SENDER_EMAIL}>" if BREVO_SENDER_EMAIL else EMAIL_HOST_USER,
+    )
+elif EMAIL_BACKEND == "student_management_app.brevo_backend.BrevoEmailBackend":
+    DEFAULT_FROM_EMAIL = os.getenv(
+        "DEFAULT_FROM_EMAIL",
+        f"{BREVO_SENDER_NAME} <{BREVO_SENDER_EMAIL}>" if BREVO_SENDER_EMAIL else "umas.notitification@gmail.com",
+    )
 else:
     EMAIL_FILE_PATH = os.path.join(BASE_DIR, "sent_mails")
     DEFAULT_FROM_EMAIL = os.getenv(
         "DEFAULT_FROM_EMAIL",
-        "U-MAS <no-reply@localhost>",
+        f"{BREVO_SENDER_NAME} <{BREVO_SENDER_EMAIL}>" if BREVO_SENDER_EMAIL else "U-MAS <no-reply@localhost>",
     )
-
-# EMAIL_HOST="smtp.gmail.com"
-# EMAIl_PORT=587
-# EMAIL_HOST_USER="GMAIL_EMAIL"
-# EMAIL_HOST_PASSWORD="GMAIL PASSWORD"
-# EMAIL_USE_TLS=True
-# DEFAULT_FROM_EMAIL="Student management System <GMAIl_EMAIL>"
-#
 
 #Enable Only Making Project Live on Heroku
 # STATICFILES_STORAGE='whitenoise.storage.CompressedManifestStaticFilesStorage'

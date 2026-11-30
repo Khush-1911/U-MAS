@@ -30,7 +30,7 @@ class LoginCheckMiddleWare(MiddlewareMixin):
                 else:
                     return HttpResponseRedirect(reverse("superuser_home"))
             elif str(user.user_type) == "5": # Principal
-                if modulename in ["student_management_app.PrincipalViews", "django.views.static", "student_management_app.views"]:
+                if modulename in ["student_management_app.PrincipalViews", "student_management_app.HodViews", "django.views.static", "student_management_app.views"]:
                     pass
                 else:
                     return HttpResponseRedirect(reverse("principal_home"))

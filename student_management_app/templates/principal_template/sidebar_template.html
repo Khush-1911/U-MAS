@@ -17,6 +17,14 @@
       <span>Dashboard</span>
     </a>
 
+    <p class="px-8 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Communication</p>
+
+    {% url 'admin_send_notification' as admin_send_notification %}
+    <a class="{% if 'notification' in request.path %}relative flex items-center gap-3 px-8 py-3 text-indigo-600 font-bold before:absolute before:left-0 before:h-6 before:w-1 before:bg-gradient-to-b before:from-indigo-600 before:to-indigo-400 before:rounded-r-full{% else %}flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300{% endif %} font-medium" href="{{ admin_send_notification }}">
+      <span class="material-symbols-outlined" {% if 'notification' in request.path %}style="font-variation-settings: 'FILL' 1;"{% endif %}>campaign</span>
+      <span>Send Notice / Notification</span>
+    </a>
+
     <p class="px-8 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Personnel</p>
 
     {% url 'principal_manage_users' as principal_manage_users %}
