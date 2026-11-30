@@ -15,6 +15,10 @@ services:
           property: connectionString
       - key: DJANGO_ALLOWED_HOSTS
         value: "localhost,127.0.0.1" # Render external hostname added automatically in settings.py
+      - key: BREVO_SENDER_EMAIL
+        value: "umas.notification@11042440.brevosend.com"
+      - key: BREVO_SENDER_NAME
+        value: "U-MAS University"
 
 databases:
   - name: u-mas-db

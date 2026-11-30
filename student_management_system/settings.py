@@ -165,7 +165,7 @@ AUTHENTICATION_BACKENDS = [
 
 # Sendinblue (Brevo) settings
 BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
-BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "umas.notitification@gmail.com").strip()
+BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "umas.notification@11042440.brevosend.com").strip()
 BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "U-MAS University").strip()
 
 DEFAULT_EMAIL_BACKEND = (
@@ -189,7 +189,7 @@ if EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
 elif EMAIL_BACKEND == "student_management_app.brevo_backend.BrevoEmailBackend":
     DEFAULT_FROM_EMAIL = os.getenv(
         "DEFAULT_FROM_EMAIL",
-        f"{BREVO_SENDER_NAME} <{BREVO_SENDER_EMAIL}>" if BREVO_SENDER_EMAIL else "umas.notitification@gmail.com",
+        f"{BREVO_SENDER_NAME} <{BREVO_SENDER_EMAIL}>" if BREVO_SENDER_EMAIL else "umas.notification@11042440.brevosend.com",
     )
 else:
     EMAIL_FILE_PATH = os.path.join(BASE_DIR, "sent_mails")
