@@ -1,5 +1,6 @@
 from django.core import mail
 from django.test import TestCase, override_settings
+from unittest.mock import patch
 
 from student_management_app.models import (
     ClassModel,
@@ -151,3 +152,20 @@ class HodBulkNotificationTests(TestCase):
             mail.outbox[0].to,
             [self.student_user_1.email, self.student_user_2.email],
         )
+
+    @patch("student_management_app.HodViews.queue_notification_emails")
+    def test_broadcast_queues_email_instead_of_waiting_for_provider(self, queue_email):
+        response = self.client.post(
+            "/send_bulk_notification",
+            data={
+                "title": "Fast notice",
+                "message": "This should not wait for Brevo.",
+                "target_group": "student",
+                "department_id": str(self.department_a.id),
+                "student_ids": [str(self.student_user_1.students.id)],
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(NotificationStudent.objects.count(), 1)
+        queue_email.assert_called_once()

@@ -1,4 +1,5 @@
 import logging
+from threading import Thread
 from typing import Iterable, List, Optional, Sequence, Union
 
 from django.conf import settings
@@ -19,6 +20,62 @@ from student_management_app.models import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def queue_notification_emails(
+    recipients: Sequence[str],
+    *,
+    sender_name: str,
+    title: str,
+    message: str,
+) -> None:
+    """Deliver notification email after the web response has been released.
+
+    In-app notifications are written synchronously; email is a best-effort
+    secondary channel and must never delay or fail a broadcast request.  The
+    locmem backend stays synchronous so the test suite can assert messages.
+    """
+    cleaned_recipients = [email.strip() for email in recipients if email and email.strip()]
+    if not cleaned_recipients:
+        return
+
+    def deliver():
+        try:
+            _send_notification_emails(
+                cleaned_recipients,
+                sender_name=sender_name,
+                title=title,
+                message=message,
+                fail_silently=True,
+            )
+        except Exception:
+            # _send_notification_emails is already defensive; this is a final
+            # safeguard so a provider outage cannot affect the web request.
+            logger.exception("Unexpected notification-email delivery failure")
+
+    if getattr(settings, "EMAIL_BACKEND", "") == "django.core.mail.backends.locmem.EmailBackend":
+        deliver()
+        return
+
+    Thread(target=deliver, name="u-mas-notification-email", daemon=True).start()
+
+
+def notification_recipient_emails(recipients) -> List[str]:
+    """Return unique notification addresses while preserving recipient order."""
+    emails = []
+    seen = set()
+    for recipient in recipients:
+        admin = getattr(recipient, "admin", recipient)
+        email = (
+            getattr(admin, "notification_email", "")
+            or getattr(admin, "email", "")
+            or ""
+        ).strip()
+        normalized = email.lower()
+        if normalized and normalized not in seen:
+            seen.add(normalized)
+            emails.append(email)
+    return emails
 
 
 def _send_notification_emails(
