@@ -974,12 +974,17 @@ def send_bulk_notification(request):
     # The transaction above has committed. Starting this short-lived worker is
     # intentionally outside the database transaction so a slow email provider
     # cannot hold up the user's browser or undo the in-app notification.
-    queue_notification_emails(
-        recipient_emails,
-        sender_name=sender_name,
-        title=title,
-        message=message,
-    )
+    try:
+        queue_notification_emails(
+            recipient_emails,
+            sender_name=sender_name,
+            title=title,
+            message=message,
+        )
+    except Exception:
+        # Email delivery is secondary to the persisted in-app notification.
+        # Never turn a successfully saved broadcast into an HTTP 500.
+        logger.exception("Unable to queue broadcast email delivery")
 
     counts_parts = []
     if staff_recipients:

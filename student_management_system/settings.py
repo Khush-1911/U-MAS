@@ -216,6 +216,25 @@ if not DEBUG:
     USE_X_FORWARDED_HOST = True
     USE_X_FORWARDED_PORT = True
 
+# Render collects stdout/stderr. Keep application errors there so production
+# failures include a traceback in the Render dashboard instead of only a 500.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "student_management_app": {
+            "handlers": ["console"],
+            "level": os.getenv("DJANGO_LOG_LEVEL", "INFO"),
+            "propagate": False,
+        },
+    },
+}
+
 LIVE_SIGNALING_URL = os.getenv("LIVE_SIGNALING_URL", "https://rtcmulticonnection.herokuapp.com:443/")
 LIVE_TURN_URL = os.getenv("LIVE_TURN_URL", "")
 LIVE_TURN_USERNAME = os.getenv("LIVE_TURN_USERNAME", "")
