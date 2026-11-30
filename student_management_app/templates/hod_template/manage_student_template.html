@@ -64,7 +64,7 @@
           <td class="px-6 py-5 font-body text-sm text-on-surface-variant">{{ student.admin.date_joined|date:"M d, Y" }}</td>
           <td class="px-6 py-5 text-right">
             <div class="flex items-center justify-end gap-2">
-              <a href="{% url 'edit_student' student_id=student.admin.id %}" class="p-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors no-underline">
+              <a href="{% url 'superuser_edit_student' student.id %}" class="p-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors no-underline">
                 <span class="material-symbols-outlined text-lg">edit</span>
               </a>
               <a href="{% url 'delete_student' student_id=student.admin.id %}" class="p-2 rounded-lg bg-error/10 text-error hover:bg-error/20 transition-colors no-underline" onclick="return confirm('Archive this student record?');">

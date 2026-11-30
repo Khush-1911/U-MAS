@@ -1,0 +1,68 @@
+{% extends 'hod_template/base_template.html' %}
+{% block page_title %}Edit Student{% endblock page_title %}
+
+{% block main_content %}
+<div class="max-w-3xl mx-auto">
+  <div class="mb-8">
+    <h2 class="text-4xl font-display font-extrabold text-on-surface tracking-tight">Edit student</h2>
+    <p class="mt-2 text-on-surface-variant">Update {{ student.admin.get_full_name|default:student.admin.email }}’s contact details.</p>
+  </div>
+  <form method="post" class="bg-surface-container-lowest rounded-2xl p-8 shadow-xl shadow-indigo-900/5 space-y-6">
+    {% csrf_token %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <label class="block text-sm font-bold text-on-surface">First name<input required name="first_name" value="{{ student.admin.first_name }}" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface"></label>
+      <label class="block text-sm font-bold text-on-surface">Last name<input required name="last_name" value="{{ student.admin.last_name }}" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface"></label>
+    </div>
+    <label class="block text-sm font-bold text-on-surface">Email address<input required type="email" name="email" value="{{ student.admin.email }}" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface"></label>
+    <label class="block text-sm font-bold text-on-surface">Address<textarea name="address" rows="3" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface">{{ student.address }}</textarea></label>
+    <label class="block text-sm font-bold text-on-surface">Gender<select name="gender" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface"><option value="">Not specified</option><option value="Male" {% if student.gender == 'Male' %}selected{% endif %}>Male</option><option value="Female" {% if student.gender == 'Female' %}selected{% endif %}>Female</option><option value="Other" {% if student.gender == 'Other' %}selected{% endif %}>Other</option></select></label>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <label class="block text-sm font-bold text-on-surface">Department
+        <select required name="department_id" id="department_id" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface">
+          <option value="">Choose a department</option>
+          {% for department in departments %}<option value="{{ department.id }}" {% if student.class_id.department_id == department.id %}selected{% endif %}>{{ department.department_name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="block text-sm font-bold text-on-surface">Class
+        <select required name="class_id" id="class_id" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface">
+          <option value="">Choose a class</option>
+          {% for class_obj in classes %}<option value="{{ class_obj.id }}" data-department="{{ class_obj.department_id }}" {% if student.class_id_id == class_obj.id %}selected{% endif %}>{{ class_obj.class_name }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <label class="block text-sm font-bold text-on-surface">Mentor
+      <select name="mentor_id" id="mentor_id" class="mt-2 w-full px-4 py-3 rounded-xl bg-surface-container-low border-0 text-on-surface">
+        <option value="">No mentor assigned</option>
+        {% for mentor in mentors %}<option value="{{ mentor.id }}" data-departments="{{ mentor.department_ids }}" {% if student.mentor_id == mentor.id %}selected{% endif %}>{{ mentor.admin.get_full_name|default:mentor.admin.email }}</option>{% endfor %}
+      </select>
+      <span class="mt-2 block text-xs font-normal text-on-surface-variant">Only mentors assigned to the selected department are available.</span>
+    </label>
+    <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="px-6 py-3 rounded-xl bg-primary text-white font-bold">Save changes</button><a href="{% url 'superuser_manage_students' %}" class="px-6 py-3 rounded-xl bg-surface-container text-on-surface-variant font-bold no-underline">Cancel</a></div>
+  </form>
+</div>
+{% endblock main_content %}
+
+{% block custom_js %}
+<script>
+  (function () {
+    const department = document.getElementById("department_id");
+    const classSelect = document.getElementById("class_id");
+    const mentor = document.getElementById("mentor_id");
+    const filterOptions = () => {
+      const selectedDepartment = department.value;
+      [classSelect, mentor].forEach((select) => {
+        Array.from(select.options).forEach((option, index) => {
+          if (index === 0) return;
+          const departments = (option.dataset.department || option.dataset.departments || "").split(",");
+          const allowed = !selectedDepartment || departments.includes(selectedDepartment);
+          option.hidden = !allowed;
+          option.disabled = !allowed;
+          if (!allowed && option.selected) select.value = "";
+        });
+      });
+    };
+    department.addEventListener("change", filterOptions);
+    filterOptions();
+  }());
+</script>
+{% endblock custom_js %}

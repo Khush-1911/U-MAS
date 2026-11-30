@@ -117,13 +117,17 @@ urlpatterns = [
     path('send_student_notification', HodViews.send_student_notification,name="send_student_notification"),
     path('send_staff_notification', HodViews.send_staff_notification,name="send_staff_notification"),
     path('send_bulk_notification', HodViews.send_bulk_notification, name="send_bulk_notification"),
-    path('superuser_manage_students', SuperuserViews.superuser_manage_students, name='superuser_manage_students'
-),
+    path('superuser_manage_students', SuperuserViews.superuser_manage_students, name='superuser_manage_students'),
+    path('superuser_edit_student/<str:student_id>', SuperuserViews.superuser_edit_student, name='superuser_edit_student'),
 
                   #     Staff URL Path
 
     path('staff_home', StaffViews.staff_home, name="staff_home"),
     path('staff_manage_student', StaffViews.staff_manage_student, name="staff_manage_student"),
+    path('staff_add_student', StaffViews.staff_add_student, name="staff_add_student"),
+    path('staff_add_student_save', StaffViews.staff_add_student_save, name="staff_add_student_save"),
+    path('staff_import_students_save', StaffViews.staff_import_students_save, name="staff_import_students_save"),
+    path('staff_download_student_template', StaffViews.staff_download_student_template, name="staff_download_student_template"),
     path('staff_students_under_me', StaffViews.staff_students_under_me, name="staff_students_under_me"),
     path('staff_send_student_notification', StaffViews.staff_send_student_notification, name="staff_send_student_notification"),
     path('staff_daily_attendance_graph', StaffViews.staff_daily_attendance_graph, name="staff_daily_attendance_graph"),

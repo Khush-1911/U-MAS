@@ -191,9 +191,9 @@ def _gender_value(value):
     return None
 
 
-def _create_student_user(*, first_name, last_name, email, notification_email, password, address, class_id, semester, sex):
+def _create_student_user(*, first_name, last_name, email, notification_email, password, address, class_id, semester, sex, username=None):
     user = CustomUser.objects.create_user(
-        username=email,
+        username=(username or email).strip(),
         password=password,
         email=email,
         notification_email=notification_email,
