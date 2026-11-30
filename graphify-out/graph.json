@@ -332,18 +332,18 @@
       "file_type": "rationale",
       "source_file": "student_management_app/notification_utils.py",
       "source_location": "L32",
-      "id": "student_management_app_notification_utils_rationale_32",
       "community": 1,
-      "norm_label": "send formatted campus notice / notification email to a list of email addresses."
+      "norm_label": "send formatted campus notice / notification email to a list of email addresses.",
+      "id": "student_management_app_notification_utils_rationale_32"
     },
     {
       "label": "Send notification email directly to CustomUser instances.",
       "file_type": "rationale",
       "source_file": "student_management_app/notification_utils.py",
       "source_location": "L190",
-      "id": "student_management_app_notification_utils_rationale_190",
       "community": 1,
-      "norm_label": "send notification email directly to customuser instances."
+      "norm_label": "send notification email directly to customuser instances.",
+      "id": "student_management_app_notification_utils_rationale_190"
     },
     {
       "label": "EditResultVIewClass.py",
@@ -1412,45 +1412,45 @@
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L16",
-      "id": "student_management_app_brevo_service_rationale_16",
       "community": 1,
-      "norm_label": "extract clean brevo api key handling raw xkeysib keys, json, or base64 json."
+      "norm_label": "extract clean brevo api key handling raw xkeysib keys, json, or base64 json.",
+      "id": "student_management_app_brevo_service_rationale_16"
     },
     {
       "label": "Return configured sender name and email for Brevo.",
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L48",
-      "id": "student_management_app_brevo_service_rationale_48",
       "community": 1,
-      "norm_label": "return configured sender name and email for brevo."
+      "norm_label": "return configured sender name and email for brevo.",
+      "id": "student_management_app_brevo_service_rationale_48"
     },
     {
       "label": "Return True if Brevo API key and sender email are set.",
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L58",
-      "id": "student_management_app_brevo_service_rationale_58",
       "community": 1,
-      "norm_label": "return true if brevo api key and sender email are set."
+      "norm_label": "return true if brevo api key and sender email are set.",
+      "id": "student_management_app_brevo_service_rationale_58"
     },
     {
       "label": "Render an HTML email for official campus notices and notifications.",
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L69",
-      "id": "student_management_app_brevo_service_rationale_69",
       "community": 1,
-      "norm_label": "render an html email for official campus notices and notifications."
+      "norm_label": "render an html email for official campus notices and notifications.",
+      "id": "student_management_app_brevo_service_rationale_69"
     },
     {
       "label": "Send a transactional email using the Brevo (Sendinblue) v3 REST API.          Ar",
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L147",
-      "id": "student_management_app_brevo_service_rationale_147",
       "community": 1,
-      "norm_label": "send a transactional email using the brevo (sendinblue) v3 rest api.          ar"
+      "norm_label": "send a transactional email using the brevo (sendinblue) v3 rest api.          ar",
+      "id": "student_management_app_brevo_service_rationale_147"
     },
     {
       "label": "demo_data_loader.py",
@@ -2564,18 +2564,18 @@
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L20",
-      "id": "student_management_app_brevo_backend_rationale_20",
       "community": 1,
-      "norm_label": "custom django emailbackend that dispatches emails via brevo (sendinblue) rest ap"
+      "norm_label": "custom django emailbackend that dispatches emails via brevo (sendinblue) rest ap",
+      "id": "student_management_app_brevo_backend_rationale_20"
     },
     {
       "label": "Send one or more EmailMessage objects via Brevo.         Returns the number of s",
       "file_type": "rationale",
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L28",
-      "id": "student_management_app_brevo_backend_rationale_28",
       "community": 1,
-      "norm_label": "send one or more emailmessage objects via brevo.         returns the number of s"
+      "norm_label": "send one or more emailmessage objects via brevo.         returns the number of s",
+      "id": "student_management_app_brevo_backend_rationale_28"
     },
     {
       "label": "views.py",
@@ -70963,7 +70963,7 @@
       "label": "_split_csv_env()",
       "file_type": "code",
       "source_file": "student_management_system/settings.py",
-      "source_location": "L34",
+      "source_location": "L33",
       "id": "student_management_system_settings_split_csv_env",
       "community": 121,
       "norm_label": "_split_csv_env()"
@@ -89772,8 +89772,8 @@
       "source_file": "student_management_app/HodViews.py",
       "source_location": "L1016",
       "weight": 1.0,
-      "_src": "student_management_app_hodviews_send_student_notification",
-      "_tgt": "student_management_app_notification_utils_send_student_notification_emails",
+      "_src": "student_management_app_notification_utils_send_student_notification_emails",
+      "_tgt": "student_management_app_hodviews_send_student_notification",
       "source": "student_management_app_notification_utils_send_student_notification_emails",
       "target": "student_management_app_hodviews_send_student_notification"
     },
@@ -89832,8 +89832,8 @@
       "source_file": "student_management_app/HodViews.py",
       "source_location": "L944",
       "weight": 1.0,
-      "_src": "student_management_app_hodviews_send_bulk_notification",
-      "_tgt": "student_management_app_notification_utils_send_staff_notification_emails",
+      "_src": "student_management_app_notification_utils_send_staff_notification_emails",
+      "_tgt": "student_management_app_hodviews_send_bulk_notification",
       "source": "student_management_app_notification_utils_send_staff_notification_emails",
       "target": "student_management_app_hodviews_send_bulk_notification"
     },
@@ -89844,8 +89844,8 @@
       "source_file": "student_management_app/HodViews.py",
       "source_location": "L1049",
       "weight": 1.0,
-      "_src": "student_management_app_hodviews_send_staff_notification",
-      "_tgt": "student_management_app_notification_utils_send_staff_notification_emails",
+      "_src": "student_management_app_notification_utils_send_staff_notification_emails",
+      "_tgt": "student_management_app_hodviews_send_staff_notification",
       "source": "student_management_app_notification_utils_send_staff_notification_emails",
       "target": "student_management_app_hodviews_send_staff_notification"
     },
@@ -89929,9 +89929,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_customuser",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_customuser",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_customuser"
     },
     {
       "relation": "uses",
@@ -89941,9 +89941,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_hod",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_hod",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_hod"
     },
     {
       "relation": "uses",
@@ -89953,9 +89953,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_notificationhod",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_notificationhod",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationhod"
     },
     {
       "relation": "uses",
@@ -89965,9 +89965,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_notificationstaffs",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_notificationstaffs",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationstaffs"
     },
     {
       "relation": "uses",
@@ -89977,9 +89977,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_notificationstudent",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_notificationstudent",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationstudent"
     },
     {
       "relation": "uses",
@@ -89989,9 +89989,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_staffs",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_staffs",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_staffs"
     },
     {
       "relation": "uses",
@@ -90001,9 +90001,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_32",
       "_tgt": "student_management_app_models_students",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_32",
-      "target": "student_management_app_models_students",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_students"
     },
     {
       "relation": "uses",
@@ -90013,9 +90013,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_customuser",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_customuser",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_customuser"
     },
     {
       "relation": "uses",
@@ -90025,9 +90025,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_hod",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_hod",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_hod"
     },
     {
       "relation": "uses",
@@ -90037,9 +90037,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_notificationhod",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_notificationhod",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationhod"
     },
     {
       "relation": "uses",
@@ -90049,9 +90049,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_notificationstaffs",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_notificationstaffs",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationstaffs"
     },
     {
       "relation": "uses",
@@ -90061,9 +90061,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_notificationstudent",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_notificationstudent",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_notificationstudent"
     },
     {
       "relation": "uses",
@@ -90073,9 +90073,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_staffs",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_staffs",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_staffs"
     },
     {
       "relation": "uses",
@@ -90085,9 +90085,9 @@
       "weight": 0.8,
       "_src": "student_management_app_notification_utils_rationale_190",
       "_tgt": "student_management_app_models_students",
+      "confidence_score": 0.5,
       "source": "student_management_app_notification_utils_rationale_190",
-      "target": "student_management_app_models_students",
-      "confidence_score": 0.5
+      "target": "student_management_app_models_students"
     },
     {
       "relation": "contains",
@@ -90312,8 +90312,8 @@
       "source_file": "student_management_app/brevo_service.py",
       "source_location": "L213",
       "weight": 1.0,
-      "_src": "student_management_app_brevo_service_send_brevo_email",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "student_management_app_brevo_service_send_brevo_email",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "student_management_app_brevo_service_send_brevo_email"
     },
@@ -90504,8 +90504,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L258",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_owner_sends_bulk_notification_to_all_sends_emails",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_owner_sends_bulk_notification_to_all_sends_emails",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_owner_sends_bulk_notification_to_all_sends_emails"
     },
@@ -90516,8 +90516,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L281",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_principal_can_access_and_send_notification",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_principal_can_access_and_send_notification",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_principal_can_access_and_send_notification"
     },
@@ -90528,8 +90528,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L296",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_student_notification_sends_email",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_student_notification_sends_email",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_student_notification_sends_email"
     },
@@ -90540,8 +90540,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L312",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_staff_notification_sends_email",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_staff_notification_sends_email",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_hod_sends_single_staff_notification_sends_email"
     },
@@ -90552,8 +90552,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L328",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_staff_sends_notification_to_student_sends_email",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_staff_sends_notification_to_student_sends_email",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_staff_sends_notification_to_student_sends_email"
     },
@@ -90564,8 +90564,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L343",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_department_hod_sends_notification_sends_emails",
-      "_tgt": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_src": "student_management_app_editresultviewclass_editresultviewclass_post",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_department_hod_sends_notification_sends_emails",
       "source": "student_management_app_editresultviewclass_editresultviewclass_post",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_test_department_hod_sends_notification_sends_emails"
     },
@@ -91115,11 +91115,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_institution",
+      "_src": "student_management_app_models_institution",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_institution",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -91127,11 +91127,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_institution",
+      "_src": "student_management_app_models_institution",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_institution",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -91139,11 +91139,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_institution",
+      "_src": "student_management_app_models_institution",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_institution",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -91271,11 +91271,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_semestermodel",
+      "_src": "student_management_app_models_semestermodel",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_semestermodel",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -91283,11 +91283,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_semestermodel",
+      "_src": "student_management_app_models_semestermodel",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_semestermodel",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -91295,11 +91295,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_semestermodel",
+      "_src": "student_management_app_models_semestermodel",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_semestermodel",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -91583,11 +91583,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_customuser",
+      "_src": "student_management_app_models_customuser",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_customuser",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -91595,11 +91595,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_customuser",
+      "_src": "student_management_app_models_customuser",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_customuser",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -91607,11 +91607,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_customuser",
+      "_src": "student_management_app_models_customuser",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_customuser",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -92520,8 +92520,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L227",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests_setup",
-      "_tgt": "student_management_app_models_customuser_save",
+      "_src": "student_management_app_models_customuser_save",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests_setup",
       "source": "student_management_app_models_customuser_save",
       "target": "tests_test_brevo_integration_notificationdispatchintegrationtests_setup"
     },
@@ -92963,11 +92963,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_principal",
+      "_src": "student_management_app_models_principal",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_principal",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -92975,11 +92975,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_principal",
+      "_src": "student_management_app_models_principal",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_principal",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -92987,11 +92987,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_principal",
+      "_src": "student_management_app_models_principal",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_principal",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -93035,11 +93035,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_department",
+      "_src": "student_management_app_models_department",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_department",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -93047,11 +93047,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_department",
+      "_src": "student_management_app_models_department",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_department",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -93059,11 +93059,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_department",
+      "_src": "student_management_app_models_department",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_department",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -93335,11 +93335,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_hod",
+      "_src": "student_management_app_models_hod",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_hod",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -93347,11 +93347,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_hod",
+      "_src": "student_management_app_models_hod",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_hod",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -93359,11 +93359,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_hod",
+      "_src": "student_management_app_models_hod",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_hod",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -93407,11 +93407,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_classmodel",
+      "_src": "student_management_app_models_classmodel",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_classmodel",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -93419,11 +93419,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_classmodel",
+      "_src": "student_management_app_models_classmodel",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_classmodel",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -93431,11 +93431,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_classmodel",
+      "_src": "student_management_app_models_classmodel",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_classmodel",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -93575,11 +93575,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_staffs",
+      "_src": "student_management_app_models_staffs",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_staffs",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -93587,11 +93587,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_staffs",
+      "_src": "student_management_app_models_staffs",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_staffs",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -93599,11 +93599,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_staffs",
+      "_src": "student_management_app_models_staffs",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_staffs",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -93911,11 +93911,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_students",
+      "_src": "student_management_app_models_students",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_students",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -93923,11 +93923,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_students",
+      "_src": "student_management_app_models_students",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_students",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -93935,11 +93935,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_students",
+      "_src": "student_management_app_models_students",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_students",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -94031,11 +94031,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_notificationstudent",
+      "_src": "student_management_app_models_notificationstudent",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstudent",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -94043,11 +94043,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_notificationstudent",
+      "_src": "student_management_app_models_notificationstudent",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstudent",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -94055,11 +94055,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_notificationstudent",
+      "_src": "student_management_app_models_notificationstudent",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstudent",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -94139,11 +94139,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_notificationstaffs",
+      "_src": "student_management_app_models_notificationstaffs",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstaffs",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -94151,11 +94151,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_notificationstaffs",
+      "_src": "student_management_app_models_notificationstaffs",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstaffs",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -94163,11 +94163,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_notificationstaffs",
+      "_src": "student_management_app_models_notificationstaffs",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationstaffs",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -94223,11 +94223,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_models_notificationhod",
+      "_src": "student_management_app_models_notificationhod",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationhod",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -94235,11 +94235,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_models_notificationhod",
+      "_src": "student_management_app_models_notificationhod",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationhod",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -94247,11 +94247,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L17",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_models_notificationhod",
+      "_src": "student_management_app_models_notificationhod",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_models_notificationhod",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "uses",
@@ -96336,8 +96336,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L42",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_plain",
-      "_tgt": "student_management_app_brevo_service_get_brevo_api_key",
+      "_src": "student_management_app_brevo_service_get_brevo_api_key",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_plain",
       "source": "student_management_app_brevo_service_get_brevo_api_key",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_plain"
     },
@@ -96348,8 +96348,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L48",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_base64_json",
-      "_tgt": "student_management_app_brevo_service_get_brevo_api_key",
+      "_src": "student_management_app_brevo_service_get_brevo_api_key",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_base64_json",
       "source": "student_management_app_brevo_service_get_brevo_api_key",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_base64_json"
     },
@@ -96360,8 +96360,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L53",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_direct_json",
-      "_tgt": "student_management_app_brevo_service_get_brevo_api_key",
+      "_src": "student_management_app_brevo_service_get_brevo_api_key",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_direct_json",
       "source": "student_management_app_brevo_service_get_brevo_api_key",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_direct_json"
     },
@@ -96372,8 +96372,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L57",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_empty",
-      "_tgt": "student_management_app_brevo_service_get_brevo_api_key",
+      "_src": "student_management_app_brevo_service_get_brevo_api_key",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_empty",
       "source": "student_management_app_brevo_service_get_brevo_api_key",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_api_key_empty"
     },
@@ -96420,8 +96420,8 @@
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L43",
       "weight": 1.0,
-      "_src": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
-      "_tgt": "student_management_app_brevo_service_get_brevo_sender",
+      "_src": "student_management_app_brevo_service_get_brevo_sender",
+      "_tgt": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
       "source": "student_management_app_brevo_service_get_brevo_sender",
       "target": "student_management_app_brevo_backend_brevoemailbackend_send_messages"
     },
@@ -96432,8 +96432,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L64",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_sender",
-      "_tgt": "student_management_app_brevo_service_get_brevo_sender",
+      "_src": "student_management_app_brevo_service_get_brevo_sender",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_sender",
       "source": "student_management_app_brevo_service_get_brevo_sender",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_get_brevo_sender"
     },
@@ -96456,8 +96456,8 @@
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L35",
       "weight": 1.0,
-      "_src": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
-      "_tgt": "student_management_app_brevo_service_is_brevo_configured",
+      "_src": "student_management_app_brevo_service_is_brevo_configured",
+      "_tgt": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
       "source": "student_management_app_brevo_service_is_brevo_configured",
       "target": "student_management_app_brevo_backend_brevoemailbackend_send_messages"
     },
@@ -96468,8 +96468,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L73",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_is_brevo_configured",
-      "_tgt": "student_management_app_brevo_service_is_brevo_configured",
+      "_src": "student_management_app_brevo_service_is_brevo_configured",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_is_brevo_configured",
       "source": "student_management_app_brevo_service_is_brevo_configured",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_is_brevo_configured"
     },
@@ -96516,8 +96516,8 @@
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L71",
       "weight": 1.0,
-      "_src": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
-      "_tgt": "student_management_app_brevo_service_render_notification_email_html",
+      "_src": "student_management_app_brevo_service_render_notification_email_html",
+      "_tgt": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
       "source": "student_management_app_brevo_service_render_notification_email_html",
       "target": "student_management_app_brevo_backend_brevoemailbackend_send_messages"
     },
@@ -96528,8 +96528,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L79",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests_test_render_notification_email_html",
-      "_tgt": "student_management_app_brevo_service_render_notification_email_html",
+      "_src": "student_management_app_brevo_service_render_notification_email_html",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests_test_render_notification_email_html",
       "source": "student_management_app_brevo_service_render_notification_email_html",
       "target": "tests_test_brevo_integration_brevoserviceunittests_test_render_notification_email_html"
     },
@@ -96564,8 +96564,8 @@
       "source_file": "student_management_app/brevo_backend.py",
       "source_location": "L78",
       "weight": 1.0,
-      "_src": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
-      "_tgt": "student_management_app_brevo_service_send_brevo_email",
+      "_src": "student_management_app_brevo_service_send_brevo_email",
+      "_tgt": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
       "source": "student_management_app_brevo_service_send_brevo_email",
       "target": "student_management_app_brevo_backend_brevoemailbackend_send_messages"
     },
@@ -96576,8 +96576,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L104",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_test_send_brevo_email_success",
-      "_tgt": "student_management_app_brevo_service_send_brevo_email",
+      "_src": "student_management_app_brevo_service_send_brevo_email",
+      "_tgt": "tests_test_brevo_integration_test_send_brevo_email_success",
       "source": "student_management_app_brevo_service_send_brevo_email",
       "target": "tests_test_brevo_integration_test_send_brevo_email_success"
     },
@@ -96588,8 +96588,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L131",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_test_send_brevo_email_failure_fail_silently",
-      "_tgt": "student_management_app_brevo_service_send_brevo_email",
+      "_src": "student_management_app_brevo_service_send_brevo_email",
+      "_tgt": "tests_test_brevo_integration_test_send_brevo_email_failure_fail_silently",
       "source": "student_management_app_brevo_service_send_brevo_email",
       "target": "tests_test_brevo_integration_test_send_brevo_email_failure_fail_silently"
     },
@@ -100715,11 +100715,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L9",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevoserviceunittests",
-      "_tgt": "student_management_app_brevo_backend_brevoemailbackend",
+      "_src": "student_management_app_brevo_backend_brevoemailbackend",
+      "_tgt": "tests_test_brevo_integration_brevoserviceunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_brevo_backend_brevoemailbackend",
-      "target": "tests_test_brevo_integration_brevoserviceunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevoserviceunittests"
     },
     {
       "relation": "uses",
@@ -100727,11 +100727,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L9",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_brevobackendunittests",
-      "_tgt": "student_management_app_brevo_backend_brevoemailbackend",
+      "_src": "student_management_app_brevo_backend_brevoemailbackend",
+      "_tgt": "tests_test_brevo_integration_brevobackendunittests",
+      "confidence_score": 0.5,
       "source": "student_management_app_brevo_backend_brevoemailbackend",
-      "target": "tests_test_brevo_integration_brevobackendunittests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_brevobackendunittests"
     },
     {
       "relation": "uses",
@@ -100739,11 +100739,11 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L9",
       "weight": 0.8,
-      "_src": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "_tgt": "student_management_app_brevo_backend_brevoemailbackend",
+      "_src": "student_management_app_brevo_backend_brevoemailbackend",
+      "_tgt": "tests_test_brevo_integration_notificationdispatchintegrationtests",
+      "confidence_score": 0.5,
       "source": "student_management_app_brevo_backend_brevoemailbackend",
-      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests",
-      "confidence_score": 0.5
+      "target": "tests_test_brevo_integration_notificationdispatchintegrationtests"
     },
     {
       "relation": "calls",
@@ -100752,8 +100752,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L153",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_test_backend_send_messages",
-      "_tgt": "student_management_app_brevo_backend_brevoemailbackend",
+      "_src": "student_management_app_brevo_backend_brevoemailbackend",
+      "_tgt": "tests_test_brevo_integration_test_backend_send_messages",
       "source": "student_management_app_brevo_backend_brevoemailbackend",
       "target": "tests_test_brevo_integration_test_backend_send_messages"
     },
@@ -100776,8 +100776,8 @@
       "source_file": "student_management_app/tests/test_brevo_integration.py",
       "source_location": "L162",
       "weight": 1.0,
-      "_src": "tests_test_brevo_integration_test_backend_send_messages",
-      "_tgt": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
+      "_src": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
+      "_tgt": "tests_test_brevo_integration_test_backend_send_messages",
       "source": "student_management_app_brevo_backend_brevoemailbackend_send_messages",
       "target": "tests_test_brevo_integration_test_backend_send_messages"
     },
@@ -487929,7 +487929,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "student_management_system/settings.py",
-      "source_location": "L34",
+      "source_location": "L33",
       "weight": 1.0,
       "_src": "student_management_system_settings_py",
       "_tgt": "student_management_system_settings_split_csv_env",

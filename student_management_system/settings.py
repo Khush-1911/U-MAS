@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 import os
 import dj_database_url
 from dotenv import load_dotenv
-from decouple import config
 
 # Load .env file if it exists
 load_dotenv()
@@ -165,9 +164,9 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 # Sendinblue (Brevo) settings
-BREVO_API_KEY = config("BREVO_API_KEY", default="")
-BREVO_SENDER_EMAIL = config("BREVO_SENDER_EMAIL", default="umas.notitification@gmail.com")
-BREVO_SENDER_NAME = config("BREVO_SENDER_NAME", default="U-MAS University")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "umas.notitification@gmail.com").strip()
+BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "U-MAS University").strip()
 
 DEFAULT_EMAIL_BACKEND = (
     "student_management_app.brevo_backend.BrevoEmailBackend"
