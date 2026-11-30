@@ -1,17 +1,23 @@
+import logging
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponseRedirect, JsonResponse
+from django.db import transaction
 from django.db.models import Q
 from student_management_app.models import (
     CustomUser, Institution, Staffs, Students, Department, HOD, Timetable, ClassModel, SemesterModel,
     Subjects, NotificationStudent, NotificationStaffs, NotificationHOD
 )
 from student_management_app.notification_utils import (
-    create_student_notifications, send_student_notification_emails,
-    create_staff_notifications, send_staff_notification_emails,
-    create_hod_notifications, send_hod_notification_emails,
+    create_student_notifications, create_staff_notifications,
+    create_hod_notifications, notification_recipient_emails,
+    queue_notification_emails,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 def _department_for_hod(request):
@@ -288,17 +294,39 @@ def department_hod_send_notification_save(request):
         messages.error(request, "No recipients found for the selected option.")
         return HttpResponseRedirect(reverse("department_hod_send_notification"))
 
-    if staff_recipients:
-        create_staff_notifications(staff_recipients, sender_name=sender_name, title=title, message=message)
-        send_staff_notification_emails(staff_recipients, sender_name=sender_name, title=title, message=message)
+    try:
+        with transaction.atomic():
+            if staff_recipients:
+                create_staff_notifications(
+                    staff_recipients, sender_name=sender_name, title=title, message=message
+                )
+            if student_recipients:
+                create_student_notifications(
+                    student_recipients, sender_name=sender_name, title=title, message=message
+                )
+            if hod_recipients:
+                create_hod_notifications(
+                    hod_recipients, sender_name=sender_name, title=title, message=message
+                )
+            recipient_emails = notification_recipient_emails(
+                [*staff_recipients, *student_recipients, *hod_recipients]
+            )
+    except Exception:
+        logger.exception("Unable to persist department-HOD broadcast notification")
+        messages.error(request, "Unable to send the notification. Please try again.")
+        return HttpResponseRedirect(reverse("department_hod_send_notification"))
 
-    if student_recipients:
-        create_student_notifications(student_recipients, sender_name=sender_name, title=title, message=message)
-        send_student_notification_emails(student_recipients, sender_name=sender_name, title=title, message=message)
-
-    if hod_recipients:
-        create_hod_notifications(hod_recipients, sender_name=sender_name, title=title, message=message)
-        send_hod_notification_emails(hod_recipients, sender_name=sender_name, title=title, message=message)
+    try:
+        queue_notification_emails(
+            recipient_emails,
+            sender_name=sender_name,
+            title=title,
+            message=message,
+        )
+    except Exception:
+        # The in-app notifications have already been persisted, so an email
+        # provider failure must not make this broadcast request fail.
+        logger.exception("Unable to queue department-HOD broadcast email delivery")
 
     messages.success(
         request,

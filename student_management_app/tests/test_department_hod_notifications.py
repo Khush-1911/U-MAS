@@ -1,6 +1,7 @@
 from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from unittest.mock import patch
 
 from student_management_app.models import (
     ClassModel,
@@ -225,6 +226,23 @@ class DepartmentHodNotificationTests(TestCase):
         self.assertEqual(NotificationStaffs.objects.count(), 1)
         self.assertEqual(NotificationStudent.objects.count(), 1)
         self.assertEqual(NotificationHOD.objects.count(), 1)
+
+    @patch("student_management_app.DepartmentHodViews.queue_notification_emails")
+    def test_hod_broadcast_queues_email_after_persisting_notifications(self, queue_email):
+        response = self.client.post(
+            reverse("department_hod_send_notification_save"),
+            data={
+                "title": "Queued announcement",
+                "message": "Delivery should not block the request.",
+                "target_group": "student",
+                "class_id": "all",
+                "student_ids": [str(self.student_cse.id)],
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(NotificationStudent.objects.count(), 1)
+        queue_email.assert_called_once()
 
     def test_hod_view_notification_center_and_mark_read(self):
         # Create a notification directed to HOD CSE
