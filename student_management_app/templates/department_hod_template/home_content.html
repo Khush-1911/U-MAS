@@ -2,6 +2,68 @@
 {% block page_title %}Department Performance Overview{% endblock page_title %}
 
 {% block main_content %}
+<div class="umas-live-row">{% include 'includes/dashboard_live.html' %}</div>
+<!-- ===== Mobile layout (Mobile UI Reference: department_hod_home) ===== -->
+<div class="m-page md:hidden">
+  <section class="flex flex-col gap-1">
+    <p class="m-eyebrow">Head of Department &bull; {{ request.user.get_full_name|default:request.user.username }}</p>
+    <h2 class="m-h1">{{ department_name }}</h2>
+  </section>
+
+  <section class="m-grid-2" aria-label="Department summary">
+    <a class="m-kpi" href="{% url 'department_hod_manage_students' %}">
+      <span class="m-kpi-label">Dept. Students</span>
+      <span class="m-kpi-value is-xl is-primary" data-stat="student_count">{{ student_count }}</span>
+      <span class="m-kpi-sub">Enrolled in {{ department_name }}</span>
+    </a>
+    <a class="m-kpi" href="{% url 'department_hod_manage_staff' %}">
+      <span class="m-kpi-label">Dept. Faculty</span>
+      <span class="m-kpi-value is-xl" data-stat="staff_count">{{ staff_count }}</span>
+      <span class="m-kpi-sub">Teaching &amp; mentors</span>
+    </a>
+    <a class="m-kpi" href="{% url 'department_hod_peer_directory' %}">
+      <span class="m-kpi-label">Peer HODs</span>
+      <span class="m-kpi-value" data-stat="other_hods_count">{{ other_hods_count }}</span>
+      <span class="m-kpi-sub">Other departments</span>
+    </a>
+    <a class="m-kpi" href="{% url 'department_hod_notifications' %}">
+      <span class="m-kpi-label">Unread Notices</span>
+      <span class="m-kpi-value{% if unread_notifications_count %} is-primary{% endif %}" data-stat="unread_notifications_count">{{ unread_notifications_count }}</span>
+      <span class="m-kpi-sub">In your inbox</span>
+    </a>
+  </section>
+
+  <section class="m-grid-2" aria-label="Department actions">
+    <a class="m-btn m-btn-primary" href="{% url 'department_hod_upload_timetable' %}"><span class="material-symbols-outlined" aria-hidden="true">upload_file</span><span>Upload Timetable</span></a>
+    <a class="m-btn m-btn-tonal" href="{% url 'department_hod_send_notification' %}"><span class="material-symbols-outlined" aria-hidden="true">campaign</span><span>Send Notice</span></a>
+  </section>
+
+  <section class="m-card" aria-labelledby="m-recent-title">
+    <div class="m-section-head">
+      <div class="flex items-center gap-2">
+        <h3 class="m-h2" id="m-recent-title">Recent Notifications</h3>
+        <span class="m-count" data-stat="unread_notifications_count" data-stat-show="unread_notifications_count"{% if not unread_notifications_count %} hidden{% endif %}>{{ unread_notifications_count }}</span><span class="sr-only"> unread</span>
+      </div>
+      <a class="m-link" href="{% url 'department_hod_notifications' %}">View All</a>
+    </div>
+    <div class="m-list">
+      {% for notification in recent_notifications %}
+      <a class="m-list-item" href="{% url 'department_hod_notifications' %}">
+        <span class="flex flex-col gap-0.5 min-w-0">
+          <span class="m-list-title">{{ notification.title }}</span>
+          <span class="m-small">From {{ notification.sender_name }} &bull; {{ notification.created_at|date:"d M Y" }}</span>
+        </span>
+        {% if not notification.is_read %}<span class="m-unread-dot" role="img" aria-label="Unread"></span>{% endif %}
+      </a>
+      {% empty %}
+      <p class="m-small m-empty">You have no notifications yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<!-- ===== Laptop layout ===== -->
+<div class="hidden md:block">
 <!-- Header -->
 <header class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
   <div>
@@ -12,9 +74,7 @@
     <a href="{% url 'department_hod_notifications' %}" class="px-5 py-3 rounded-xl bg-surface-container text-on-surface font-label font-bold text-sm hover:bg-surface-container-high transition-all flex items-center gap-2 relative">
       <span class="material-symbols-outlined text-lg">notifications</span>
       <span>Inbox</span>
-      {% if unread_notifications_count %}
-      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-error/10 text-error">{{ unread_notifications_count }} unread</span>
-      {% endif %}
+      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-error/10 text-error" data-stat-show="unread_notifications_count"{% if not unread_notifications_count %} hidden{% endif %}><span data-stat="unread_notifications_count">{{ unread_notifications_count }}</span> unread</span>
     </a>
     <a href="{% url 'department_hod_send_notification' %}" class="px-6 py-3 rounded-xl bg-primary text-white font-label font-bold text-sm shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 active:scale-95 transition-all flex items-center gap-2">
       <span class="material-symbols-outlined text-lg">campaign</span>
@@ -34,7 +94,7 @@
     </div>
     <div class="mt-6">
       <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Enrolled Scholars</p>
-      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">{{ student_count }}</h3>
+      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors"><span data-stat="student_count">{{ student_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block flex items-center gap-1">
         <span class="material-symbols-outlined text-sm">domain</span>
         {{ department_name }}
@@ -55,7 +115,7 @@
     </div>
     <div class="mt-6">
       <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Faculty Members</p>
-      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">{{ staff_count }}</h3>
+      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors"><span data-stat="staff_count">{{ staff_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Under {{ department_name }}</span>
       <span class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>View faculty directory</span>
@@ -73,7 +133,7 @@
     </div>
     <div class="mt-6">
       <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Peer HODs</p>
-      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-indigo-600 transition-colors">{{ other_hods_count }}</h3>
+      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-indigo-600 transition-colors"><span data-stat="other_hods_count">{{ other_hods_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Other Department Heads</span>
       <span class="text-[11px] font-label font-bold text-indigo-600 mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Explore peer HODs</span>
@@ -91,7 +151,7 @@
     </div>
     <div class="mt-6">
       <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Unread Messages</p>
-      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-rose-600 transition-colors">{{ unread_notifications_count }}</h3>
+      <h3 class="text-3xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-rose-600 transition-colors"><span data-stat="unread_notifications_count">{{ unread_notifications_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">In Your Notification Center</span>
       <span class="text-[11px] font-label font-bold text-rose-600 mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Open notification center</span>
@@ -173,5 +233,6 @@
       </div>
     {% endif %}
   </div>
+</div>
 </div>
 {% endblock main_content %}

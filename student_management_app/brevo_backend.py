@@ -1,6 +1,7 @@
 import email.utils
 import logging
-from typing import List
+from collections import OrderedDict
+from typing import Dict, List
 
 from django.conf import settings
 from django.core.mail.backends.base import BaseEmailBackend
@@ -34,61 +35,111 @@ class BrevoEmailBackend(BaseEmailBackend):
 
         if not is_brevo_configured():
             msg = "BrevoEmailBackend cannot send email: BREVO_API_KEY or BREVO_SENDER_EMAIL is missing."
-            logger.warning(msg)
+            logger.error(msg)
             if not self.fail_silently:
                 raise ValueError(msg)
             return 0
 
-        num_sent = 0
         default_sender = get_brevo_sender()
 
-        for message in email_messages:
-            recipients = list(message.to)
+        # Messages that differ only by their single recipient (a notification
+        # fanned out one-per-person) are grouped and sent as one Brevo request
+        # with per-recipient message versions.  Everything else is sent as-is.
+        groups: "OrderedDict[tuple, Dict]" = OrderedDict()
+        for index, message in enumerate(email_messages):
+            recipients = [r for r in message.to if r and r.strip()]
             if not recipients:
                 continue
 
-            # Parse sender details from message.from_email if present
-            sender_name = default_sender["name"]
-            sender_email = default_sender["email"]
+            sender_name, sender_email = self._sender_for(message, default_sender)
+            html_content = self._html_for(message, sender_name)
+            text_content = message.body or None
+            cc = list(getattr(message, "cc", []) or [])
+            bcc = list(getattr(message, "bcc", []) or [])
+            reply_to = list(getattr(message, "reply_to", []) or [])
 
-            if message.from_email:
-                parsed_name, parsed_email = email.utils.parseaddr(message.from_email)
-                if parsed_email:
-                    sender_email = parsed_email
-                if parsed_name:
-                    sender_name = parsed_name
+            groupable = len(recipients) == 1 and not cc and not bcc
+            if groupable:
+                key = ("group", message.subject, html_content, text_content, sender_name, sender_email, tuple(reply_to))
+            else:
+                key = ("single", index)
 
-            # Extract HTML body if available
-            html_content = None
-            if isinstance(message, EmailMultiAlternatives):
-                for alt_content, alt_mimetype in message.alternatives:
-                    if alt_mimetype == "text/html":
-                        html_content = alt_content
-                        break
+            group = groups.setdefault(
+                key,
+                {
+                    "recipients": [],
+                    "count": 0,
+                    "subject": message.subject,
+                    "html": html_content,
+                    "text": text_content,
+                    "sender_name": sender_name,
+                    "sender_email": sender_email,
+                    "cc": cc,
+                    "bcc": bcc,
+                    "reply_to": reply_to,
+                    "individual": groupable,
+                },
+            )
+            group["recipients"].extend(recipients)
+            group["count"] += 1
 
-            # Fallback to generating nice HTML if only plain text provided
-            if not html_content and message.body:
-                html_content = render_notification_email_html(
-                    title=message.subject,
-                    sender_name=sender_name,
-                    message=message.body,
-                )
+        num_sent = 0
+        for group in groups.values():
+            extra_payload = {}
+            if group["cc"]:
+                extra_payload["cc"] = [{"email": e} for e in group["cc"]]
+            if group["bcc"]:
+                extra_payload["bcc"] = [{"email": e} for e in group["bcc"]]
+            if group["reply_to"]:
+                _, reply_email = email.utils.parseaddr(group["reply_to"][0])
+                if reply_email:
+                    extra_payload["replyTo"] = {"email": reply_email}
 
             try:
                 success = send_brevo_email(
-                    recipients=recipients,
-                    subject=message.subject,
-                    html_content=html_content,
-                    text_content=message.body,
-                    sender_name=sender_name,
-                    sender_email=sender_email,
+                    recipients=group["recipients"],
+                    subject=group["subject"],
+                    html_content=group["html"],
+                    text_content=group["text"],
+                    sender_name=group["sender_name"],
+                    sender_email=group["sender_email"],
                     fail_silently=self.fail_silently,
+                    individual=group["individual"],
+                    extra_payload=extra_payload or None,
                 )
-                if success:
-                    num_sent += 1
-            except Exception as exc:
+            except Exception:
                 if not self.fail_silently:
                     raise
-                logger.error("BrevoEmailBackend failed to deliver email: %s", exc)
+                success = False
+            if success:
+                num_sent += group["count"]
 
         return num_sent
+
+    @staticmethod
+    def _sender_for(message: EmailMessage, default_sender: Dict[str, str]):
+        sender_name = default_sender["name"]
+        sender_email = default_sender["email"]
+        if message.from_email:
+            parsed_name, parsed_email = email.utils.parseaddr(message.from_email)
+            if parsed_email:
+                sender_email = parsed_email
+            if parsed_name:
+                sender_name = parsed_name
+        return sender_name, sender_email
+
+    @staticmethod
+    def _html_for(message: EmailMessage, sender_name: str):
+        if isinstance(message, EmailMultiAlternatives):
+            for alt_content, alt_mimetype in message.alternatives:
+                if alt_mimetype == "text/html":
+                    return alt_content
+        if getattr(message, "content_subtype", "") == "html":
+            return message.body
+        if message.body:
+            return render_notification_email_html(
+                title=message.subject,
+                sender_name=sender_name,
+                message=message.body,
+            )
+        return None

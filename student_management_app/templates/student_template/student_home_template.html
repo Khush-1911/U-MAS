@@ -2,6 +2,99 @@
 {% block page_title %}Academic Progress{% endblock page_title %}
 
 {% block main_content %}
+<div class="umas-live-row">{% include 'includes/dashboard_live.html' %}</div>
+<!-- ===== Mobile layout (Mobile UI Reference: student_portal_home) ===== -->
+<div class="m-page md:hidden">
+  <section class="flex flex-col gap-1">
+    <p class="m-eyebrow">Student Portal{% if subjects %} &bull; {{ subjects }} Subject{{ subjects|pluralize }}{% endif %}</p>
+    <h2 class="m-h1">{{ request.user.get_full_name|default:request.user.username }}</h2>
+  </section>
+
+  {% if error %}
+  <div class="m-alert" role="alert"><span class="material-symbols-outlined" aria-hidden="true">error</span><span>{{ error }}</span></div>
+  {% endif %}
+
+  <section class="m-section" aria-labelledby="m-live-title">
+    <div class="m-section-head">
+      <h3 class="m-h2" id="m-live-title">Live Classes</h3>
+      {% if class_room %}<span class="m-chip is-live" role="status">{{ class_room|length }} Active</span>{% endif %}
+    </div>
+    {% for class_single in class_room %}
+    <article class="m-card">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex flex-col gap-1">
+          <h4 class="m-h3">{{ class_single.subject.subject_name }}</h4>
+          <p class="m-small">{{ class_single.started_by.admin.get_full_name|default:"Faculty" }} &bull; {{ class_single.semester }}</p>
+        </div>
+        <span class="m-mono shrink-0" style="color:#AE3200">LIVE</span>
+      </div>
+      <p class="m-body">Your faculty has started this session. Join now to be counted.</p>
+      <a class="m-btn m-btn-accent is-lg" href="/join_class_room/{{ class_single.subject.id }}/{{ class_single.semester.id }}">
+        <span class="material-symbols-outlined" aria-hidden="true">videocam</span><span>Join Live Class</span>
+      </a>
+    </article>
+    {% empty %}
+    <div class="m-card"><p class="m-body">No live classes right now. You'll see them here as soon as your faculty starts one.</p></div>
+    {% endfor %}
+  </section>
+
+  <section class="m-section" aria-labelledby="m-att-title">
+    <div class="m-section-head">
+      <h3 class="m-h2" id="m-att-title">Attendance Summary</h3>
+      <span class="m-mono" style="color:#1400C3"><span data-stat="subjects">{{ subjects }}</span> Subject{{ subjects|pluralize }}</span>
+    </div>
+    <div class="m-grid-2">
+      <a class="m-kpi m-span-2" href="{% url 'student_view_attendance' %}" style="flex-direction:row;align-items:center;justify-content:space-between">
+        <span class="flex flex-col gap-1">
+          <span class="m-kpi-label">Total Attendance</span>
+          <span class="m-kpi-value is-xl is-primary" data-stat="attendance_present_percentage" data-suffix="%">{{ attendance_present_percentage }}%</span>
+          <span class="m-kpi-sub"><span data-stat="attendance_present">{{ attendance_present }}</span> of <span data-stat="total_attendance">{{ total_attendance }}</span> sessions</span>
+        </span>
+        <span class="m-kpi-icon"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></span>
+      </a>
+      <div class="m-kpi">
+        <span class="m-kpi-label">Present</span>
+        <span class="m-kpi-value is-success" data-stat="attendance_present">{{ attendance_present }}</span>
+        <span class="m-kpi-sub">Sessions attended</span>
+      </div>
+      <div class="m-kpi">
+        <span class="m-kpi-label">Absent</span>
+        <span class="m-kpi-value is-error" data-stat="attendance_absent">{{ attendance_absent }}</span>
+        <span class="m-kpi-sub">Sessions missed</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="m-card" aria-labelledby="m-subj-title">
+    <div class="m-section-head">
+      <h3 class="m-h2" id="m-subj-title">Attendance by Subject</h3>
+      <a class="m-link" href="{% url 'student_view_attendance' %}">Full Tracker</a>
+    </div>
+    <div class="m-bars" id="mSubjectBars"><p class="m-small">No attendance recorded yet.</p></div>
+  </section>
+
+  <section class="m-grid-2" aria-label="Student services">
+    <a class="m-tile" href="{% url 'student_view_result' %}">
+      <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+      <span class="m-h2">Academic Results</span><span class="m-small">Exam &amp; assignment marks</span>
+    </a>
+    <a class="m-tile is-accent" href="{% url 'student_apply_leave' %}">
+      <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+      <span class="m-h2">Leave &amp; Feedback</span><span class="m-small">Apply or track replies</span>
+    </a>
+    <a class="m-tile" href="{% url 'student_view_timetable' %}">
+      <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+      <span class="m-h2">Class Timetable</span><span class="m-small">This semester's schedule</span>
+    </a>
+    <a class="m-tile" href="{% url 'student_all_notification' %}">
+      <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+      <span class="m-h2">Notifications</span><span class="m-small">{% if student_unread_notification_count %}{{ student_unread_notification_count }} unread{% else %}You're all caught up{% endif %}</span>
+    </a>
+  </section>
+</div>
+
+<!-- ===== Laptop layout ===== -->
+<div class="hidden md:block">
 {% if class_room.count > 0 %}
 <!-- Live Class Alert -->
 <div
@@ -46,7 +139,7 @@
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Total Sessions</p>
       <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">
-        {{ total_attendance }}</h3>
+        <span data-stat="total_attendance">{{ total_attendance }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Lifetime Enrollment</span>
       <span
         class="text-[11px] font-label font-bold text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -63,8 +156,7 @@
         <span class="material-symbols-outlined text-3xl">done_all</span>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-secondary font-label font-bold text-sm bg-secondary-container/20 px-2 py-1 rounded-full">{{
-          attendance_present_percentage }}%</span>
+        <span class="text-secondary font-label font-bold text-sm bg-secondary-container/20 px-2 py-1 rounded-full" data-stat="attendance_present_percentage" data-suffix="%">{{ attendance_present_percentage }}%</span>
         <span
           class="material-symbols-outlined text-outline-variant/50 group-hover:text-secondary group-hover:translate-x-1 transition-all text-xl">arrow_forward</span>
       </div>
@@ -73,7 +165,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Present</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">
-        {{ attendance_present }}</h3>
+        <span data-stat="attendance_present">{{ attendance_present }}</span></h3>
       <span class="text-xs text-secondary font-body mt-2 block">Verified Presences</span>
       <span
         class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -94,8 +186,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Absent</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors">{{
-        attendance_absent }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors"><span data-stat="attendance_absent">{{ attendance_absent }}</span></h3>
       <span class="text-xs text-error font-body mt-2 block">Requires Review</span>
       <span
         class="text-[11px] font-label font-bold text-error mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -118,7 +209,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Curriculum</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-tertiary transition-colors">
-        {{ subjects }}</h3>
+        <span data-stat="subjects">{{ subjects }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Registered Subjects</span>
       <span
         class="text-[11px] font-label font-bold text-tertiary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -131,90 +222,57 @@
 
 <!-- Charts -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
     <div class="mb-6">
       <h4 class="text-xl font-bold font-headline">Attendance Composition</h4>
       <p class="text-sm text-on-surface-variant font-body">Distribution of your presence across all sessions.</p>
     </div>
     <div>
-      <canvas id="pieChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+      <div class="umas-chart-box"><canvas data-chart="attendance_composition" aria-label="Attendance composition" data-empty="No attendance recorded yet."></canvas></div>
     </div>
   </div>
 
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
     <div class="mb-6">
       <h4 class="text-xl font-bold font-headline">Subject Breakdown</h4>
       <p class="text-sm text-on-surface-variant font-body">Detailed performance metrics per registered subject.</p>
     </div>
     <div>
-      <canvas id="barChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+      <div class="umas-chart-box"><canvas data-chart="attendance_by_subject" aria-label="Attendance by subject" data-empty="No attendance recorded yet."></canvas></div>
     </div>
   </div>
+</div>
 </div>
 {% endblock main_content %}
 
 {% block custom_js %}
 <script>
-  $(document).ready(function () {
-    var subjects = {{ data_name| safe
-  }};
-  var data1 = {{ data1 }};
-  var data2 = {{ data2 }};
-
-  var pieData = {
-    labels: ['ABSENT', 'PRESENT', 'TOTAL'],
-    datasets: [{
-      data: [{{ attendance_absent }}, {{ attendance_present }}, {{ total_attendance }}],
-  backgroundColor: ['#ba1a1a', '#006a66', '#4343d5'],
-    borderWidth: 0
-              }]
-            }
-
-  var areaChartData = {
-    labels: subjects,
-    datasets: [
-      {
-        label: 'Present',
-        backgroundColor: '#4343d5',
-        data: data1,
-        borderRadius: 8
-      },
-      {
-        label: 'Absent',
-        backgroundColor: 'rgba(67, 67, 213, 0.1)',
-        data: data2,
-        borderRadius: 8
-      },
-    ]
-  }
-
-  var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
-  new Chart(pieChartCanvas, {
-    type: 'doughnut',
-    data: pieData,
-    options: {
-      maintainAspectRatio: false,
-      responsive: true,
-      cutout: '70%',
-      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
+  /* Mobile: per-subject attendance bars (below 75% is highlighted), redrawn on every live refresh */
+  document.addEventListener("umas:stats", function (e) {
+    var box = document.getElementById("mSubjectBars");
+    var subjects = (e.detail && e.detail.lists && e.detail.lists.subjects) || [];
+    if (!box) return;
+    box.innerHTML = "";
+    if (!subjects.length) {
+      var none = document.createElement("p"); none.className = "m-small"; none.textContent = "No attendance recorded yet."; box.appendChild(none);
+      return;
     }
+    subjects.forEach(function (s) {
+      var total = s.present + s.absent;
+      var pct = total ? Math.round((s.present / total) * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "m-bar-row" + (total && pct < 75 ? " is-low" : "");
+      var head = document.createElement("div"); head.className = "m-bar-head";
+      var label = document.createElement("span"); label.textContent = s.name;
+      var val = document.createElement("span"); val.className = "m-mono"; val.textContent = total ? pct + "%" : "No sessions";
+      head.appendChild(label); head.appendChild(val);
+      var track = document.createElement("div"); track.className = "m-bar-track";
+      track.setAttribute("role", "progressbar"); track.setAttribute("aria-label", s.name + " attendance");
+      track.setAttribute("aria-valuemin", "0"); track.setAttribute("aria-valuemax", "100"); track.setAttribute("aria-valuenow", String(pct));
+      var fill = document.createElement("div"); fill.className = "m-bar-fill"; fill.style.width = pct + "%";
+      track.appendChild(fill); row.appendChild(head); row.appendChild(track); box.appendChild(row);
+    });
   });
-
-  var barChartCanvas = $('#barChart').get(0).getContext('2d')
-  new Chart(barChartCanvas, {
-    type: 'bar',
-    data: areaChartData,
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { beginAtZero: true, grid: { display: false } },
-        x: { grid: { display: false } }
-      }
-    }
-  })
-    })
 </script>
 <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase-messaging.js"></script>

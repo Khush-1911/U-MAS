@@ -1,4 +1,5 @@
 import json
+from student_management_app.dashboard_stats import institution_stats
 import logging
 
 import requests
@@ -114,71 +115,8 @@ def admin_home(request):
     if not institution:
         return render(request, "hod_template/home_content.html", {"error": "No institution assigned"})
 
-    student_count1 = Students.objects.filter(admin__institution=institution).count()
-    staff_count = Staffs.objects.filter(admin__institution=institution).count()
-    subject_count = Subjects.objects.filter(class_id__department__institution=institution).count()
-    department_count = Department.objects.filter(institution=institution).count()
-
-    department_all = Department.objects.filter(institution=institution)
-    department_name_list = []
-    subject_count_list = []
-    student_count_list_in_department = []
-    for department in department_all:
-        subjects = Subjects.objects.filter(class_id__department_id=department.id).count()
-        students = Students.objects.filter(class_id__department_id=department.id).count()
-        department_name_list.append(department.department_name)
-        subject_count_list.append(subjects)
-        student_count_list_in_department.append(students)
-
-    subjects_all = Subjects.objects.filter(class_id__department__institution=institution)
-    subject_list = []
-    student_count_list_in_subject = []
-    for subject in subjects_all:
-        student_count = Students.objects.filter(class_id=subject.class_id).count()
-        subject_list.append(subject.subject_name)
-        student_count_list_in_subject.append(student_count)
-
-    staffs = Staffs.objects.filter(admin__institution=institution)
-    attendance_present_list_staff = []
-    attendance_absent_list_staff = []
-    staff_name_list = []
-    for staff in staffs:
-        subject_ids = Subjects.objects.filter(staff_id=staff.admin.id)
-        attendance = Attendance.objects.filter(subject_id__in=subject_ids).count()
-        leaves = LeaveReportStaff.objects.filter(staff_id=staff.id, leave_status=1).count()
-        attendance_present_list_staff.append(attendance)
-        attendance_absent_list_staff.append(leaves)
-        staff_name_list.append(staff.admin.username)
-
-    students_all = Students.objects.filter(admin__institution=institution)
-    attendance_present_list_student = []
-    attendance_absent_list_student = []
-    student_name_list = []
-    for student in students_all:
-        attendance = AttendanceReport.objects.filter(student_id=student.id, status=True).count()
-        absent = AttendanceReport.objects.filter(student_id=student.id, status=False).count()
-        leaves = LeaveReportStudent.objects.filter(student_id=student.id, leave_status=1).count()
-        attendance_present_list_student.append(attendance)
-        attendance_absent_list_student.append(leaves + absent)
-        student_name_list.append(student.admin.username)
-
-    return render(request, "hod_template/home_content.html", {
-        "student_count": student_count1,
-        "staff_count": staff_count,
-        "subject_count": subject_count,
-        "department_count": department_count,
-        "department_name_list": department_name_list,
-        "subject_count_list": subject_count_list,
-        "student_count_list_in_department": student_count_list_in_department,
-        "student_count_list_in_subject": student_count_list_in_subject,
-        "subject_list": subject_list,
-        "staff_name_list": staff_name_list,
-        "attendance_present_list_staff": attendance_present_list_staff,
-        "attendance_absent_list_staff": attendance_absent_list_staff,
-        "student_name_list": student_name_list,
-        "attendance_present_list_student": attendance_present_list_student,
-        "attendance_absent_list_student": attendance_absent_list_student
-    })
+    stats = institution_stats(institution)
+    return render(request, "hod_template/home_content.html", dict(stats["kpis"], dashboard_stats=stats))
 
 def add_staff(request):
     students = (

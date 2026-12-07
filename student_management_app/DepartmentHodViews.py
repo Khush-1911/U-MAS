@@ -16,6 +16,8 @@ from student_management_app.notification_utils import (
     queue_notification_emails,
 )
 
+from student_management_app.dashboard_stats import department_hod_stats
+
 
 logger = logging.getLogger(__name__)
 
@@ -61,20 +63,15 @@ def department_hod_home(request):
         messages.error(request, "No department assigned to this HOD.")
         return HttpResponseRedirect(reverse("show_login"))
 
-    student_count = Students.objects.filter(class_id__department=department).count()
-    staff_count = _staffs_for_department(department).count()
-    other_hods_count = HOD.objects.exclude(admin=request.user).count()
-    unread_notifications_count = NotificationHOD.objects.filter(hod_id=hod_profile, is_read=False).count()
+    stats = department_hod_stats(hod_profile, _staffs_for_department(department).count())
     recent_notifications = NotificationHOD.objects.filter(hod_id=hod_profile).order_by("-created_at")[:5]
 
-    context = {
-        "student_count": student_count,
-        "staff_count": staff_count,
-        "other_hods_count": other_hods_count,
-        "unread_notifications_count": unread_notifications_count,
-        "recent_notifications": recent_notifications,
-        "department_name": department.department_name
-    }
+    context = dict(
+        stats["kpis"],
+        dashboard_stats=stats,
+        recent_notifications=recent_notifications,
+        department_name=department.department_name,
+    )
     return render(request, "department_hod_template/home_content.html", context)
 
 

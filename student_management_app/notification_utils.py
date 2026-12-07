@@ -3,7 +3,7 @@ from threading import Thread
 from typing import Iterable, List, Optional, Sequence, Union
 
 from django.conf import settings
-from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives, get_connection
 
 from student_management_app.brevo_service import (
     get_brevo_sender,
@@ -118,24 +118,56 @@ def _send_notification_emails(
         message=message,
     )
 
-    try:
-        return send_mail(
+    # One message per recipient so nobody sees the other recipients'
+    # addresses. The Brevo backend batches these into a single API request.
+    email_messages = []
+    for recipient in dict.fromkeys(cleaned_recipients):
+        email_message = EmailMultiAlternatives(
             subject=title,
-            message=email_body,
-            html_message=html_body,
+            body=email_body,
             from_email=from_email,
-            recipient_list=list(cleaned_recipients),
-            fail_silently=False,
+            to=[recipient],
         )
+        email_message.attach_alternative(html_body, "text/html")
+        email_messages.append(email_message)
+
+    try:
+        sent = get_connection(fail_silently=False).send_messages(email_messages) or 0
     except Exception as exc:
         logger.error(
-            "Failed to send notification email to %s: %s",
-            cleaned_recipients,
+            "Failed to send notification email '%s' to %d recipient(s): %s",
+            title,
+            len(email_messages),
             exc,
         )
         if not fail_silently:
             raise
         return 0
+
+    if sent < len(email_messages):
+        logger.warning(
+            "Notification email '%s' delivered to %d of %d recipient(s).",
+            title,
+            sent,
+            len(email_messages),
+        )
+    return sent
+
+
+def _dispatch_notification_emails(recipients, *, sender_name, title, message, fail_silently=True):
+    """Send in the background for views (fail_silently), synchronously otherwise."""
+    if fail_silently:
+        queue_notification_emails(
+            recipients, sender_name=sender_name, title=title, message=message
+        )
+        return len([r for r in recipients if r and r.strip()])
+    return _send_notification_emails(
+        recipients,
+        sender_name=sender_name,
+        title=title,
+        message=message,
+        fail_silently=False,
+    )
 
 
 def create_student_notifications(students, *, sender_name, title, message):
@@ -164,7 +196,7 @@ def send_student_notification_emails(students, *, sender_name, title, message, f
         if email:
             recipients.append(email)
 
-    return _send_notification_emails(
+    return _dispatch_notification_emails(
         recipients,
         sender_name=sender_name,
         title=title,
@@ -199,7 +231,7 @@ def send_staff_notification_emails(staffs, *, sender_name, title, message, fail_
         if email:
             recipients.append(email)
 
-    return _send_notification_emails(
+    return _dispatch_notification_emails(
         recipients,
         sender_name=sender_name,
         title=title,
@@ -234,7 +266,7 @@ def send_hod_notification_emails(hods, *, sender_name, title, message, fail_sile
         if email:
             recipients.append(email)
 
-    return _send_notification_emails(
+    return _dispatch_notification_emails(
         recipients,
         sender_name=sender_name,
         title=title,
@@ -255,7 +287,7 @@ def send_user_notification_emails(users: Iterable[CustomUser], *, sender_name: s
         if email:
             recipients.append(email)
 
-    return _send_notification_emails(
+    return _dispatch_notification_emails(
         recipients,
         sender_name=sender_name,
         title=title,

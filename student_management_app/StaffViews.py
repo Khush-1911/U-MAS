@@ -1,4 +1,5 @@
 import csv
+from student_management_app.dashboard_stats import staff_stats
 import io
 import json
 from datetime import date, timedelta
@@ -293,39 +294,9 @@ def _daily_attendance_payload_for_staff(staff_user_id, selected_date):
 
 
 def staff_home(request):
-    #For Fetch All Student Under Staff
     staff_obj = _logged_in_staff(request)
-    subjects=Subjects.objects.filter(staff_id=request.user.id)
-    students_qs=Students.objects.filter(mentor=staff_obj)
-    students_count=students_qs.count()
-
-    #Fetch All Attendance Count
-    attendance_count=Attendance.objects.filter(subject_id__in=subjects).count()
-
-    #Fetch All Approve Leave
-    leave_count=LeaveReportStaff.objects.filter(staff_id=staff_obj.id,leave_status=1).count()
-    subject_count=subjects.count()
-
-    #Fetch Attendance Data by Subject
-    subject_list=[]
-    attendance_list=[]
-    for subject in subjects:
-        attendance_count1=Attendance.objects.filter(subject_id=subject.id).count()
-        subject_list.append(subject.subject_name)
-        attendance_list.append(attendance_count1)
-
-    students_attendance=students_qs
-    student_list=[]
-    student_list_attendance_present=[]
-    student_list_attendance_absent=[]
-    for student in students_attendance:
-        attendance_present_count=AttendanceReport.objects.filter(status=True,student_id=student.id).count()
-        attendance_absent_count=AttendanceReport.objects.filter(status=False,student_id=student.id).count()
-        student_list.append(student.admin.username)
-        student_list_attendance_present.append(attendance_present_count)
-        student_list_attendance_absent.append(attendance_absent_count)
-
-    return render(request,"staff_template/staff_home_template.html",{"students_count":students_count,"attendance_count":attendance_count,"leave_count":leave_count,"subject_count":subject_count,"subject_list":subject_list,"attendance_list":attendance_list,"student_list":student_list,"present_list":student_list_attendance_present,"absent_list":student_list_attendance_absent})
+    stats = staff_stats(staff_obj)
+    return render(request, "staff_template/staff_home_template.html", dict(stats["kpis"], dashboard_stats=stats))
 
 def staff_manage_student(request):
     messages.info(request, "Student roster management is available to the HOD. You can view and notify only your students here.")

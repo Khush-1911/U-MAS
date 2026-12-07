@@ -46,7 +46,7 @@ def get_brevo_api_key() -> str:
 
 def get_brevo_sender() -> Dict[str, str]:
     """Return configured sender name and email for Brevo."""
-    sender_email = getattr(settings, "BREVO_SENDER_EMAIL", "") or "umas.notitification@gmail.com"
+    sender_email = getattr(settings, "BREVO_SENDER_EMAIL", "") or "umas.notification@11042440.brevosend.com"
     sender_name = getattr(settings, "BREVO_SENDER_NAME", "") or "U-MAS University"
     return {
         "email": sender_email.strip(),
@@ -134,6 +134,66 @@ def render_notification_email_html(
 </html>"""
 
 
+# Brevo accepts at most 1000 message versions per /smtp/email call; stay well
+# below that so a large broadcast is split into a few modest requests.
+BREVO_MAX_VERSIONS_PER_REQUEST = 500
+
+
+class BrevoAPIError(Exception):
+    """Raised when Brevo rejects a send request."""
+
+    def __init__(self, message: str, status_code: Optional[int] = None):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def describe_brevo_error(status_code: int, body: str) -> str:
+    """Turn a Brevo error response into an actionable log message."""
+    try:
+        detail = json.loads(body or "{}").get("message") or body
+    except (TypeError, ValueError):
+        detail = body
+    detail = str(detail or "").strip()
+    lowered = detail.lower()
+
+    hint = ""
+    if status_code == 401 and "ip address" in lowered:
+        hint = (
+            " -> Brevo is blocking this server's IP address. In Brevo open "
+            "Security > Authorised IPs (https://app.brevo.com/security/authorised_ips) "
+            "and deactivate IP blocking (required on Render/Heroku, whose outbound "
+            "IPs change), or authorise this IP."
+        )
+    elif status_code == 401:
+        hint = " -> BREVO_API_KEY is invalid or revoked. Create a new API key in Brevo (SMTP & API > API keys)."
+    elif status_code == 403:
+        hint = " -> This API key is not allowed to send transactional email, or the Brevo account is not activated for sending."
+    elif status_code == 400 and "sender" in lowered:
+        hint = " -> BREVO_SENDER_EMAIL is not a verified sender. Add/verify it in Brevo (Senders, Domains & Dedicated IPs)."
+    elif status_code == 402:
+        hint = " -> The Brevo account has run out of email credits."
+
+    return f"Brevo API error (HTTP {status_code}): {detail}{hint}"
+
+
+def _post_to_brevo(payload: Dict[str, Any], api_key: str, timeout: int) -> None:
+    response = requests.post(
+        BREVO_API_URL,
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        json=payload,
+        timeout=timeout,
+    )
+    if response.status_code not in (200, 201, 202):
+        raise BrevoAPIError(
+            describe_brevo_error(response.status_code, response.text),
+            status_code=response.status_code,
+        )
+
+
 def send_brevo_email(
     recipients: Union[str, List[str]],
     subject: str,
@@ -143,27 +203,24 @@ def send_brevo_email(
     sender_email: Optional[str] = None,
     fail_silently: bool = False,
     timeout: int = 15,
+    individual: bool = False,
+    extra_payload: Optional[Dict[str, Any]] = None,
 ) -> bool:
     """
-    Send a transactional email using the Brevo (Sendinblue) v3 REST API.
-    
-    Args:
-        recipients: Single email string or list of recipient email strings.
-        subject: Email subject line.
-        html_content: HTML body of the email.
-        text_content: Plain text fallback body.
-        sender_name: Optional custom sender name.
-        sender_email: Optional custom sender email.
-        fail_silently: Whether to swallow exceptions or re-raise.
-        timeout: HTTP request timeout in seconds.
-        
-    Returns:
-        bool: True if Brevo accepted the email, False otherwise.
+    Send a transactional email using the Brevo v3 REST API.
+
+    With ``individual=True`` every recipient receives a private copy (their
+    address is the only one in the To: header).  This is done with Brevo
+    ``messageVersions`` so a broadcast to hundreds of people still needs only a
+    handful of HTTP requests.  Otherwise all recipients share one message.
+
+    Returns True if Brevo accepted the email, False otherwise (when
+    ``fail_silently`` is set; else the error is raised).
     """
     api_key = get_brevo_api_key()
     if not api_key:
         msg = "Brevo API key is not configured (BREVO_API_KEY is empty)."
-        logger.warning(msg)
+        logger.error(msg)
         if not fail_silently:
             raise ValueError(msg)
         return False
@@ -183,8 +240,6 @@ def send_brevo_email(
         logger.warning("No recipient email addresses provided to send_brevo_email.")
         return False
 
-    to_payload = [{"email": email} for email in recipients_list]
-
     if not html_content and text_content:
         html_content = render_notification_email_html(
             title=subject,
@@ -195,46 +250,45 @@ def send_brevo_email(
     if not text_content and html_content:
         text_content = subject
 
-    payload = {
+    base_payload: Dict[str, Any] = {
         "sender": sender_payload,
-        "to": to_payload,
         "subject": subject,
         "htmlContent": html_content,
         "textContent": text_content,
     }
+    if extra_payload:
+        base_payload.update(extra_payload)
 
-    headers = {
-        "accept": "application/json",
-        "api-key": api_key,
-        "content-type": "application/json",
-    }
+    if individual and len(recipients_list) > 1:
+        payloads = []
+        for start in range(0, len(recipients_list), BREVO_MAX_VERSIONS_PER_REQUEST):
+            chunk = recipients_list[start:start + BREVO_MAX_VERSIONS_PER_REQUEST]
+            payloads.append(
+                {
+                    **base_payload,
+                    "messageVersions": [{"to": [{"email": email}]} for email in chunk],
+                }
+            )
+    else:
+        payloads = [{**base_payload, "to": [{"email": email} for email in recipients_list]}]
 
     try:
-        response = requests.post(
-            BREVO_API_URL,
-            headers=headers,
-            json=payload,
-            timeout=timeout,
-        )
-
-        if response.status_code in (200, 201, 202):
-            logger.info(
-                "Brevo email sent successfully to %d recipient(s). Subject: '%s'",
-                len(recipients_list),
-                subject,
-            )
-            return True
-
-        error_msg = (
-            f"Brevo API error (HTTP {response.status_code}): {response.text}"
-        )
-        logger.error(error_msg)
-        if not fail_silently:
-            raise requests.exceptions.HTTPError(error_msg, response=response)
-        return False
-
+        for payload in payloads:
+            _post_to_brevo(payload, api_key, timeout)
     except Exception as exc:
-        logger.error("Failed to send email via Brevo API: %s", exc)
+        logger.error(
+            "Failed to send email '%s' via Brevo to %d recipient(s): %s",
+            subject,
+            len(recipients_list),
+            exc,
+        )
         if not fail_silently:
             raise
         return False
+
+    logger.info(
+        "Brevo accepted email '%s' for %d recipient(s).",
+        subject,
+        len(recipients_list),
+    )
+    return True

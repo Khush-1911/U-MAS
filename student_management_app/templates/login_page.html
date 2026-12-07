@@ -8,21 +8,21 @@
   {% include 'includes/tailwind_head.html' %}
   <style>
     .intellectual-ether-bg {
-      background: radial-gradient(circle at 0% 0%, #f6f2ff 0%, #fcf8ff 100%);
+      background: radial-gradient(circle at 0% 0%, #F5F5FA 0%, #FFFFFF 60%);
     }
   </style>
 </head>
-<body class="bg-background text-on-surface font-body intellectual-ether-bg min-h-screen flex items-center justify-center p-4 md:p-8">
-<main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden bg-surface-container-lowest rounded-3xl shadow-[0_20px_40px_-10px_rgba(26,25,48,0.06)]">
+<body class="umas-login-body bg-background text-on-surface font-body intellectual-ether-bg min-h-screen flex items-center justify-center p-4 md:p-8">
+<main id="main-content" class="umas-login w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden bg-surface-container-lowest rounded-3xl border border-outline-variant/40 shadow-[0_20px_40px_-10px_rgba(20,0,195,0.12)]">
   <!-- Left Side: Visual Illustration -->
-  <div class="hidden lg:flex lg:col-span-6 relative bg-primary-container overflow-hidden min-h-[700px]">
+  <div class="hidden lg:flex lg:col-span-6 relative bg-primary overflow-hidden min-h-[700px]">
     <div class="absolute inset-0 z-0">
       <img alt="University Architecture" class="w-full h-full object-cover mix-blend-overlay opacity-40" src="https://content.jdmagicbox.com/comp/gandhinagar-gujarat/e8/9999pxx79.xx79.110610112812.e8e8/catalogue/ldrp-institute-of-technology-and-research-gandhinagar-sector-15-gandhinagar-gujarat-mba-institutes-o8hvqnk0om.jpg">
     </div>
     <div class="absolute inset-0 bg-gradient-to-br from-primary/80 to-primary-container/40 z-10"></div>
     <!-- Abstract Shapes for Texture -->
-    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-[-5%] right-[-5%] w-80 h-80 bg-tertiary/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-accent/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-[-5%] right-[-5%] w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
     <div class="relative z-20 flex flex-col justify-between p-16 w-full">
       <div>
         <div class="flex items-center gap-3 mb-12">
@@ -32,68 +32,93 @@
           <h1 class="font-display font-extrabold text-3xl text-white tracking-tight">U-MAS</h1>
         </div>
         <h2 class="font-display text-5xl font-extrabold text-white leading-tight mb-6">
-          The Future of <br><span class="text-secondary-fixed">Academic Management</span>
+          The Future of <br><span class="text-accent">Academic Management</span>
         </h2>
-        <p class="text-primary-fixed font-body text-lg max-w-md leading-relaxed opacity-90">
+        <p class="text-primary-fixed font-body text-lg max-w-md leading-relaxed">
           Enter a sophisticated workspace designed for the modern scholar. Secure, integrated, and intuitively built for the academic ecosystem.
         </p>
       </div>
       <div class="flex items-center gap-4">
-        <span class="text-white/80 font-label text-sm tracking-wide">Unified Management for Students &amp; Faculty</span>
+        <span class="text-primary-fixed font-label text-sm tracking-wide">Unified Management for Students &amp; Faculty</span>
       </div>
     </div>
   </div>
 
-  <!-- Right Side: Login Form -->
-  <div class="lg:col-span-6 flex flex-col justify-center p-6 sm:p-8 md:p-16 xl:p-24 bg-surface-container-lowest">
-    <div class="max-w-md w-full mx-auto">
-      <header class="mb-6 sm:mb-10 lg:hidden">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance</span>
-          <span class="font-display font-extrabold text-xl text-primary">U-MAS</span>
+  <!-- Mobile header (Mobile UI Reference: blue brand panel) -->
+  <header class="umas-login-hero lg:hidden">
+    <div class="hero-top">
+      <div class="flex items-center gap-2">
+        <div class="hero-logo"><span class="material-symbols-outlined" aria-hidden="true">school</span></div>
+        <div class="flex flex-col">
+          <span class="hero-name">U-MAS</span>
+          <span class="hero-tag">Academic Management</span>
         </div>
-      </header>
-      <div class="mb-6 sm:mb-10">
+      </div>
+      <span class="hero-chip">Secure Portal</span>
+    </div>
+    <div>
+      <h1>Welcome Back</h1>
+      <p>Sign in with your institutional email to access your role dashboard.</p>
+    </div>
+  </header>
+
+  <!-- Right Side: Login Form -->
+  <div class="umas-login-form-col lg:col-span-6 flex flex-col justify-center p-6 sm:p-8 md:p-16 xl:p-24 bg-surface-container-lowest">
+    <div class="max-w-md w-full mx-auto">
+      <div class="hidden lg:block mb-6 sm:mb-10">
         <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-on-surface mb-2">Welcome Back</h3>
         <p class="text-on-surface-variant font-body text-sm sm:text-base">Please enter your credentials to continue.</p>
       </div>
+      {% if messages %}
+        <div class="lg:hidden mb-4 space-y-2" role="alert">
+          {% for message in messages %}
+            <div class="m-alert{% if message.tags == 'success' %} alert-success{% endif %}">
+              <span class="material-symbols-outlined" aria-hidden="true">{% if message.tags == 'success' %}check_circle{% else %}error{% endif %}</span>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
       <form action="/doLogin" method="post" id="demo-form" class="space-y-6">
         {% csrf_token %}
         <!-- Email Field -->
         <div class="space-y-2">
-          <label class="block font-label text-sm font-bold text-on-surface-variant px-1" for="email">Institutional Email</label>
+          <label class="block font-label text-sm font-bold text-on-surface px-1" for="email">Institutional Email</label>
           <div class="relative group">
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline group-focus-within:text-primary transition-colors">
               <span class="material-symbols-outlined text-xl">alternate_email</span>
             </div>
-            <input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline transition-all" id="email" name="email" placeholder="name@university.edu" type="email" required autofocus>
+            <input class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest rounded-2xl text-on-surface placeholder:text-outline transition-all" id="email" name="email" placeholder="name@university.edu" type="email" autocomplete="username" required autofocus>
           </div>
         </div>
         <!-- Password Field -->
         <div class="space-y-2">
           <div class="flex justify-between items-center px-1">
-            <label class="block font-label text-sm font-bold text-on-surface-variant" for="password">Password</label>
-            <a class="text-primary font-label text-xs font-bold hover:underline" href="{% url 'password_reset' %}">Forgot Password?</a>
+            <label class="block font-label text-sm font-bold text-on-surface" for="password">Password</label>
+            <a class="inline-flex items-center min-h-[44px] text-primary font-label text-sm font-bold underline-offset-2 hover:underline" href="{% url 'password_reset' %}">Forgot Password?</a>
           </div>
           <div class="relative group">
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline group-focus-within:text-primary transition-colors">
               <span class="material-symbols-outlined text-xl">lock</span>
             </div>
-            <input class="w-full pl-12 pr-12 py-4 bg-surface-container-low border-none rounded-2xl focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline transition-all" id="password" name="password" placeholder="••••••••" type="password" required>
+            <input class="w-full pl-12 pr-12 py-4 bg-surface-container-lowest rounded-2xl text-on-surface placeholder:text-outline transition-all" id="password" name="password" placeholder="Enter your password" type="password" autocomplete="current-password" required>
+            <button type="button" class="umas-pw-toggle" id="togglePassword" aria-label="Show password" aria-controls="password" aria-pressed="false">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
           </div>
         </div>
 
         <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
 
         <!-- Submit Button -->
-        <button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-white font-display font-bold rounded-2xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4" type="submit">
+        <button class="umas-btn-accent umas-login-submit w-full py-4 font-display text-base rounded-2xl active:scale-[0.98] flex items-center justify-center gap-2 mt-4" type="submit">
           <span>Sign into Portal</span>
           <span class="material-symbols-outlined text-xl">login</span>
         </button>
       </form>
 
       {% if messages %}
-        <div class="mt-6 space-y-3">
+        <div class="hidden lg:block mt-6 space-y-3" role="alert">
           {% for message in messages %}
             <div class="px-4 py-3 rounded-2xl text-sm font-medium alert-{{ message.tags }}">
               {{ message }}
@@ -102,10 +127,18 @@
         </div>
       {% endif %}
 
+      <section class="lg:hidden m-card" style="background:#F8F7FD">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span>
+          <h2 class="m-list-title">Role-Based Access</h2>
+        </div>
+        <p class="m-small">Your account opens your own suite automatically: Student, Faculty, Department HOD, Principal, College Admin, Superuser or Owner.</p>
+      </section>
+
       <footer class="mt-12 text-center">
         <p class="text-sm text-on-surface-variant font-body">
           Need technical assistance?
-          <a class="text-primary font-bold hover:underline" href="#">Contact IT Support</a>
+          <a class="inline-flex items-center min-h-[44px] text-primary font-bold hover:underline" href="#">Contact IT Support</a>
         </p>
       </footer>
     </div>
@@ -118,6 +151,20 @@
   <div class="absolute bottom-[20%] left-[5%] w-96 h-96 bg-secondary/5 rounded-full blur-[120px]"></div>
 </div>
 
+<script>
+  (function () {
+    var btn = document.getElementById("togglePassword");
+    var input = document.getElementById("password");
+    if (!btn || !input) return;
+    btn.addEventListener("click", function () {
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+      btn.querySelector(".material-symbols-outlined").textContent = show ? "visibility_off" : "visibility";
+    });
+  })();
+</script>
 {% if recaptcha_site_key %}
 <script src="https://www.google.com/recaptcha/api.js?render={{ recaptcha_site_key }}" async defer></script>
 <script>

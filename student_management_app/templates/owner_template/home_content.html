@@ -22,6 +22,7 @@
     </a>
   </div>
 </header>
+{% include 'includes/dashboard_live.html' %}
 
 <!-- Bento Grid Metrics (Clickable) -->
 <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -38,7 +39,7 @@
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Total Institutions</p>
       <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">
-        {{ institution_count }}</h3>
+        <span data-stat="institution_count">{{ institution_count }}</span></h3>
       <span
         class="text-[11px] font-label font-bold text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage institutions</span>
@@ -61,7 +62,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Global Students</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">
-        {{ student_count }}</h3>
+        <span data-stat="student_count">{{ student_count }}</span></h3>
       <span
         class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage students</span>
@@ -84,7 +85,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Global Staff</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-tertiary transition-colors">
-        {{ staff_count }}</h3>
+        <span data-stat="staff_count">{{ staff_count }}</span></h3>
       <span
         class="text-[11px] font-label font-bold text-tertiary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage staff</span>
@@ -105,7 +106,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Global Departments</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface transition-colors">{{ department_count }}
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface transition-colors"><span data-stat="department_count">{{ department_count }}</span>
       </h3>
       <span
         class="text-[11px] font-label font-bold text-on-surface mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -118,7 +119,7 @@
 
 <!-- Charts Section -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
     <div class="flex justify-between items-center mb-8">
       <div>
         <h4 class="text-xl font-bold font-headline">Student Distribution</h4>
@@ -126,11 +127,11 @@
       </div>
     </div>
     <div>
-      <canvas id="pieChart" style="min-height: 250px; height: 250px;"></canvas>
+      <div class="umas-chart-box"><canvas data-chart="students_by_institution" aria-label="Students per institution" data-empty="No students have been added yet."></canvas></div>
     </div>
   </div>
 
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
     <div class="flex justify-between items-center mb-8">
       <div>
         <h4 class="text-xl font-bold font-headline">Staff Distribution</h4>
@@ -138,65 +139,8 @@
       </div>
     </div>
     <div>
-      <canvas id="barChart" style="min-height: 250px; height: 250px;"></canvas>
+      <div class="umas-chart-box"><canvas data-chart="staff_by_institution" aria-label="Staff per institution" data-empty="No staff have been added yet."></canvas></div>
     </div>
   </div>
 </div>
 {% endblock main_content %}
-
-{% block custom_js %}
-<script>
-  $(document).ready(function () {
-    var pieData = {
-      labels: {{ institution_name_list| safe
-  }},
-    datasets: [
-    {
-      data: {{ student_count_list }},
-    backgroundColor : ['#4343d5', '#006a66', '#5d5fef', '#20645b', '#82f2eb', '#e3dffe'],
-    borderWidth: 0
-                }
-  ]
-            }
-
-            var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
-  var pieChart = new Chart(pieChartCanvas, {
-    type: 'doughnut',
-    data: pieData,
-    options: {
-      maintainAspectRatio: false,
-      responsive: true,
-      cutout: '65%',
-      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
-    }
-  });
-
-  var barChartData = {
-    labels: {{ institution_name_list| safe }},
-  datasets: [
-    {
-      label: 'Staff Count',
-      backgroundColor: '#4343d5',
-      borderColor: '#4343d5',
-      borderRadius: 8,
-      data: {{ staff_count_list }}
-                }
-  ]
-            }
-  var barChartCanvas = $('#barChart').get(0).getContext('2d')
-  var barChart = new Chart(barChartCanvas, {
-    type: 'bar',
-    data: barChartData,
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { beginAtZero: true, grid: { display: false } },
-        x: { grid: { display: false } }
-      }
-    }
-  });
-    });
-</script>
-{% endblock custom_js %}

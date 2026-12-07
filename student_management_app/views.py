@@ -210,3 +210,25 @@ def feature_coming_soon(request):
         
     return render(request, "hod_template/feature_coming_soon.html", {"base_template": base_template})
 
+
+
+def dashboard_stats_api(request):
+    """Live dashboard numbers for the signed-in user (polled by static/ui/umas-live.js).
+
+    Lives in views.py because LoginCheckMiddleWare lets every role reach this
+    module; that also lets anonymous users through, so authentication and role
+    are checked here. ``scope`` selects which dashboard's numbers to return and
+    is only honoured when the user's role may see that dashboard.
+    """
+    from student_management_app.dashboard_stats import stats_for_user
+
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Authentication required"}, status=401)
+    if request.method != "GET":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+    stats = stats_for_user(request.user, request.GET.get("scope") or None)
+    if stats is None:
+        return JsonResponse({"error": "No dashboard available for this account"}, status=403)
+    response = JsonResponse(stats)
+    response["Cache-Control"] = "no-store"
+    return response

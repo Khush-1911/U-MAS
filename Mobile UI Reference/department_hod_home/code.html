@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U-MAS — Department HOD Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white-primary': '#FFFFFF',
+        'academic-blue': '#1400C3',
+        'signal-orange': '#FF4E02',
+        'primary': '#1400C3',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#06006C',
+        'secondary': '#FF4E02',
+        'on-secondary': '#1B1B24',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5E1700',
+        'secondary-text': '#AE3200',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8F7FD',
+        'surface-container': '#F2EFFC',
+        'surface-container-high': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#464650',
+        'outline': '#767580',
+        'outline-variant': '#E4E1EE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4D9',
+        'on-success-container': '#073514',
+        'warning': '#9A4A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE8',
+        'on-warning-container': '#3A0B00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface-container-low relative pb-[80px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-gutter-lg h-[56px] flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-surface text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary">U-MAS</span>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Dept. HOD</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="#notifications" aria-label="Notifications, 5 unread" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">5</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Department Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          School of Engineering • Head of Department
+        </p>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Computer Science &amp; Eng.
+        </h1>
+      </section>
+
+      <!-- Department KPIs -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Dept. Students</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary tabular-nums">418</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Across 6 classes</span>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Dept. Faculty</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">22</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Teaching &amp; mentors</span>
+        </article>
+      </section>
+
+      <!-- HOD Primary Actions -->
+      <section class="grid grid-cols-2 gap-gutter-md">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md">Upload Timetable</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-md">Send Notice</span>
+        </button>
+      </section>
+
+      <!-- 5 Most Recent Unread Notifications -->
+      <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recent Notifications</h2>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">5</span>
+            </span>
+          </div>
+          <button type="button" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Mark all read</button>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <article class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Forwarded Student Feedback: CS-304</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">From Dr. Elena Vance • 12m ago</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+          </article>
+
+          <article class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Semester 5 Exam Schedule Draft</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">From Principal Office • 1h ago</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+          </article>
+
+          <article class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Peer HOD Sync: ECE Department</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">From Prof. R. Kulkarni • 3h ago</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+          </article>
+
+          <article class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Lab Equipment Maintenance Notice</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">From College Admin • Yesterday</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+          </article>
+
+          <article class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">New Faculty Onboarding: Prof. S. Rao</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">From Superuser • 04 Dec 2026</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Department HOD navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-surface border-t border-outline-variant h-[64px] px-gutter-sm grid grid-cols-4 items-center">
+      <a href="#home" class="flex flex-col items-center justify-center gap-0.5 text-primary py-1">
+        <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#roster" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Roster</span>
+      </a>
+      <a href="#timetable" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Timetable</span>
+      </a>
+      <a href="#peers" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">hub</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Peer HODs</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

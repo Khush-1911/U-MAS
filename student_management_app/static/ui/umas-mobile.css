@@ -1,0 +1,508 @@
+/* =====================================================================
+   U-MAS MOBILE UI — built from "Mobile UI Reference/"
+   (u_mas_academic_management_design_system.md + the four mockups)
+
+   Applies below 768px only; the laptop layout is untouched.
+   - Page: #F8F7FD, cards: #FFFFFF with 1px #E4E1EE borders, no heavy shadows
+   - Academic Blue #1400C3: primary buttons, active nav, links
+   - Signal Orange #FF4E02: live classes, unread counts, urgent states
+     (text on orange is #1B1B24; small orange text uses #AE3200)
+   - Type: Red Hat Text (headings, metrics), Instrument Sans (UI, body),
+     Red Hat Mono (times, IDs, percentages)
+   - 56px top app bar, 64px bottom navigation, 16px page margins,
+     44–48px touch targets, 4/8px spacing scale
+   ===================================================================== */
+
+:root {
+  --m-page: #F8F7FD;
+  --m-surface: #FFFFFF;
+  --m-container: #F2EFFC;
+  --m-container-high: #E4E1EE;
+  --m-line: #E4E1EE;
+  --m-on-surface: #1B1B24;
+  --m-on-surface-variant: #464650;
+  --m-outline: #767580;
+  --m-primary: #1400C3;
+  --m-primary-container: #E1E0FF;
+  --m-on-primary-container: #06006C;
+  --m-accent: #FF4E02;
+  --m-on-accent: #1B1B24;
+  --m-accent-container: #FFEDE8;
+  --m-on-accent-container: #5E1700;
+  --m-accent-text: #AE3200;
+  --m-success: #146C2E;
+  --m-success-container: #D3F4D9;
+  --m-on-success-container: #073514;
+  --m-error: #BA1A1A;
+  --m-error-container: #FFDAD6;
+  --m-on-error-container: #410002;
+  --m-font-head: "Red Hat Text", "Plus Jakarta Sans", system-ui, sans-serif;
+  --m-font-body: "Instrument Sans", "Inter", system-ui, sans-serif;
+  --m-font-mono: "Red Hat Mono", ui-monospace, monospace;
+  --m-r-sm: 6px;
+  --m-r: 10px;
+  --m-r-md: 12px;
+  --m-r-lg: 16px;
+  --m-r-xl: 24px;
+  --m-topbar: 56px;
+  --m-bottomnav: 64px;
+  --m-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------------------------------------------------------------------
+   Components that only exist in md:hidden blocks (safe at any width)
+   --------------------------------------------------------------------- */
+.m-page { display: flex; flex-direction: column; gap: 24px; font-family: var(--m-font-body); color: var(--m-on-surface); }
+.m-section { display: flex; flex-direction: column; gap: 12px; }
+.m-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-eyebrow { font: 400 12px/16px var(--m-font-body); letter-spacing: .1px; color: var(--m-on-surface-variant); margin: 0; }
+.m-h1 { font: 700 24px/30px var(--m-font-head); letter-spacing: -.2px; color: var(--m-on-surface); margin: 0; text-wrap: balance; }
+.m-h2 { font: 600 15px/20px var(--m-font-body); color: var(--m-on-surface); margin: 0; }
+.m-h3 { font: 600 17px/22px var(--m-font-body); color: var(--m-on-surface); margin: 0; }
+.m-body { font: 400 14px/20px var(--m-font-body); color: var(--m-on-surface-variant); margin: 0; }
+.m-small { font: 400 12px/16px var(--m-font-body); letter-spacing: .1px; color: var(--m-on-surface-variant); margin: 0; }
+.m-mono { font: 500 12px/16px var(--m-font-mono); font-variant-numeric: tabular-nums; }
+.m-link {
+  font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; color: var(--m-primary);
+  text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px;
+}
+.m-link:hover { text-decoration: underline; }
+
+.m-card {
+  background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-r-lg);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px;
+}
+.m-card-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.m-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.m-span-2 { grid-column: span 2 / span 2; }
+
+.m-kpi { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-r-lg); padding: 16px; display: flex; flex-direction: column; gap: 4px; height: 100%; text-decoration: none; color: inherit; }
+a.m-kpi:hover { background: var(--m-page); }
+.m-kpi-label { font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; color: var(--m-on-surface-variant); }
+.m-kpi-value { font: 700 24px/30px var(--m-font-head); letter-spacing: -.2px; color: var(--m-on-surface); font-variant-numeric: tabular-nums; }
+.m-kpi-value.is-xl { font-size: 28px; line-height: 34px; letter-spacing: -.3px; }
+.m-kpi-value.is-primary { color: var(--m-primary); }
+.m-kpi-value.is-success { color: var(--m-success); }
+.m-kpi-value.is-error { color: var(--m-error); }
+.m-kpi-sub { font: 400 12px/16px var(--m-font-body); color: var(--m-on-surface-variant); font-variant-numeric: tabular-nums; }
+.m-kpi-icon {
+  width: 56px; height: 56px; border-radius: 9999px; flex-shrink: 0;
+  background: var(--m-primary-container); color: var(--m-on-primary-container);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+
+.m-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; padding: 8px 12px; border-radius: var(--m-r-md); border: 0;
+  font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; text-decoration: none; cursor: pointer;
+  transition: opacity 100ms ease-out, transform 100ms ease-out;
+}
+.m-btn:active { transform: scale(.99); }
+.m-btn .material-symbols-outlined { font-size: 17px; }
+.m-btn.is-lg { min-height: 48px; padding: 12px 24px; font-size: 14px; line-height: 20px; gap: 8px; width: 100%; }
+.m-btn-primary { background: var(--m-primary); color: #fff !important; }
+.m-btn-accent { background: var(--m-accent); color: var(--m-on-accent) !important; }
+.m-btn-tonal { background: var(--m-primary-container); color: var(--m-on-primary-container) !important; }
+.m-btn:hover { opacity: .95; }
+
+.m-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m-chip.is-live { background: var(--m-accent-container); color: var(--m-on-accent-container); padding: 4px 12px; }
+.m-chip.is-live::before { content: ""; width: 8px; height: 8px; border-radius: 9999px; background: var(--m-accent); }
+.m-chip.is-success { background: var(--m-success-container); color: var(--m-on-success-container); }
+.m-chip.is-error { background: var(--m-error-container); color: var(--m-on-error-container); }
+.m-chip.is-primary { background: var(--m-primary-container); color: var(--m-on-primary-container); }
+.m-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 9999px; background: var(--m-accent); color: var(--m-on-accent); font: 600 12px/16px var(--m-font-body); font-variant-numeric: tabular-nums; }
+
+.m-bars { display: flex; flex-direction: column; gap: 12px; }
+.m-bar-row { display: flex; flex-direction: column; gap: 4px; }
+.m-bar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 400 14px/20px var(--m-font-body); color: var(--m-on-surface); }
+.m-bar-head .m-mono { color: var(--m-primary); }
+.m-bar-track { width: 100%; height: 10px; border-radius: 9999px; background: var(--m-container); overflow: hidden; }
+.m-bar-fill { height: 100%; border-radius: 9999px; background: var(--m-primary); }
+.m-bar-row.is-low .m-mono { color: var(--m-accent-text); }
+.m-bar-row.is-low .m-bar-track { background: var(--m-accent-container); }
+.m-bar-row.is-low .m-bar-fill { background: var(--m-accent); }
+
+.m-list { display: flex; flex-direction: column; }
+.m-list > * + * { border-top: 1px solid var(--m-line); }
+.m-list-item { padding: 8px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-decoration: none; color: inherit; }
+.m-list-title { font: 600 13px/18px var(--m-font-body); letter-spacing: .1px; color: var(--m-on-surface); }
+.m-unread-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--m-accent); flex-shrink: 0; }
+.m-empty { padding: 16px 0; text-align: center; }
+
+.m-tile { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: var(--m-r-lg); padding: 16px; display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: inherit; min-height: 44px; }
+.m-tile:hover { background: var(--m-page); }
+.m-tile .material-symbols-outlined { font-size: 20px; color: var(--m-primary); }
+.m-tile.is-accent .material-symbols-outlined { color: var(--m-accent-text); }
+
+.m-alert { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--m-r-md); background: var(--m-error-container); color: var(--m-on-error-container); font: 400 12px/16px var(--m-font-body); }
+
+/* Unread count on the bell (all widths) */
+.umas-count-badge {
+  position: absolute; top: 6px; right: 6px;
+  min-width: 20px; height: 20px; padding: 0 4px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--m-accent); color: var(--m-on-accent);
+  font: 600 12px/16px var(--m-font-body); font-variant-numeric: tabular-nums;
+  border: 2px solid #fff; box-sizing: content-box;
+}
+
+/* Elements that only belong to the phone layout */
+.umas-m-brand { display: none; }
+.umas-m-bottomnav { display: none; }
+
+/* =====================================================================
+   PHONE LAYOUT (< 768px)
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* ---- tokens re-pointed at the reference palette ---- */
+  :root {
+    --t-surface-container-low: 248 247 253;
+    --t-surface-container: 242 239 252;
+    --t-surface-container-high: 228 225 238;
+    --t-surface-container-highest: 228 225 238;
+    --t-outline: 118 117 128;
+    --t-outline-variant: 228 225 238;
+    --t-on-surface: 27 27 36;
+    --t-on-surface-variant: 70 70 80;
+    --t-primary-container: 225 224 255;
+    --t-on-primary-container: 6 0 108;
+    --t-primary-fixed: 225 224 255;
+    --t-error: 186 26 26;
+    --umas-card-border: #E4E1EE;
+    --umas-line: #E4E1EE;
+    --umas-card-shadow: none;
+    --umas-ink: #1B1B24;
+    --umas-muted: #464650;
+    --umas-outline: #767580;
+  }
+
+  body.umas-app, body.umas-app main.umas-content { background-color: var(--m-page) !important; }
+  body.umas-app {
+    font-family: var(--m-font-body);
+    color: var(--m-on-surface);
+    font-size: 16px;
+  }
+  body.umas-app .font-body, body.umas-app .font-label { font-family: var(--m-font-body) !important; }
+  body.umas-app .font-headline, body.umas-app .font-display { font-family: var(--m-font-head) !important; }
+
+  /* ---- Top app bar: 56px, white, 1px border ---- */
+  .umas-topbar {
+    height: var(--m-topbar);
+    padding: 0 8px 0 4px !important;
+    background: var(--m-surface) !important;
+    border-bottom: 1px solid var(--m-line) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .umas-topbar > div:first-child { gap: 4px !important; }
+  .umas-m-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .umas-m-brand-name { font: 600 17px/22px var(--m-font-body); color: var(--m-primary); }
+  .umas-m-role {
+    display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 9999px;
+    background: var(--m-primary-container); color: var(--m-on-primary-container);
+    font: 600 12px/16px var(--m-font-body); letter-spacing: .2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 128px;
+  }
+  .umas-topbar .umas-icon-btn { border-radius: var(--m-r-md) !important; color: var(--m-on-surface); }
+  .umas-topbar .umas-icon-btn:hover { background: var(--m-page); }
+  .umas-topbar .umas-avatar { width: 32px !important; height: 32px !important; font-size: 13px; border-width: 2px; }
+
+  /* ---- Content area: 16px margins, room for the bottom bar ---- */
+  main.umas-content {
+    padding: 16px 16px calc(var(--m-bottomnav) + 24px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* ---- Drawer: white sheet with tonal active item ---- */
+  #mobileOverlay { background: rgba(27, 27, 36, 0.4) !important; }
+  .umas-sidebar {
+    background: var(--m-surface) !important;
+    color: var(--m-on-surface);
+    width: 288px !important;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom)) !important;
+    box-shadow: 0 16px 48px -12px rgba(20, 0, 195, 0.25) !important;
+    transition-timing-function: var(--m-ease-enter) !important;
+    transition-duration: 220ms !important;
+  }
+  .umas-sidebar > div:first-of-type {
+    padding: 0 0 12px !important; margin: 0 0 16px !important;
+    border-bottom: 1px solid var(--m-line);
+    min-height: 44px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .umas-sidebar .umas-brand { color: var(--m-primary); font: 700 17px/22px var(--m-font-body) !important; letter-spacing: 0; }
+  .umas-sidebar .umas-brand-dot { color: var(--m-accent); }
+  .umas-sidebar p, .umas-sidebar .text-on-surface-variant { color: var(--m-on-surface-variant) !important; }
+  .umas-sidebar .umas-sidebar-close { color: var(--m-on-surface-variant); top: 14px !important; right: 12px !important; border-radius: var(--m-r-md) !important; }
+  .umas-sidebar .umas-sidebar-close:hover { background: var(--m-page); }
+  .umas-sidebar nav > p {
+    padding: 0 12px !important; margin: 16px 0 4px !important;
+    font: 600 12px/16px var(--m-font-body) !important; letter-spacing: .2px !important; text-transform: none !important;
+  }
+  .umas-sidebar nav > p:first-child { margin-top: 0 !important; }
+  .umas-sidebar .nav-link {
+    margin: 0 0 4px; padding: 8px 12px; gap: 12px; border-radius: var(--m-r-md);
+    color: var(--m-on-surface); font: 600 14px/20px var(--m-font-body); letter-spacing: .1px;
+  }
+  .umas-sidebar .nav-link:hover { background: var(--m-page); color: var(--m-on-surface); }
+  .umas-sidebar .nav-link.is-active { background: var(--m-primary-container); color: var(--m-on-primary-container); }
+  .umas-sidebar .nav-link.is-active::before { display: none; }
+  .umas-sidebar .nav-link.is-active .material-symbols-outlined { color: var(--m-on-primary-container); }
+  .umas-sidebar .umas-sidebar-footer { border-top: 1px solid var(--m-line) !important; padding-top: 12px !important; }
+  .umas-sidebar .umas-sidebar-footer a[href*="logout"] { color: var(--m-error); }
+  .umas-sidebar .umas-sidebar-footer a[href*="logout"]:hover { background: var(--m-error-container); color: var(--m-error); }
+  .umas-sidebar a:focus-visible, .umas-sidebar button:focus-visible {
+    outline: 2px solid var(--m-primary) !important; outline-offset: 2px !important; box-shadow: none !important;
+  }
+  .umas-sidebar nav::-webkit-scrollbar-thumb { background: var(--m-line); }
+
+  /* ---- Bottom navigation: 64px, 4 destinations ---- */
+  .umas-m-bottomnav {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+    height: calc(var(--m-bottomnav) + env(safe-area-inset-bottom));
+    padding: 0 8px env(safe-area-inset-bottom);
+    background: var(--m-surface); border-top: 1px solid var(--m-line);
+    box-shadow: 0 -8px 24px -16px rgba(20, 0, 195, 0.18);
+  }
+  .umas-m-bottomnav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 48px; padding: 4px 0; border-radius: var(--m-r-md);
+    color: var(--m-on-surface-variant); text-decoration: none;
+    font: 600 12px/16px var(--m-font-body); letter-spacing: .2px;
+    transition: color 100ms ease-out;
+  }
+  .umas-m-bottomnav a span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .umas-m-bottomnav .material-symbols-outlined { font-size: 24px; }
+  .umas-m-bottomnav a:hover { color: var(--m-primary); }
+  .umas-m-bottomnav a[aria-current="page"] { color: var(--m-primary); }
+  .umas-m-bottomnav a[aria-current="page"] .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .umas-m-bottomnav a:focus-visible { outline: 2px solid var(--m-primary) !important; outline-offset: -2px !important; box-shadow: none !important; }
+
+  /* ---- Generic page typography ---- */
+  main.umas-content header h2,
+  main.umas-content h2.text-4xl, main.umas-content h2.text-3xl, main.umas-content h2.text-5xl,
+  main.umas-content h3.text-3xl {
+    font: 700 24px/30px var(--m-font-head) !important; letter-spacing: -.2px !important; color: var(--m-on-surface);
+  }
+  main.umas-content header p, main.umas-content header + p { font-size: 14px !important; line-height: 20px !important; }
+  main.umas-content h3.text-xl, main.umas-content h4.text-xl, main.umas-content h3.text-lg, main.umas-content h4.text-lg,
+  main.umas-content h2.text-xl, main.umas-content h2.text-lg {
+    font: 600 17px/22px var(--m-font-body) !important; color: var(--m-on-surface);
+  }
+  main.umas-content .uppercase.tracking-widest,
+  main.umas-content .uppercase.tracking-wider {
+    text-transform: none !important; letter-spacing: .2px !important; font-size: 12px !important; font-weight: 600;
+  }
+  main.umas-content table .uppercase { text-transform: none !important; }
+  main.umas-content h3.text-4xl, main.umas-content h3.text-5xl {
+    font: 700 28px/34px var(--m-font-head) !important; letter-spacing: -.3px !important; font-variant-numeric: tabular-nums;
+  }
+  main.umas-content header, main.umas-content > div > header { margin-bottom: 16px !important; }
+  main.umas-content section, main.umas-content .mb-10, main.umas-content .mb-12 { margin-bottom: 24px !important; }
+  main.umas-content .gap-8, main.umas-content .gap-10 { gap: 16px !important; }
+  main.umas-content .gap-6 { gap: 12px !important; }
+  main.umas-content .space-y-8 > * + * { margin-top: 16px !important; }
+
+  /* ---- Cards: white, 1px border, 16px radius, 16px padding ---- */
+  main.umas-content .rounded-2xl:not(input):not(select):not(textarea):not(button):not(a.px-4):not(span),
+  main.umas-content .rounded-3xl:not(input):not(select):not(textarea):not(button):not(span) {
+    border-radius: var(--m-r-lg) !important;
+  }
+  main.umas-content .bg-surface-container-lowest.rounded-2xl,
+  main.umas-content .bg-surface-container-lowest.rounded-3xl,
+  main.umas-content .bg-white.rounded-2xl,
+  main.umas-content .bg-white.rounded-3xl,
+  main.umas-content .bg-surface-container-lowest.rounded-xl {
+    border: 1px solid var(--m-line) !important;
+    box-shadow: none !important;
+  }
+  main.umas-content .rounded-2xl.p-6, main.umas-content .rounded-2xl.p-8, main.umas-content .rounded-2xl.p-10,
+  main.umas-content .rounded-3xl.p-6, main.umas-content .rounded-3xl.p-8, main.umas-content .rounded-3xl.p-10 { padding: 16px !important; }
+  main.umas-content .rounded-2xl.px-8, main.umas-content .rounded-3xl.px-8,
+  main.umas-content .rounded-2xl .px-8, main.umas-content .rounded-3xl .px-8 { padding-left: 16px !important; padding-right: 16px !important; }
+  main.umas-content .rounded-2xl .p-8, main.umas-content .rounded-3xl .p-8,
+  main.umas-content .rounded-2xl .p-6, main.umas-content .rounded-3xl .p-6 { padding: 16px !important; }
+  main.umas-content .shadow-lg, main.umas-content .shadow-xl, main.umas-content .shadow-2xl,
+  main.umas-content .shadow-md, main.umas-content [class*="shadow-[0_"] { box-shadow: none !important; }
+
+  /* Dashboard stat cards → reference KPI cards in a 2-column grid */
+  main.umas-content .grid:has(> a.group h3), main.umas-content .grid:has(> div.group h3) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important;
+  }
+  main.umas-content .grid > a.group:has(h3), main.umas-content .grid > div.group:has(h3) {
+    padding: 16px !important; gap: 8px; min-height: 0 !important; height: 100%;
+  }
+  main.umas-content .grid > .group:has(h3) .opacity-0,
+  main.umas-content .grid > .group:has(h3) .text-outline-variant\/50 { display: none !important; }
+  main.umas-content .grid > .group:has(h3) .w-12.h-12,
+  main.umas-content .grid > .group:has(h3) .w-14.h-14 { width: 36px !important; height: 36px !important; border-radius: var(--m-r) !important; }
+  main.umas-content .grid > .group:has(h3) .w-12.h-12 .material-symbols-outlined { font-size: 20px; }
+  main.umas-content .grid > .group:has(h3) .mt-6, main.umas-content .grid > .group:has(h3) .mt-8 { margin-top: 8px !important; }
+  main.umas-content .grid > .group:has(h3) h3 { font-size: 24px !important; line-height: 30px !important; color: var(--m-primary); }
+  main.umas-content .grid > .group:has(h3) p { font: 600 12px/16px var(--m-font-body) !important; color: var(--m-on-surface-variant); }
+
+  /* ---- Buttons: blue primary (reference), 12px radius, 44–48px ---- */
+  main.umas-content .premium-gradient,
+  main.umas-content button[type="submit"].umas-btn-accent,
+  .umas-login-submit {
+    background: var(--m-primary) !important; color: #fff !important;
+    box-shadow: none !important; border-radius: var(--m-r-md) !important;
+    min-height: 48px; font: 600 14px/20px var(--m-font-body) !important; letter-spacing: .1px;
+  }
+  main.umas-content .premium-gradient:hover, .umas-login-submit:hover { background: var(--m-primary) !important; opacity: .95; }
+  main.umas-content .premium-gradient:focus-visible, .umas-login-submit:focus-visible {
+    outline: 2px solid var(--m-primary) !important; outline-offset: 2px !important; box-shadow: none !important;
+  }
+  main.umas-content button:not(.m-btn):not(.filter-tab), main.umas-content a.rounded-xl, main.umas-content a.rounded-lg {
+    border-radius: var(--m-r-md) !important;
+  }
+  main.umas-content .filter-tab { border-radius: 9999px !important; min-height: 36px; }
+  main.umas-content .filter-tab.active, main.umas-content .filter-tab.bg-primary {
+    background: var(--m-primary) !important; color: #fff !important;
+  }
+  main.umas-content .filter-tab.active .bg-white\/20 { background: var(--m-accent) !important; color: var(--m-on-accent) !important; }
+
+  /* ---- Inputs: 48px, 12px radius, #767580 outline ---- */
+  main.umas-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="range"]):not([type="color"]),
+  main.umas-content select, main.umas-content textarea,
+  .umas-login input:not([type="hidden"]) {
+    min-height: 48px; border-radius: var(--m-r-md) !important;
+    border: 1px solid var(--m-outline) !important; background-color: var(--m-surface) !important;
+    font-family: var(--m-font-body); font-size: 16px; color: var(--m-on-surface);
+  }
+  main.umas-content input::placeholder, main.umas-content textarea::placeholder { color: var(--m-on-surface-variant); }
+  main.umas-content input:focus, main.umas-content select:focus, main.umas-content textarea:focus,
+  .umas-login input:focus {
+    border-color: var(--m-primary) !important; box-shadow: 0 0 0 3px var(--m-primary-container) !important;
+  }
+  main.umas-content input[type="file"] { border-radius: var(--m-r-md) !important; }
+  main.umas-content label { font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; color: var(--m-on-surface); }
+
+  /* ---- Status messages ---- */
+  main.umas-content .alert-success, main.umas-content .alert-error, main.umas-content .alert-danger,
+  main.umas-content .alert-info, main.umas-content .alert-warning {
+    border-radius: var(--m-r-md) !important; border-width: 0 !important;
+    padding: 8px 12px !important; font: 400 14px/20px var(--m-font-body) !important;
+  }
+  main.umas-content .alert-success { background: var(--m-success-container) !important; color: var(--m-on-success-container) !important; }
+  main.umas-content .alert-error, main.umas-content .alert-danger { background: var(--m-error-container) !important; color: var(--m-on-error-container) !important; }
+  main.umas-content .alert-info { background: var(--m-primary-container) !important; color: var(--m-on-primary-container) !important; }
+  main.umas-content .alert-warning { background: var(--m-accent-container) !important; color: var(--m-on-accent-container) !important; }
+
+  /* ---- Tables become list rows (labels come from the header; see umas-ui.js) ---- */
+  main.umas-content table.umas-stack { min-width: 0 !important; width: 100%; border-collapse: collapse; }
+  main.umas-content table.umas-stack thead {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  main.umas-content table.umas-stack, main.umas-content table.umas-stack tbody,
+  main.umas-content table.umas-stack tr, main.umas-content table.umas-stack td { display: block; }
+  main.umas-content table.umas-stack tbody tr { padding: 12px 16px; border-top: 1px solid var(--m-line); }
+  main.umas-content table.umas-stack tbody tr:first-child { border-top: 0; }
+  main.umas-content table.umas-stack tbody tr:hover { background: transparent; }
+  main.umas-content table.umas-stack td {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 4px 0 !important; border: 0 !important; text-align: right; min-height: 32px;
+    font: 400 14px/20px var(--m-font-body); white-space: normal !important;
+  }
+  main.umas-content table.umas-stack td::before {
+    content: attr(data-label); flex: 0 0 38%; text-align: left;
+    font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; color: var(--m-on-surface-variant);
+  }
+  main.umas-content table.umas-stack td:not([data-label])::before,
+  main.umas-content table.umas-stack td[data-label=""]::before { content: none; }
+  main.umas-content table.umas-stack td[colspan] { display: block; text-align: center; padding: 16px 0 !important; }
+  main.umas-content table.umas-stack td[colspan]::before { content: none; }
+  main.umas-content table.umas-stack td > * { max-width: 62%; }
+  main.umas-content table.umas-stack td[colspan] > *, main.umas-content table.umas-stack td:not([data-label]) > * { max-width: none; }
+  main.umas-content table.umas-stack td .flex { justify-content: flex-end; }
+  main.umas-content .umas-table-scroll:has(> table.umas-stack),
+  main.umas-content .overflow-x-auto:has(> table.umas-stack) { overflow: visible; }
+
+  /* ---- Modals/popups become bottom sheets ---- */
+  [id$="PopupOverlay"], #notificationPopupOverlay { align-items: flex-end !important; padding: 0 !important; }
+  [id$="PopupOverlay"] > div, #notificationPopupOverlay > div {
+    width: 100% !important; max-width: 100% !important; border-radius: var(--m-r-xl) var(--m-r-xl) 0 0 !important;
+    max-height: 90vh; padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Toasts sit above the bottom bar */
+  .umas-toast-wrap { top: auto !important; bottom: calc(var(--m-bottomnav) + 12px + env(safe-area-inset-bottom)) !important; right: 16px !important; left: 16px !important; width: auto !important; max-width: none !important; }
+  .umas-toast { border-radius: var(--m-r-md) !important; font-family: var(--m-font-body); }
+
+  /* ---- Login (rebuilt to the reference) ---- */
+  body.umas-login-body { padding: 0 !important; background: var(--m-surface) !important; display: block !important; }
+  .umas-login { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 100vh; min-height: 100dvh; display: flex !important; flex-direction: column; }
+  .umas-login .umas-login-form-col { padding: 24px 16px !important; flex: 1; display: flex; flex-direction: column; gap: 24px; }
+  .umas-login label, .umas-login .umas-login-label { font: 600 12px/16px var(--m-font-body) !important; letter-spacing: .2px; color: var(--m-on-surface) !important; }
+  .umas-login form { gap: 16px; display: flex; flex-direction: column; }
+  .umas-login form > * + * { margin-top: 0 !important; }
+}
+
+/* Mobile login header + extras (hidden on laptop by md:hidden/lg:hidden in markup) */
+.umas-login-hero {
+  background: var(--m-primary); color: #fff;
+  padding: 24px 16px 32px; border-radius: 0 0 var(--m-r-xl) var(--m-r-xl);
+  display: flex; flex-direction: column; gap: 24px;
+}
+.umas-login-hero .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.umas-login-hero .hero-logo { width: 40px; height: 40px; border-radius: var(--m-r-md); background: #fff; color: var(--m-primary); display: flex; align-items: center; justify-content: center; }
+.umas-login-hero .hero-name { font: 600 17px/22px var(--m-font-body); letter-spacing: -.2px; }
+.umas-login-hero .hero-tag { font: 600 12px/16px var(--m-font-body); letter-spacing: .2px; color: var(--m-primary-container); }
+.umas-login-hero .hero-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 9999px; background: var(--m-primary-container); color: var(--m-on-primary-container); font: 600 12px/16px var(--m-font-body); }
+.umas-login-hero .hero-chip::before { content: ""; width: 8px; height: 8px; border-radius: 9999px; background: var(--m-accent); }
+.umas-login-hero h1 { font: 700 28px/34px var(--m-font-head); letter-spacing: -.3px; margin: 0; }
+.umas-login-hero p { font: 400 14px/20px var(--m-font-body); color: var(--m-primary-container); margin: 4px 0 0; }
+.umas-pw-toggle {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: var(--m-r-sm); border: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; color: #464650; cursor: pointer;
+}
+.umas-pw-toggle:hover { background: #F8F7FD; }
+
+@media (max-width: 767px) {
+  /* Sign out lives in the drawer on phones */
+  .umas-topbar .umas-logout { display: none !important; }
+}
+
+@media (max-width: 767px) {
+  /* The rebuilt pages manage their own rhythm (24px between sections) */
+  main.umas-content .m-page section,
+  main.umas-content .m-page header { margin-bottom: 0 !important; }
+  main.umas-content .m-page .m-card,
+  main.umas-content .m-page .m-kpi,
+  main.umas-content .m-page .m-tile { padding: 16px !important; }
+  /* No shadow while the drawer is parked off-screen */
+  .umas-sidebar.-translate-x-full { box-shadow: none !important; }
+}
+
+@media (max-width: 767px) {
+  /* Login rhythm */
+  .umas-login .umas-login-form-col { justify-content: flex-start !important; }
+  .umas-login .umas-login-form-col > div { display: flex; flex-direction: column; gap: 24px; }
+  .umas-login .umas-login-form-col footer { margin-top: 0 !important; border-top: 1px solid var(--m-line); padding-top: 16px; }
+  .umas-login .umas-login-form-col footer p { font: 400 12px/16px var(--m-font-body); color: var(--m-on-surface-variant); }
+
+  /* Older dashboards: KPI cards drop the decorative icon row (reference KPI = label, value, note) */
+  main.umas-content .grid > .group:has(h3) > div:first-child:not(:has(h3)):not(:has(p)) { display: none !important; }
+  main.umas-content .grid > .group:has(h3) > div { margin-top: 0 !important; }
+
+  /* List rows: keep avatars round and give values more room */
+  main.umas-content table.umas-stack td > * { max-width: 70%; }
+  main.umas-content table.umas-stack td .rounded-full { flex-shrink: 0; }
+  main.umas-content table.umas-stack td .flex.items-center.gap-3,
+  main.umas-content table.umas-stack td .flex.items-center.gap-4 { gap: 8px !important; }
+}
+
+@media (max-width: 767px) {
+  /* Reference list rows carry no avatars */
+  main.umas-content table.umas-stack td .rounded-full.w-8, main.umas-content table.umas-stack td .rounded-full.w-9,
+  main.umas-content table.umas-stack td .rounded-full.w-10, main.umas-content table.umas-stack td .rounded-full.w-11,
+  main.umas-content table.umas-stack td .rounded-full.w-12,
+  main.umas-content table.umas-stack td .rounded-xl.w-10, main.umas-content table.umas-stack td .rounded-2xl.w-10,
+  main.umas-content table.umas-stack td .rounded-xl.w-12, main.umas-content table.umas-stack td .rounded-2xl.w-12 { display: none !important; }
+}
+
+@media (max-width: 767px) {
+  /* Cards stacked in normal flow get the 16px card gutter */
+  main.umas-content :is(.rounded-2xl, .rounded-3xl):not(.grid > *):not(.flex > *) + :is(.rounded-2xl, .rounded-3xl):not(.grid > *):not(.flex > *) { margin-top: 16px !important; }
+}

@@ -147,9 +147,11 @@ class HodBulkNotificationTests(TestCase):
         self.assertEqual(NotificationStaffs.objects.count(), 0)
         self.assertEqual(NotificationStudent.objects.count(), 2)
         self.assertEqual(NotificationStudent.objects.first().title, "Department Circular")
-        self.assertEqual(len(mail.outbox), 1)
+        # One private email per recipient.
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertTrue(all(len(msg.to) == 1 for msg in mail.outbox))
         self.assertCountEqual(
-            mail.outbox[0].to,
+            [msg.to[0] for msg in mail.outbox],
             [self.student_user_1.email, self.student_user_2.email],
         )
 

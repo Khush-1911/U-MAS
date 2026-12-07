@@ -4,6 +4,7 @@ from django.urls import reverse
 from django.http import HttpResponseRedirect
 from student_management_app.models import CustomUser, Institution, Students, Staffs, Subjects, Department, ClassModel, HOD, CollegeAdmin, Principal
 from django.shortcuts import get_object_or_404
+from student_management_app.dashboard_stats import institution_stats
 
 def superuser_home(request):
     institution = request.user.institution
@@ -11,17 +12,8 @@ def superuser_home(request):
         messages.error(request, "No institution assigned")
         return HttpResponseRedirect(reverse("show_login"))
 
-    student_count = Students.objects.filter(admin__institution=institution).count()
-    staff_count = Staffs.objects.filter(admin__institution=institution).count()
-    subject_count = Subjects.objects.filter(class_id__department__institution=institution).count()
-    department_count = Department.objects.filter(institution=institution).count()
-
-    context = {
-        "student_count": student_count,
-        "staff_count": staff_count,
-        "subject_count": subject_count,
-        "department_count": department_count,
-    }
+    stats = institution_stats(institution)
+    context = dict(stats["kpis"], dashboard_stats=stats)
     return render(request, "hod_template/home_content.html", context)
 
 def superuser_manage_users(request):

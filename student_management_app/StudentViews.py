@@ -1,4 +1,5 @@
 import datetime
+from student_management_app.dashboard_stats import student_stats
 import json
 
 from django.contrib import messages
@@ -23,39 +24,23 @@ from student_management_app.services.live_class_service import (
 
 def student_home(request):
     student_obj = Students.objects.get(admin=request.user.id)
-    
+    stats = student_stats(student_obj)
+
     # Handle missing class or semester assignments gracefully
     if not student_obj.class_id or not student_obj.semester_id:
-        return render(request, "student_template/student_home_template.html", {
-            "error": "You have not been assigned to a class or semester yet. Please contact the administration.",
-            "total_attendance": 0, "attendance_absent": 0, "attendance_present": 0, "subjects": 0, 
-            "data_name": [], "data1": [], "data2": [], "class_room": []
-        })
+        context = dict(stats["kpis"], dashboard_stats=stats, class_room=[])
+        context["error"] = "You have not been assigned to a class or semester yet. Please contact the administration."
+        return render(request, "student_template/student_home_template.html", context)
 
-    attendance_total=AttendanceReport.objects.filter(student_id=student_obj).count()
-    attendance_present=AttendanceReport.objects.filter(student_id=student_obj,status=True).count()
-    attendance_absent=AttendanceReport.objects.filter(student_id=student_obj,status=False).count()
-    class_obj=ClassModel.objects.get(id=student_obj.class_id.id)
-    subjects=Subjects.objects.filter(class_id=class_obj).count()
-    subjects_data=Subjects.objects.filter(class_id=class_obj)
+    subjects_data = Subjects.objects.filter(class_id=student_obj.class_id)
     if student_obj.mentor_id:
         subjects_data = subjects_data.filter(staff_id=student_obj.mentor.admin_id)
-    semester_obj=SemesterModel.objects.get(id=student_obj.semester_id.id)
-    class_room=OnlineClassRoom.objects.filter(subject__in=subjects_data,is_active=True,semester=semester_obj)
+    class_room = OnlineClassRoom.objects.filter(
+        subject__in=subjects_data, is_active=True, semester=student_obj.semester_id
+    ).select_related("subject", "semester")
 
-    subject_name=[]
-    data_present=[]
-    data_absent=[]
-    subject_data=Subjects.objects.filter(class_id=student_obj.class_id)
-    for subject in subject_data:
-        attendance=Attendance.objects.filter(subject_id=subject.id)
-        attendance_present_count=AttendanceReport.objects.filter(attendance_id__in=attendance,status=True,student_id=student_obj.id).count()
-        attendance_absent_count=AttendanceReport.objects.filter(attendance_id__in=attendance,status=False,student_id=student_obj.id).count()
-        subject_name.append(subject.subject_name)
-        data_present.append(attendance_present_count)
-        data_absent.append(attendance_absent_count)
-
-    return render(request,"student_template/student_home_template.html",{"total_attendance":attendance_total,"attendance_absent":attendance_absent,"attendance_present":attendance_present,"subjects":subjects,"data_name":subject_name,"data1":data_present,"data2":data_absent,"class_room":class_room})
+    context = dict(stats["kpis"], dashboard_stats=stats, class_room=class_room)
+    return render(request, "student_template/student_home_template.html", context)
 
 def join_class_room(request,subject_id,semester_id):
     semester_obj=SemesterModel.objects.get(id=semester_id)

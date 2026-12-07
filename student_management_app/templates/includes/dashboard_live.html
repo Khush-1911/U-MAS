@@ -1,0 +1,14 @@
+{% comment %}
+  Live dashboard data. Include once inside a dashboard's main_content:
+    {% include 'includes/dashboard_live.html' %}
+  Needs `dashboard_stats` in the context (see dashboard_stats.py). KPIs bind to
+  [data-stat="key"], charts to <canvas data-chart="key">; static/ui/umas-live.js
+  draws them and refreshes from the dashboard_stats_api endpoint every 30 s.
+{% endcomment %}
+{% load static %}{% if dashboard_stats %}
+{{ dashboard_stats|json_script:"umas-dashboard-stats" }}
+<p id="umas-live" class="umas-live{% if live_class %} {{ live_class }}{% endif %}" data-endpoint="{% url 'dashboard_stats_api' %}" data-state="ok">
+  <span class="umas-live-dot" aria-hidden="true"></span><span data-live-label>Live data</span>
+</p>
+<script src="{% static 'ui/umas-live.js' %}" defer></script>
+{% endif %}

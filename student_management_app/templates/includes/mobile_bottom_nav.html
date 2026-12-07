@@ -1,0 +1,51 @@
+{% comment %}
+  Mobile bottom navigation (shown below 768px only).
+  Usage: {% include 'includes/mobile_bottom_nav.html' with role='student' %}
+  Roles: owner, superuser, principal, collegeadmin, department_hod, staff, student.
+  Four destinations per role, following "Mobile UI Reference".
+{% endcomment %}
+<nav class="umas-m-bottomnav md:hidden" aria-label="Quick navigation">
+{% if role == 'student' %}
+  {% url 'student_home' as u1 %}{% url 'student_view_attendance' as u2 %}{% url 'student_view_result' as u3 %}{% url 'student_view_timetable' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'attendance' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">fact_check</span><span>Attendance</span></a>
+  <a href="{{ u3 }}"{% if 'result' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">bar_chart</span><span>Results</span></a>
+  <a href="{{ u4 }}"{% if 'timetable' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">calendar_month</span><span>Timetable</span></a>
+{% elif role == 'staff' %}
+  {% url 'staff_home' as u1 %}{% url 'staff_take_attendance' as u2 %}{% url 'staff_add_result' as u3 %}{% url 'start_live_classroom' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'attendance' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">fact_check</span><span>Attendance</span></a>
+  <a href="{{ u3 }}"{% if 'result' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">grading</span><span>Results</span></a>
+  <a href="{{ u4 }}"{% if 'live' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">videocam</span><span>Live Class</span></a>
+{% elif role == 'department_hod' %}
+  {% url 'department_hod_home' as u1 %}{% url 'department_hod_manage_students' as u2 %}{% url 'department_hod_upload_timetable' as u3 %}{% url 'department_hod_peer_directory' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'manage_students' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">groups</span><span>Roster</span></a>
+  <a href="{{ u3 }}"{% if 'timetable' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">calendar_month</span><span>Timetable</span></a>
+  <a href="{{ u4 }}"{% if 'peer' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">hub</span><span>Peer HODs</span></a>
+{% elif role == 'owner' %}
+  {% url 'owner_home' as u1 %}{% url 'manage_institutions' as u2 %}{% url 'manage_users' as u3 %}{% url 'admin_send_notification' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'institution' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">account_balance</span><span>Institutions</span></a>
+  <a href="{{ u3 }}"{% if 'user' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">group</span><span>Users</span></a>
+  <a href="{{ u4 }}"{% if 'notification' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">campaign</span><span>Notices</span></a>
+{% elif role == 'superuser' %}
+  {% url 'admin_home' as u1 %}{% url 'manage_student' as u2 %}{% url 'manage_staff' as u3 %}{% url 'admin_send_notification' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 or 'home' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'student' in request.path and 'leave' not in request.path and 'feedback' not in request.path and 'notification' not in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">school</span><span>Students</span></a>
+  <a href="{{ u3 }}"{% if 'staff' in request.path and 'leave' not in request.path and 'feedback' not in request.path and 'notification' not in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">badge</span><span>Faculty</span></a>
+  <a href="{{ u4 }}"{% if 'notification' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">campaign</span><span>Notices</span></a>
+{% elif role == 'principal' %}
+  {% url 'principal_home' as u1 %}{% url 'principal_manage_users' as u2 %}{% url 'admin_send_notification' as u3 %}{% url 'principal_profile' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'user' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">group</span><span>Users</span></a>
+  <a href="{{ u3 }}"{% if 'notification' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">campaign</span><span>Notices</span></a>
+  <a href="{{ u4 }}"{% if 'profile' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">person</span><span>Profile</span></a>
+{% elif role == 'collegeadmin' %}
+  {% url 'collegeadmin_home' as u1 %}{% url 'collegeadmin_manage_students' as u2 %}{% url 'collegeadmin_manage_staff' as u3 %}{% url 'collegeadmin_manage_grades' as u4 %}
+  <a href="{{ u1 }}"{% if request.path == u1 %} aria-current="page"{% endif %}><span class="material-symbols-outlined">home</span><span>Home</span></a>
+  <a href="{{ u2 }}"{% if 'students' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">school</span><span>Students</span></a>
+  <a href="{{ u3 }}"{% if 'staff' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">badge</span><span>Staff</span></a>
+  <a href="{{ u4 }}"{% if 'grades' in request.path %} aria-current="page"{% endif %}><span class="material-symbols-outlined">grading</span><span>Grades</span></a>
+{% endif %}
+</nav>

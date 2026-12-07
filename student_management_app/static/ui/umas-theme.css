@@ -1,0 +1,540 @@
+/* =====================================================================
+   U-MAS THEME — 60 / 30 / 10 palette
+   60%  #FFFFFF  white        → page backgrounds and widgets (separated by clean borders)
+   30%  #1400C3  deep blue    → navigation, headers, primary text accents
+   10%  #FF4E02  orange       → primary call-to-action, active states, badges
+
+   Contrast notes (WCAG 2.1 AA):
+   - Orange #FF4E02 on white is only 3.0:1 and white on orange 3.31:1, so
+     orange is used for fills, icons, indicators and large text only.
+     Text ON orange uses --umas-ink (5.5:1). Orange-coloured TEXT on light
+     surfaces uses --umas-orange-ink #A83300 (5.9:1).
+   - Blue on white 11.6:1, white on blue 11.6:1, ink on white 18.4:1,
+     muted text #4A4668 on white 8.9:1, outline #6E6A8A on white 5.2:1.
+   Tailwind tokens (bg-primary, text-on-surface …) read the *-rgb triplets
+   below via includes/tailwind_head.html, so change colours here only.
+   ===================================================================== */
+
+:root {
+  /* ---- Brand palette ---- */
+  --umas-bg:           #FFFFFF; /* page background */
+  --umas-surface:      #FFFFFF; /* widgets / cards: same white as the page */
+  --umas-surface-100:  #F5F5FA; /* subtle containers, chips, hover */
+  --umas-surface-200:  #EDEDF5;
+  --umas-surface-300:  #E4E4EF;
+  --umas-line:         #E4E3EE; /* dividers inside widgets */
+  --umas-card-border:  #D9D8E6; /* widget outline: what separates white on white */
+  --umas-card-border-hover: #B9B3E8;
+  --umas-card-shadow:  0 1px 2px rgba(20, 17, 46, 0.04), 0 6px 16px -10px rgba(20, 17, 46, 0.10);
+
+  --umas-blue:         #1400C3;
+  --umas-blue-hover:   #2A18CE;
+  --umas-blue-700:     #1000A0;
+  --umas-blue-900:     #0A0060;
+  --umas-blue-tint:    #E4E1FA;
+  --umas-blue-tint-2:  #C9C2EE;
+  --umas-on-blue:      #FFFFFF; /* white text on blue: 11.6:1 */
+  --umas-on-blue-muted:#D9D3F7; /* 8.0:1 on blue */
+
+  --umas-orange:       #FF4E02;
+  --umas-orange-hover: #FF6A2B;
+  --umas-orange-ink:   #A83300; /* orange text on light surfaces */
+  --umas-orange-tint:  #FFE7D9;
+
+  /* ---- Neutrals ---- */
+  --umas-ink:          #14112E; /* body text */
+  --umas-muted:        #4A4668; /* secondary text */
+  --umas-outline:      #6E6A8A; /* control borders, placeholders (≥3:1) */
+
+  /* ---- Status ---- */
+  --umas-success:      #1B6B3A;
+  --umas-success-bg:   #E1F1E6;
+  --umas-error:        #B3261E;
+  --umas-error-bg:     #FBE3DF;
+  --umas-warning:      #8A5300;
+  --umas-warning-bg:   #FCEFCF;
+  --umas-info:         #1400C3;
+  --umas-info-bg:      #E4E1FA;
+
+  --umas-focus:        #1400C3;
+  --umas-radius:       0.75rem;
+  --umas-tap:          44px;
+
+  /* ---- Tailwind token triplets (rgb channels) ---- */
+  --t-background: 255 255 255;
+  --t-on-background: 20 17 46;
+  --t-surface: 255 255 255;
+  --t-surface-bright: 255 255 255;
+  --t-surface-dim: 222 222 234;
+  --t-surface-variant: 237 237 245;
+  --t-surface-tint: 20 0 195;
+  --t-surface-container-lowest: 255 255 255;
+  --t-surface-container-low: 245 245 250;
+  --t-surface-container: 240 240 247;
+  --t-surface-container-high: 234 234 243;
+  --t-surface-container-highest: 228 228 239;
+  --t-on-surface: 20 17 46;
+  --t-on-surface-variant: 74 70 104;
+  --t-inverse-surface: 20 17 46;
+  --t-inverse-on-surface: 255 255 255;
+  --t-outline: 110 106 138;
+  --t-outline-variant: 205 204 222;
+
+  --t-primary: 20 0 195;
+  --t-on-primary: 255 255 255;
+  --t-primary-container: 58 43 217;
+  --t-on-primary-container: 255 255 255;
+  --t-primary-fixed: 228 225 250;
+  --t-primary-fixed-dim: 201 194 238;
+  --t-on-primary-fixed: 10 0 96;
+  --t-on-primary-fixed-variant: 20 0 195;
+  --t-inverse-primary: 201 194 238;
+
+  /* "secondary" in the templates marks positive / success info */
+  --t-secondary: 27 107 58;
+  --t-on-secondary: 255 255 255;
+  --t-secondary-container: 168 214 182;
+  --t-on-secondary-container: 20 81 44;
+  --t-secondary-fixed: 215 238 221;
+  --t-secondary-fixed-dim: 168 214 182;
+  --t-on-secondary-fixed: 10 48 25;
+  --t-on-secondary-fixed-variant: 20 81 44;
+
+  /* "tertiary" = the orange accent (text-safe shade) */
+  --t-tertiary: 168 51 0;
+  --t-on-tertiary: 255 255 255;
+  --t-tertiary-container: 255 78 2;
+  --t-on-tertiary-container: 20 17 46;
+  --t-tertiary-fixed: 255 231 217;
+  --t-tertiary-fixed-dim: 255 196 166;
+  --t-on-tertiary-fixed: 61 18 0;
+  --t-on-tertiary-fixed-variant: 168 51 0;
+
+  --t-accent: 255 78 2;
+  --t-on-accent: 20 17 46;
+
+  --t-error: 179 38 30;
+  --t-on-error: 255 255 255;
+  --t-error-container: 251 227 223;
+  --t-on-error-container: 125 20 14;
+}
+
+/* ---------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--umas-bg);
+  color: var(--umas-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+a { text-underline-offset: 0.15em; }
+::selection { background: var(--umas-orange); color: var(--umas-ink); }
+
+/* Skip link — first focusable element on every page */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--umas-radius);
+  background: var(--umas-orange);
+  color: var(--umas-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 0.75rem; }
+
+.sr-only-umas {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Minimum readable sizes: the design uses many 10px labels. */
+.text-\[10px\] { font-size: 0.75rem !important; line-height: 1rem !important; }
+.text-\[11px\] { font-size: 0.75rem !important; }
+
+/* ---------------------------------------------------------------------
+   Keyboard focus — visible on every interactive element
+   --------------------------------------------------------------------- */
+:focus { outline: none; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--umas-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(255, 78, 2, 0.35) !important;
+}
+/* On blue surfaces the focus ring flips to white + orange */
+.umas-sidebar a:focus-visible,
+.umas-sidebar button:focus-visible,
+.umas-on-blue a:focus-visible,
+.umas-on-blue button:focus-visible,
+.premium-gradient:focus-visible,
+.umas-btn-accent:focus-visible {
+  outline-color: var(--umas-on-blue) !important;
+  box-shadow: 0 0 0 6px var(--umas-orange) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Sidebar navigation (30% — deep blue)
+   --------------------------------------------------------------------- */
+.umas-sidebar {
+  background: var(--umas-blue) !important;
+  color: var(--umas-on-blue);
+  border-right: 0 !important;
+  box-shadow: 4px 0 24px rgba(10, 0, 96, 0.18) !important;
+  padding-top: 2rem !important;
+  padding-bottom: 1.5rem !important;
+}
+.umas-sidebar .umas-brand {
+  color: var(--umas-on-blue);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.umas-sidebar .umas-brand-dot { color: var(--umas-orange); }
+.umas-sidebar .text-on-surface-variant,
+.umas-sidebar p { color: var(--umas-on-blue-muted) !important; }
+.umas-sidebar nav { overscroll-behavior: contain; }
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--umas-tap);
+  margin: 0 0.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  color: var(--umas-on-blue-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.nav-link.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 700;
+}
+.nav-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1.75rem;
+  width: 5px;
+  border-radius: 0 6px 6px 0;
+  background: var(--umas-orange);
+}
+.nav-link.is-active .material-symbols-outlined {
+  color: var(--umas-orange);
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+.umas-sidebar .umas-sidebar-close {
+  color: var(--umas-on-blue);
+  min-width: var(--umas-tap);
+  min-height: var(--umas-tap);
+  align-items: center; justify-content: center;
+}
+@media (max-width: 767px) { .umas-sidebar .umas-sidebar-close { display: inline-flex; } }
+.umas-sidebar .umas-sidebar-close:hover { background: rgba(255, 255, 255, 0.12); }
+.umas-sidebar .umas-sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.2) !important; }
+
+/* Sidebar scrollbar */
+.umas-sidebar nav::-webkit-scrollbar { width: 6px; }
+.umas-sidebar nav::-webkit-scrollbar-thumb { background: rgba(248,242,216,.25); border-radius: 6px; }
+
+/* ---------------------------------------------------------------------
+   Top bar
+   --------------------------------------------------------------------- */
+.umas-topbar {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid var(--umas-card-border);
+  box-shadow: 0 1px 0 rgba(20, 0, 195, 0.04), 0 8px 24px -12px rgba(20, 17, 46, 0.12) !important;
+}
+.umas-topbar .umas-page-title { color: var(--umas-blue); }
+.umas-icon-btn:not(.md\:hidden) { display: inline-flex; }
+@media (max-width: 767px) { .umas-icon-btn.md\:hidden { display: inline-flex; } }
+.umas-icon-btn {
+  min-width: var(--umas-tap);
+  min-height: var(--umas-tap);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--umas-muted);
+  transition: background-color .2s ease, color .2s ease;
+}
+.umas-icon-btn:hover { background: var(--umas-surface-100); color: var(--umas-blue); }
+.umas-icon-btn.umas-logout:hover { background: var(--umas-error-bg); color: var(--umas-error); }
+.umas-badge-dot {
+  position: absolute; top: 8px; right: 8px;
+  width: 10px; height: 10px; border-radius: 9999px;
+  background: var(--umas-orange);
+  border: 2px solid #FFFFFF;
+}
+.umas-avatar {
+  background: var(--umas-blue) !important;
+  color: var(--umas-on-blue) !important;
+  border-color: var(--umas-orange) !important;
+}
+
+/* Mobile bottom navigation (owner) */
+.umas-bottom-nav {
+  background: var(--umas-blue) !important;
+  border-top: 0 !important;
+}
+.umas-bottom-nav a {
+  color: var(--umas-on-blue-muted) !important;
+  min-width: 64px; min-height: var(--umas-tap);
+  justify-content: center;
+  text-decoration: none;
+}
+.umas-bottom-nav a[aria-current="page"] { color: #fff !important; }
+.umas-bottom-nav a[aria-current="page"] .material-symbols-outlined { color: var(--umas-orange); }
+
+/* ---------------------------------------------------------------------
+   Buttons — orange = primary call to action (10%)
+   --------------------------------------------------------------------- */
+.premium-gradient,
+.umas-btn-accent {
+  background: var(--umas-orange) !important;
+  color: var(--umas-ink) !important;
+  border: 0;
+  box-shadow: 0 8px 20px -8px rgba(255, 78, 2, 0.55) !important;
+  min-height: var(--umas-tap);
+  font-weight: 700;
+  transition: background-color .2s ease, transform .1s ease, box-shadow .2s ease;
+}
+.premium-gradient *,
+.umas-btn-accent * { color: inherit !important; }
+.premium-gradient:hover,
+.umas-btn-accent:hover {
+  background: var(--umas-orange-hover) !important;
+  box-shadow: 0 10px 24px -8px rgba(255, 78, 2, 0.6) !important;
+}
+.premium-gradient:disabled,
+.umas-btn-accent:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Solid blue buttons stay the secondary (30%) action style */
+button.bg-primary, a.bg-primary, input.bg-primary { min-height: 2.5rem; }
+button.bg-primary:hover, a.bg-primary:hover { background-color: var(--umas-blue-hover); }
+
+/* Active filter tabs read as an "active state" → orange */
+.filter-tab.active,
+.filter-tab.bg-primary {
+  background: var(--umas-orange) !important;
+  color: var(--umas-ink) !important;
+}
+
+/* Gradient icon tiles / old indigo gradients become flat blue */
+.bg-gradient-to-r.from-primary,
+.bg-gradient-to-br.from-primary { background-image: none !important; background-color: var(--umas-blue) !important; }
+
+.sidebar-active-indicator::before { background: var(--umas-orange) !important; }
+
+/* ---------------------------------------------------------------------
+   Forms — visible borders (≥3:1), 44px targets, clear focus
+   --------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="range"]):not([type="color"]),
+select,
+textarea {
+  border: 1px solid var(--umas-outline) !important;
+  background-color: #FFFFFF;
+  color: var(--umas-ink);
+  min-height: var(--umas-tap);
+  font-size: max(1rem, 16px); /* prevents iOS zoom-on-focus */
+}
+input::placeholder, textarea::placeholder { color: var(--umas-outline); opacity: 1; }
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--umas-blue) !important;
+  box-shadow: 0 0 0 3px rgba(20, 0, 195, 0.25) !important;
+  outline: none;
+}
+input[type="file"] { min-height: var(--umas-tap); }
+input[type="checkbox"], input[type="radio"] {
+  accent-color: var(--umas-orange);
+  width: 1.15rem; height: 1.15rem;
+  border-color: var(--umas-outline);
+}
+input[type="checkbox"]:checked, input[type="radio"]:checked { background-color: var(--umas-blue); border-color: var(--umas-blue); }
+input:disabled, select:disabled, textarea:disabled { opacity: .65; cursor: not-allowed; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"],
+.errorlist + input, .is-invalid {
+  border-color: var(--umas-error) !important;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.18) !important;
+}
+.errorlist { color: var(--umas-error); font-size: .875rem; font-weight: 600; margin-top: .25rem; list-style: none; padding: 0; }
+label { color: var(--umas-ink); }
+
+/* ---------------------------------------------------------------------
+   Status messages (Django messages, inline alerts)
+   --------------------------------------------------------------------- */
+.alert-success, .alert-error, .alert-danger, .alert-info, .alert-warning, .alert-debug {
+  border: 1px solid transparent;
+  border-left-width: 5px;
+}
+.alert-success { background: var(--umas-success-bg) !important; color: var(--umas-success) !important; border-color: var(--umas-success); }
+.alert-error, .alert-danger { background: var(--umas-error-bg) !important; color: var(--umas-error) !important; border-color: var(--umas-error); }
+.alert-info, .alert-debug { background: var(--umas-info-bg) !important; color: var(--umas-blue) !important; border-color: var(--umas-blue); }
+.alert-warning { background: var(--umas-warning-bg) !important; color: var(--umas-warning) !important; border-color: var(--umas-warning); }
+
+/* ---------------------------------------------------------------------
+   Cards, tables
+   --------------------------------------------------------------------- */
+/* Widgets: white on a white page, separated by a clean 1px outline + soft shadow */
+main .bg-surface-container-lowest.rounded-xl,
+main .bg-surface-container-lowest.rounded-2xl,
+main .bg-surface-container-lowest.rounded-3xl,
+main .bg-white.rounded-xl,
+main .bg-white.rounded-2xl,
+main .bg-white.rounded-3xl {
+  border: 1px solid var(--umas-card-border) !important;
+  box-shadow: var(--umas-card-shadow) !important;
+}
+main a.bg-surface-container-lowest:hover,
+main a.bg-white:hover,
+main .bg-surface-container-lowest.group:hover {
+  border-color: var(--umas-card-border-hover) !important;
+}
+/* Existing faint borders become the same clean outline */
+.border-outline-variant\/10,
+.border-outline-variant\/15,
+.border-outline-variant\/20,
+.border-outline-variant\/30 { border-color: var(--umas-line) !important; }
+main .border-outline-variant\/10.rounded-2xl,
+main .border-outline-variant\/10.rounded-3xl,
+main .border-outline-variant\/20.rounded-2xl,
+main .border-outline-variant\/20.rounded-3xl { border-color: var(--umas-card-border) !important; }
+/* The content canvas is plain white like the widgets */
+main.umas-content { background-color: var(--umas-bg) !important; }
+
+table thead th { color: var(--umas-blue); }
+table thead { background-color: var(--umas-surface-100); }
+table tbody tr:hover { background-color: var(--umas-surface-100); }
+
+.umas-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.umas-table-scroll:focus-visible { outline: 3px solid var(--umas-focus); outline-offset: 2px; }
+
+/* Badges: orange counts / highlights */
+.umas-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5rem; height: 1.5rem; padding: 0 .4rem;
+  border-radius: 9999px; font-size: .75rem; font-weight: 800;
+  background: var(--umas-orange); color: var(--umas-ink);
+}
+
+/* ---------------------------------------------------------------------
+   Mobile (< 768px): touch targets, stacking
+   --------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  main button,
+  main a.px-4, main a.px-5, main a.px-6, main a.p-2, main button.p-2,
+  main [role="button"],
+  main input[type="submit"] {
+    min-height: var(--umas-tap);
+  }
+  main a.p-2, main button.p-2, main a.p-1, main button.p-1 { min-width: var(--umas-tap); }
+  main a.px-3.py-1, main button.px-3.py-1,
+  main a.px-4.py-2, main button.px-4.py-2 { min-height: var(--umas-tap); }
+  /* compact flex rows of actions should wrap */
+  main td .flex { flex-wrap: wrap; }
+  .umas-topbar { padding-top: .375rem !important; padding-bottom: .375rem !important; }
+  body { font-size: 1rem; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows high contrast */
+@media (forced-colors: active) {
+  .nav-link.is-active { outline: 2px solid CanvasText; }
+  .premium-gradient, .umas-btn-accent { border: 2px solid ButtonText; }
+}
+
+/* Skip-link target should not show a ring when focused programmatically */
+main[tabindex="-1"]:focus,
+main[tabindex="-1"]:focus-visible { outline: none !important; box-shadow: none !important; }
+
+/* Section labels inside the sidebar */
+.umas-sidebar nav > p { margin-top: 1.25rem; margin-bottom: .35rem; letter-spacing: .12em; }
+.umas-sidebar nav > p:first-child { margin-top: 0; }
+
+/* Top bar never wraps; the title truncates instead */
+.umas-topbar, .umas-topbar .flex { flex-wrap: nowrap !important; }
+.umas-topbar > div:first-child { min-width: 0; }
+@media (max-width: 767px) {
+  .umas-topbar > div:last-child { gap: 0 !important; }
+  .umas-topbar .h-8.w-\[1px\] { display: none; }
+}
+
+.filter-tab.active *, .filter-tab.bg-primary * { color: inherit !important; }
+.filter-tab.active .bg-white\/20, .filter-tab.bg-primary .bg-white\/20 { background: rgba(255, 255, 255, 0.6) !important; }
+.filter-tab { min-height: 2.5rem; }
+
+@media (max-width: 767px) {
+  main a.inline-flex, main a.flex.items-center, main button.inline-flex { min-height: var(--umas-tap); }
+}
+@media (max-width: 767px) {
+  .umas-topbar a, .umas-topbar button { min-height: var(--umas-tap); min-width: var(--umas-tap); }
+  .umas-topbar a.flex { justify-content: center; }
+}
+
+/* Same field surface for selects/textareas as for inputs (beats bg-* utilities) */
+select:not(.umas-keep-bg), textarea:not(.umas-keep-bg) { background-color: #FFFFFF; }
+@media (max-width: 767px) {
+  main td a, main td button { min-height: var(--umas-tap); min-width: var(--umas-tap); }
+}
+
+/* ---------- Live dashboards (umas-live.js) ---------- */
+.umas-live {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .75rem; font-weight: 600; letter-spacing: .02em;
+  color: #46464F; background: #F5F5FA; border: 1px solid var(--umas-card-border, #D9D8E6);
+  border-radius: 999px; padding: .3rem .75rem; margin: 0 0 1.25rem;
+}
+.umas-live-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #008a17; box-shadow: 0 0 0 0 rgba(0,138,23,.45); animation: umas-live-pulse 2s infinite; }
+.umas-live[data-state="error"] .umas-live-dot { background: #B3261E; animation: none; }
+@keyframes umas-live-pulse { 0% { box-shadow: 0 0 0 0 rgba(0,138,23,.45); } 70% { box-shadow: 0 0 0 6px rgba(0,138,23,0); } 100% { box-shadow: 0 0 0 0 rgba(0,138,23,0); } }
+.umas-stat-updated { animation: umas-stat-flash 1.2s ease-out; border-radius: .25rem; }
+@keyframes umas-stat-flash { 0% { background: rgba(255,78,2,.18); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .umas-live-dot, .umas-stat-updated { animation: none; } }
+
+.umas-chart-box { position: relative; height: 260px; }
+.umas-chart-box.is-tall { height: 320px; }
+.umas-chart-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; font-size: .875rem; color: #6B6B76; text-align: center; padding: 1rem;
+}
+.umas-chart-empty[hidden] { display: none; }
+.umas-chart-table { margin-top: 1rem; font-size: .8125rem; }
+.umas-chart-table > summary { cursor: pointer; color: #1400C3; font-weight: 600; width: fit-content; border-radius: .25rem; }
+.umas-chart-table-body { margin-top: .75rem; max-height: 260px; overflow: auto; }
+.umas-chart-table table { width: 100%; border-collapse: collapse; }
+.umas-chart-table th, .umas-chart-table td { padding: .4rem .6rem; border-bottom: 1px solid #ECEBF3; text-align: right; }
+.umas-chart-table th[scope="row"], .umas-chart-table thead th:first-child { text-align: left; font-weight: 500; }
+.umas-chart-table thead th { font-weight: 700; color: #46464F; background: #F5F5FA; position: sticky; top: 0; }

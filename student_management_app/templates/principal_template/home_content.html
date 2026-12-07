@@ -8,6 +8,7 @@
   <p class="text-on-surface-variant font-body mt-2 text-lg opacity-80">Real-time metrics for institutional oversight.
   </p>
 </header>
+{% include 'includes/dashboard_live.html' %}
 
 <!-- Bento Grid Metrics (Clickable) -->
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -23,7 +24,7 @@
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Student Body</p>
       <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">
-        {{ student_count }}</h3>
+        <span data-stat="student_count">{{ student_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Active Enrollment</span>
       <span
         class="text-[11px] font-label font-bold text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -46,7 +47,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Academic Faculty</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">
-        {{ staff_count }}</h3>
+        <span data-stat="staff_count">{{ staff_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Certified Staff</span>
       <span
         class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -67,8 +68,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Departments</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors">{{
-        department_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors"><span data-stat="department_count">{{ department_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Operational Units</span>
       <span
         class="text-[11px] font-label font-bold text-error mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">

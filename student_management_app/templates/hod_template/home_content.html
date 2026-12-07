@@ -7,6 +7,8 @@
   <h2 class="text-4xl font-extrabold text-on-surface font-headline tracking-tight">Administrative Dashboard</h2>
   <p class="text-on-surface-variant font-body mt-2 text-lg opacity-80">Institutional analytics, personnel metrics, and academic insights.</p>
 </header>
+{% if error %}<div class="mb-8 rounded-xl p-4 bg-error-container text-on-error-container" role="alert">{{ error }}</div>{% endif %}
+{% include 'includes/dashboard_live.html' %}
 
 <!-- Bento Grid Metrics (Clickable) -->
 <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -19,7 +21,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Total Students</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">{{ student_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors" data-stat="student_count">{{ student_count }}</h3>
       <span class="text-[11px] font-label font-bold text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage students</span>
         <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -36,7 +38,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Faculty Members</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">{{ staff_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors" data-stat="staff_count">{{ staff_count }}</h3>
       <span class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage faculty</span>
         <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -53,7 +55,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Departments</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-tertiary transition-colors">{{ department_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-tertiary transition-colors" data-stat="department_count">{{ department_count }}</h3>
       <span class="text-[11px] font-label font-bold text-tertiary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage departments</span>
         <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -70,7 +72,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Active Subjects</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors">{{ subject_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors" data-stat="subject_count">{{ subject_count }}</h3>
       <span class="text-[11px] font-label font-bold text-error mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <span>Manage subjects</span>
         <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -79,228 +81,57 @@
   </a>
 </section>
 
+<!-- Live attendance & leave summary -->
+<section class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8" aria-label="Attendance and leave summary">
+  <div class="bg-surface-container-lowest rounded-2xl p-6 flex items-center justify-between gap-4">
+    <div>
+      <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Overall Attendance</p>
+      <p class="text-3xl font-extrabold font-headline mt-1 text-on-surface"><span data-stat="attendance_rate" data-suffix="%">{{ attendance_rate }}%</span></p>
+      <p class="text-sm text-on-surface-variant mt-1">Across <span data-stat="attendance_records">{{ attendance_records }}</span> attendance marks</p>
+    </div>
+    <span class="material-symbols-outlined text-4xl text-secondary" aria-hidden="true">fact_check</span>
+  </div>
+  <a href="{% url 'student_leave_view' %}" class="bg-surface-container-lowest rounded-2xl p-6 flex items-center justify-between gap-4 no-underline hover:border-primary/40 transition-colors">
+    <div>
+      <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Pending Leave Requests</p>
+      <p class="text-3xl font-extrabold font-headline mt-1 text-on-surface" data-stat="pending_leaves">{{ pending_leaves }}</p>
+      <p class="text-sm text-on-surface-variant mt-1">Students and faculty, awaiting a decision</p>
+    </div>
+    <span class="material-symbols-outlined text-4xl text-tertiary" aria-hidden="true">event_busy</span>
+  </a>
+</section>
+
 <!-- Charts -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Staff vs Student Distribution</h4>
-    <canvas id="pieChart" style="min-height: 250px; height: 250px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-6" id="ch-people">Faculty vs Student Distribution</h3>
+    <div class="umas-chart-box"><canvas data-chart="staff_vs_students" aria-label="Faculty vs Student Distribution"></canvas></div>
   </div>
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Subjects per Department</h4>
-    <canvas id="donutChart" style="min-height: 250px; height: 250px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-6" id="ch-subj-dept">Subjects per Department</h3>
+    <div class="umas-chart-box"><canvas data-chart="subjects_per_department" aria-label="Subjects per Department" data-empty="No subjects have been added to departments yet."></canvas></div>
   </div>
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Student Enrollment by Dept</h4>
-    <canvas id="pieChart3" style="min-height: 250px; height: 250px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-6">Student Enrollment by Department</h3>
+    <div class="umas-chart-box"><canvas data-chart="students_per_department" aria-label="Student Enrollment by Department" data-empty="No students are assigned to classes yet."></canvas></div>
   </div>
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Student Enrollment by Subject</h4>
-    <canvas id="pieChart4" style="min-height: 250px; height: 250px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-1">Student Enrollment by Subject</h3>
+    <p class="text-sm text-on-surface-variant mb-5">Top subjects by enrolled students</p>
+    <div class="umas-chart-box"><canvas data-chart="students_per_subject" aria-label="Student Enrollment by Subject" data-empty="No subjects have enrolled students yet."></canvas></div>
   </div>
 </div>
 
 <div class="grid grid-cols-1 gap-8">
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Faculty Leaves vs Attendance</h4>
-    <canvas id="barChart1" style="min-height: 300px; height: 300px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-1">Faculty Sessions vs Leaves</h3>
+    <p class="text-sm text-on-surface-variant mb-5">Attendance sessions taken and approved leave requests per faculty member</p>
+    <div class="umas-chart-box is-tall"><canvas data-chart="faculty_sessions_leaves" aria-label="Faculty Sessions vs Leaves" data-empty="No faculty activity recorded yet."></canvas></div>
   </div>
-  <div class="bg-surface-container-lowest rounded-2xl p-8">
-    <h4 class="text-xl font-bold font-headline mb-6">Student Leaves vs Attendance</h4>
-    <canvas id="barChart2" style="min-height: 300px; height: 300px;"></canvas>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h3 class="text-xl font-bold font-headline mb-1">Student Attendance &amp; Leaves by Class</h3>
+    <p class="text-sm text-on-surface-variant mb-5">Present and absent marks, and approved student leaves</p>
+    <div class="umas-chart-box is-tall"><canvas data-chart="class_attendance_leaves" aria-label="Student Attendance and Leaves by Class" data-empty="No attendance has been recorded yet."></canvas></div>
   </div>
 </div>
 {% endblock main_content %}
-
-{% block custom_js %}
-<script>
-    $(document).ready(function(){
-            function createUniqueChartColors(count) {
-              return Array.from({ length: count }, function(_, index) {
-                var hue = Math.round((index * 360) / Math.max(count, 1));
-                return 'hsl(' + hue + ', 70%, 55%)';
-              });
-            }
-
-            var pieData        = {
-                  labels: [
-                      'Students',
-                      'Staffs'
-                  ],
-                  datasets: [
-                    {
-                      data: [{{ student_count }},{{ staff_count }}],
-                      backgroundColor : createUniqueChartColors(2),
-                      borderWidth: 0
-                    }
-                  ]
-             };
-
-            var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
-            var pieOptions     = {
-              maintainAspectRatio : false,
-              responsive : true,
-              plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
-            }
-            var pieChart = new Chart(pieChartCanvas, {
-              type: 'pie',
-              data: pieData,
-              options: pieOptions
-            });
-
-                var subject_count_list={{ subject_count_list }};
-                var department_name_list={{ department_name_list|safe }};
-                var donutChartCanvas = $('#donutChart').get(0).getContext('2d')
-                var donutData        = {
-                  labels:department_name_list,
-                  datasets: [
-                    {
-                      data: subject_count_list,
-                      backgroundColor : createUniqueChartColors(subject_count_list.length),
-                      borderWidth: 0
-                    }
-                  ]
-                }
-                var donutOptions     = {
-                  maintainAspectRatio : false,
-                  responsive : true,
-                  cutout: '65%',
-                  plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
-                }
-                var donutChart = new Chart(donutChartCanvas, {
-                  type: 'doughnut',
-                  data: donutData,
-                  options: donutOptions
-                });
-
-                var student_count_list_in_department={{ student_count_list_in_department }};
-
-                  var pieData2        = {
-                          labels:department_name_list,
-                          datasets: [
-                            {
-                              data: student_count_list_in_department,
-                              backgroundColor : createUniqueChartColors(student_count_list_in_department.length),
-                              borderWidth: 0
-                            }
-                          ]
-                     };
-
-                    var pieChartCanvas2 = $('#pieChart3').get(0).getContext('2d')
-                    var pieOptions2     = {
-                      maintainAspectRatio : false,
-                      responsive : true,
-                      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
-                    }
-                    var pieChart = new Chart(pieChartCanvas2, {
-                      type: 'pie',
-                      data: pieData2,
-                      options: pieOptions2
-                    });
-
-                var student_count_list_in_subject={{ student_count_list_in_subject }};
-                var subject_list={{ subject_list|safe }};
-
-                  var pieData3  = {
-                          labels:subject_list,
-                          datasets: [
-                            {
-                              data: student_count_list_in_subject,
-                              backgroundColor : createUniqueChartColors(student_count_list_in_subject.length),
-                              borderWidth: 0
-                            }
-                          ]
-                     };
-
-                    var pieChartCanvas3 = $('#pieChart4').get(0).getContext('2d')
-                    var pieOption3     = {
-                      maintainAspectRatio : false,
-                      responsive : true,
-                      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
-                    }
-                    var pieChart = new Chart(pieChartCanvas3, {
-                      type: 'pie',
-                      data: pieData3,
-                      options: pieOption3
-                    });
-
-                        var attendance_present_list_staff={{ attendance_present_list_staff }};
-                        var attendance_absent_list_staff={{ attendance_absent_list_staff }};
-                        var staff_name_list={{ staff_name_list|safe }};
-                        var barChartData = {
-                          labels  : staff_name_list,
-                          datasets: [
-                            {
-                              label               : 'Leaves',
-                              backgroundColor     : '#4343d5',
-                              borderRadius        : 8,
-                              data                : attendance_absent_list_staff
-                            },
-                            {
-                              label               : 'Attendance',
-                              backgroundColor     : 'rgba(67, 67, 213, 0.15)',
-                              borderRadius        : 8,
-                              data                : attendance_present_list_staff
-                            },
-                          ]
-                        }
-                        var barChartCanvas = $('#barChart1').get(0).getContext('2d')
-                        var temp0 = barChartData.datasets[0]
-                        var temp1 = barChartData.datasets[1]
-                        barChartData.datasets[0] = temp1
-                        barChartData.datasets[1] = temp0
-
-                        var barChartOptions = {
-                          responsive              : true,
-                          maintainAspectRatio     : false,
-                          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } },
-                          scales: { y: { grid: { display: false } }, x: { grid: { display: false } } }
-                        }
-
-                        var barChart = new Chart(barChartCanvas, {
-                          type: 'bar',
-                          data: barChartData,
-                          options: barChartOptions
-                        })
-
-                        var attendance_present_list_student={{ attendance_present_list_student }};
-                        var attendance_absent_list_student={{ attendance_absent_list_student }};
-                        var student_name_list={{ student_name_list|safe }};
-                        var barChartData2 = {
-                          labels  : student_name_list,
-                          datasets: [
-                            {
-                              label               : 'Leaves',
-                              backgroundColor     : '#006a66',
-                              borderRadius        : 8,
-                              data                : attendance_absent_list_student
-                            },
-                            {
-                              label               : 'Attendance',
-                              backgroundColor     : 'rgba(0, 106, 102, 0.15)',
-                              borderRadius        : 8,
-                              data                : attendance_present_list_student
-                            },
-                          ]
-                        }
-                        var barChartCanvas2 = $('#barChart2').get(0).getContext('2d')
-                        var temp02 = barChartData2.datasets[0]
-                        var temp12 = barChartData2.datasets[1]
-                        barChartData2.datasets[0] = temp12
-                        barChartData2.datasets[1] = temp02
-
-                        var barChartOptions2 = {
-                          responsive              : true,
-                          maintainAspectRatio     : false,
-                          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } },
-                          scales: { y: { grid: { display: false } }, x: { grid: { display: false } } }
-                        }
-
-                        var barChart2 = new Chart(barChartCanvas2, {
-                          type: 'bar',
-                          data: barChartData2,
-                          options: barChartOptions2
-                        })
-
-    });
-</script>
-{% endblock custom_js %}

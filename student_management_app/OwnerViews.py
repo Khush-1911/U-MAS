@@ -1,35 +1,13 @@
 from django.shortcuts import render, redirect
+from student_management_app.dashboard_stats import owner_stats
 from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponseRedirect
 from student_management_app.models import CustomUser, Institution, Staffs, Students, Department, Principal, CollegeAdmin, HOD
 
 def owner_home(request):
-    institutions = Institution.objects.all()
-    institution_count = institutions.count()
-    student_count = Students.objects.all().count()
-    staff_count = Staffs.objects.all().count()
-    department_count = Department.objects.all().count()
-
-    institution_name_list = []
-    student_count_list = []
-    staff_count_list = []
-
-    for inst in institutions:
-        institution_name_list.append(inst.name)
-        student_count_list.append(Students.objects.filter(admin__institution=inst).count())
-        staff_count_list.append(Staffs.objects.filter(admin__institution=inst).count())
-
-    context = {
-        "institution_count": institution_count,
-        "student_count": student_count,
-        "staff_count": staff_count,
-        "department_count": department_count,
-        "institution_name_list": institution_name_list,
-        "student_count_list": student_count_list,
-        "staff_count_list": staff_count_list,
-        "institutions": institutions
-    }
+    stats = owner_stats()
+    context = dict(stats["kpis"], dashboard_stats=stats)
     return render(request, "owner_template/home_content.html", context)
 
 def add_institution(request):

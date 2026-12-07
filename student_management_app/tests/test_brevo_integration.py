@@ -164,12 +164,54 @@ class BrevoBackendUnitTests(TestCase):
             self.assertTrue(mock_post.called)
             payload = mock_post.call_args[1]["json"]
             self.assertEqual(payload["subject"], "Campus Alert")
+            # One message with two To: addresses keeps Django semantics.
             self.assertEqual(
                 payload["to"],
                 [{"email": "student1@example.com"}, {"email": "staff1@example.com"}],
             )
             self.assertEqual(payload["htmlContent"], "<p>HTML body alert message</p>")
             self.assertEqual(payload["textContent"], "Plain body alert message")
+
+
+    @patch("student_management_app.brevo_service.requests.post")
+    def test_backend_batches_per_recipient_messages_privately(self, mock_post):
+        mock_post.return_value = MagicMock(status_code=201, text="{}")
+        with override_settings(
+            BREVO_API_KEY="xkeysib-backend-key",
+            BREVO_SENDER_EMAIL="admin@umas.edu",
+            BREVO_SENDER_NAME="UMAS Admin",
+        ):
+            messages = []
+            for address in ["a@example.com", "b@example.com", "c@example.com"]:
+                msg = EmailMultiAlternatives("Notice", "Body", "UMAS Admin <admin@umas.edu>", [address])
+                msg.attach_alternative("<p>Body</p>", "text/html")
+                messages.append(msg)
+
+            self.assertEqual(BrevoEmailBackend().send_messages(messages), 3)
+            self.assertEqual(mock_post.call_count, 1)
+            payload = mock_post.call_args[1]["json"]
+            self.assertNotIn("to", payload)
+            self.assertEqual(
+                payload["messageVersions"],
+                [
+                    {"to": [{"email": "a@example.com"}]},
+                    {"to": [{"email": "b@example.com"}]},
+                    {"to": [{"email": "c@example.com"}]},
+                ],
+            )
+
+    @patch("student_management_app.brevo_service.requests.post")
+    def test_ip_block_error_is_explained(self, mock_post):
+        mock_post.return_value = MagicMock(
+            status_code=401,
+            text='{"message":"We have detected you are using an unrecognised IP address 1.2.3.4","code":"unauthorized"}',
+        )
+        with override_settings(BREVO_API_KEY="xkeysib-k", BREVO_SENDER_EMAIL="s@umas.edu"):
+            with self.assertLogs("student_management_app.brevo_service", level="ERROR") as logs:
+                self.assertFalse(
+                    send_brevo_email(["x@example.com"], "S", text_content="T", fail_silently=True)
+                )
+        self.assertIn("Authorised IPs", "\n".join(logs.output))
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")

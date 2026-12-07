@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from student_management_app.dashboard_stats import collegeadmin_stats
 from django.contrib import messages
 from django.urls import reverse
 from django.http import HttpResponseRedirect
@@ -14,13 +15,8 @@ def collegeadmin_home(request):
         messages.error(request, "No institution assigned")
         return HttpResponseRedirect(reverse("show_login"))
 
-    student_count = Students.objects.filter(admin__institution=institution).count()
-    staff_count = Staffs.objects.filter(admin__institution=institution).count()
-
-    context = {
-        "student_count": student_count,
-        "staff_count": staff_count,
-    }
+    stats = collegeadmin_stats(institution)
+    context = dict(stats["kpis"], dashboard_stats=stats)
     return render(request, "collegeadmin_template/home_content.html", context)
 
 def collegeadmin_manage_students(request):

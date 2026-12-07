@@ -160,6 +160,7 @@ urlpatterns = [
     path('api/live-class/<int:room_id>/end', StaffViews.end_live_classroom_api, name="end_live_classroom_api"),
     path('api/live-class/<int:room_id>/snapshot', StaffViews.save_live_class_snapshot_api, name="save_live_class_snapshot_api"),
     path('api/live-class/<int:room_id>/state', views.live_class_room_state_api, name="live_class_room_state_api"),
+    path('api/dashboard-stats', views.dashboard_stats_api, name="dashboard_stats_api"),
 
                 #  Student URL Path
 

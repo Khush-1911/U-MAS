@@ -1,56 +1,56 @@
 {% load static %}
 <!-- SideNavBar -->
-<aside id="mobileSidebar" class="h-screen w-72 fixed left-0 top-0 z-50 bg-slate-50/95 backdrop-blur-2xl flex flex-col border-r border-slate-200/50 py-10 shadow-xl shadow-indigo-900/5 transition-transform duration-300 -translate-x-full md:translate-x-0">
+<aside id="mobileSidebar" aria-label="Sidebar" class="umas-sidebar h-screen w-72 fixed left-0 top-0 z-50 flex flex-col py-10 transition-transform duration-300 -translate-x-full md:translate-x-0">
   <!-- Mobile close button -->
-  <button class="md:hidden absolute top-4 right-4 p-2 rounded-xl text-slate-500 hover:bg-white/70 transition-colors" onclick="closeMobileSidebar()" aria-label="Close menu">
+  <button type="button" class="umas-sidebar-close md:hidden absolute top-3 right-3 rounded-xl transition-colors" onclick="closeMobileSidebar()" aria-label="Close menu">
     <span class="material-symbols-outlined">close</span>
   </button>
-  <div class="px-8 mb-12">
-    <h1 class="text-2xl font-black bg-gradient-to-br from-indigo-600 to-indigo-400 bg-clip-text text-transparent font-display">U-MAS</h1>
+  <div class="px-8 mb-8">
+    <p class="umas-brand text-2xl font-black font-display tracking-tight">U-MAS<span class="umas-brand-dot" aria-hidden="true">.</span></p>
     <p class="text-xs font-label text-on-surface-variant tracking-wider uppercase mt-1">College Suite</p>
   </div>
-  <nav class="flex-1 space-y-1 overflow-y-auto">
-    <p class="px-8 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2">Institutional Management</p>
+  <nav class="flex-1 space-y-1 overflow-y-auto" aria-label="Main navigation">
+    <p class="px-8 pt-2 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2">Institutional Management</p>
     {% url 'collegeadmin_home' as collegeadmin_home %}
-    <a class="{% if request.path == collegeadmin_home %}relative flex items-center gap-3 px-8 py-3 text-indigo-600 font-bold before:absolute before:left-0 before:h-6 before:w-1 before:bg-gradient-to-b before:from-indigo-600 before:to-indigo-400 before:rounded-r-full{% else %}flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300{% endif %} font-medium" href="{{ collegeadmin_home }}">
+    <a class="nav-link{% if request.path == collegeadmin_home %} is-active{% endif %}"{% if request.path == collegeadmin_home %} aria-current="page"{% endif %} href="{{ collegeadmin_home }}">
       <span class="material-symbols-outlined" {% if request.path == collegeadmin_home %}style="font-variation-settings: 'FILL' 1;"{% endif %}>dashboard</span>
       <span>Dashboard</span>
     </a>
 
     {% url 'collegeadmin_manage_students' as collegeadmin_manage_students %}
-    <a class="{% if request.path == collegeadmin_manage_students %}relative flex items-center gap-3 px-8 py-3 text-indigo-600 font-bold before:absolute before:left-0 before:h-6 before:w-1 before:bg-gradient-to-b before:from-indigo-600 before:to-indigo-400 before:rounded-r-full{% else %}flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300{% endif %} font-medium" href="{{ collegeadmin_manage_students }}">
+    <a class="nav-link{% if request.path == collegeadmin_manage_students %} is-active{% endif %}"{% if request.path == collegeadmin_manage_students %} aria-current="page"{% endif %} href="{{ collegeadmin_manage_students }}">
       <span class="material-symbols-outlined" {% if request.path == collegeadmin_manage_students %}style="font-variation-settings: 'FILL' 1;"{% endif %}>groups</span>
       <span>Students</span>
     </a>
 
     {% url 'collegeadmin_manage_staff' as collegeadmin_manage_staff %}
-    <a class="{% if request.path == collegeadmin_manage_staff %}relative flex items-center gap-3 px-8 py-3 text-indigo-600 font-bold before:absolute before:left-0 before:h-6 before:w-1 before:bg-gradient-to-b before:from-indigo-600 before:to-indigo-400 before:rounded-r-full{% else %}flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300{% endif %} font-medium" href="{{ collegeadmin_manage_staff }}">
+    <a class="nav-link{% if request.path == collegeadmin_manage_staff %} is-active{% endif %}"{% if request.path == collegeadmin_manage_staff %} aria-current="page"{% endif %} href="{{ collegeadmin_manage_staff }}">
       <span class="material-symbols-outlined" {% if request.path == collegeadmin_manage_staff %}style="font-variation-settings: 'FILL' 1;"{% endif %}>badge</span>
       <span>Faculty & Staff</span>
     </a>
 
-    <p class="px-8 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Academic Data</p>
+    <p class="px-8 pt-2 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Academic Data</p>
 
     {% url 'collegeadmin_manage_grades' as collegeadmin_manage_grades %}
-    <a class="{% if request.path == collegeadmin_manage_grades %}relative flex items-center gap-3 px-8 py-3 text-indigo-600 font-bold before:absolute before:left-0 before:h-6 before:w-1 before:bg-gradient-to-b before:from-indigo-600 before:to-indigo-400 before:rounded-r-full{% else %}flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300{% endif %} font-medium" href="{{ collegeadmin_manage_grades }}">
+    <a class="nav-link{% if request.path == collegeadmin_manage_grades %} is-active{% endif %}"{% if request.path == collegeadmin_manage_grades %} aria-current="page"{% endif %} href="{{ collegeadmin_manage_grades }}">
       <span class="material-symbols-outlined">upload_file</span>
       <span>Bulk Grade Upload</span>
     </a>
 
-    <p class="px-8 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Administration</p>
+    <p class="px-8 pt-2 text-[10px] font-label text-on-surface-variant uppercase tracking-widest mb-2 mt-6">Administration</p>
 
-    <a class="flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300 font-medium" href="{% url 'feature_coming_soon' %}">
+    <a class="nav-link" href="{% url 'feature_coming_soon' %}">
       <span class="material-symbols-outlined">settings</span>
       <span>College Settings</span>
     </a>
-    <a class="flex items-center gap-3 px-8 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300 font-medium" href="{% url 'feature_coming_soon' %}">
+    <a class="nav-link" href="{% url 'feature_coming_soon' %}">
       <span class="material-symbols-outlined">history</span>
       <span>Audit Logs</span>
     </a>
   </nav>
 
-  <div class="pt-6 border-t border-slate-200/50 px-2 space-y-1">
-    <a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-white/50 hover:text-indigo-600 transition-all duration-300 font-medium" href="{% url 'logout' %}">
+  <div class="umas-sidebar-footer pt-4 mt-2 space-y-1">
+    <a class="nav-link" href="{% url 'logout' %}">
       <span class="material-symbols-outlined">logout</span>
       <span>Logout</span>
     </a>

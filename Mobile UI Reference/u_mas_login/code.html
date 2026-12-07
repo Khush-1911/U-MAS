@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U-MAS — Academic Management Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white-primary': '#FFFFFF',
+        'academic-blue': '#1400C3',
+        'signal-orange': '#FF4E02',
+        'primary': '#1400C3',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#06006C',
+        'secondary': '#FF4E02',
+        'on-secondary': '#1B1B24',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5E1700',
+        'secondary-text': '#AE3200',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8F7FD',
+        'surface-container': '#F2EFFC',
+        'surface-container-high': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#464650',
+        'outline': '#767580',
+        'outline-variant': '#E4E1EE',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4D9',
+        'on-success-container': '#073514',
+        'warning': '#9A4A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE8',
+        'on-warning-container': '#3A0B00',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top U-MAS Brand Panel -->
+    <header class="bg-primary text-on-primary px-gutter-lg pt-gutter-xl pb-section rounded-b-xl">
+      <div class="flex items-center justify-between mb-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-surface text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary tracking-tight">U-MAS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Academic Management</span>
+          </div>
+        </div>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Portal v3</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary text-balance">Welcome Back</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container text-pretty">
+          Sign in with your institutional email to access your role dashboard.
+        </p>
+      </div>
+    </header>
+
+    <!-- Sign-in Card -->
+    <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <form id="login-form" class="flex flex-col gap-gutter-lg" onsubmit="handleLogin(event)">
+        <!-- Error Banner (hidden by default) -->
+        <div id="login-error" role="alert" class="hidden rounded-md bg-error-container text-on-error-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">error</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Invalid Login Details. Check your email or password.</span>
+        </div>
+
+        <!-- Institutional Email -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Institutional Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-headline-sm pointer-events-none">mail</span>
+            <input id="email-input" type="email" required autocomplete="email" placeholder="name@university.edu" inputmode="email" class="w-full min-h-[48px] pl-[44px] pr-gutter-md py-gutter-sm rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between">
+            <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <a href="#forgot-password" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Forgot Password?</a>
+          </div>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-headline-sm pointer-events-none">lock</span>
+            <input id="password-input" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full min-h-[48px] pl-[44px] pr-[48px] py-gutter-sm rounded-md bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            <button type="button" id="toggle-password" aria-label="Show password" onclick="togglePasswordVisibility()" class="absolute right-gutter-xs inline-flex items-center justify-center w-[40px] h-[40px] rounded-sm text-on-surface-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span id="eye-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden reCAPTCHA v3 token field -->
+        <input type="hidden" name="g-recaptcha-response" value="v3_token_pending">
+
+        <!-- Sign into Portal Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg w-full transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">Sign into Portal</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Role Routing Info Card -->
+      <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified_user</span>
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Role-Based Access</h2>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Your account automatically routes to your assigned suite—Student, Faculty, Department HOD, Principal, College Admin, Superuser, or Owner.
+        </p>
+      </section>
+    </main>
+
+    <!-- Footer Support & Bot Protection -->
+    <footer class="px-gutter-lg py-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm items-center text-center">
+      <a href="#it-support" class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-md min-h-[40px] px-gutter-md rounded-md hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-md">Contact IT Support</span>
+      </a>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        Protected by Google reCAPTCHA v3 • Email-based sign-in
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('password-input');
+      const icon = document.getElementById('eye-icon');
+      const btn = document.getElementById('toggle-password');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value.trim();
+      const err = document.getElementById('login-error');
+      if (!email.includes('@')) {
+        err.classList.remove('hidden');
+      } else {
+        err.classList.add('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

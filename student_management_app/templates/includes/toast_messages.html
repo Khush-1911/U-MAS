@@ -26,12 +26,12 @@
     opacity: 1;
     transform: translateY(0);
   }
-  .umas-toast.success { background: #1b8f4a; }
-  .umas-toast.error { background: #c73434; }
-  .umas-toast.warning { background: #c38a1a; }
-  .umas-toast.info { background: #1f6bbf; }
+  .umas-toast.success { background: #1B6B3A; }
+  .umas-toast.error { background: #B3261E; }
+  .umas-toast.warning { background: #8A5300; }
+  .umas-toast.info { background: #1400C3; }
 </style>
-<div class="umas-toast-wrap" id="umasToastWrap"></div>
+<div class="umas-toast-wrap" id="umasToastWrap" role="status" aria-live="polite"></div>
 <script>
   (function () {
     var wrap = document.getElementById("umasToastWrap");
@@ -46,6 +46,7 @@
 
       var toast = document.createElement("div");
       toast.className = "umas-toast " + tag;
+      if (tag === "error") toast.setAttribute("role", "alert");
       toast.textContent = item.text;
       wrap.appendChild(toast);
 

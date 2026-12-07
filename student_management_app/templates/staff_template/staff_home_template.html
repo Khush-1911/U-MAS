@@ -2,6 +2,62 @@
 {% block page_title %}Faculty Overview{% endblock page_title %}
 
 {% block main_content %}
+<div class="umas-live-row">{% include 'includes/dashboard_live.html' %}</div>
+<!-- ===== Mobile layout (Mobile UI Reference: faculty_suite_home) ===== -->
+<div class="m-page md:hidden">
+  <section class="m-section">
+    <div class="flex flex-col gap-1">
+      <p class="m-eyebrow">Faculty Suite{% if subject_count %} &bull; {{ subject_count }} Subject{{ subject_count|pluralize }}{% endif %}</p>
+      <h2 class="m-h1">{{ request.user.get_full_name|default:request.user.username }}</h2>
+    </div>
+    <div class="m-grid-2">
+      <a class="m-btn m-btn-primary" href="{% url 'staff_take_attendance' %}"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span><span>Mark Attendance</span></a>
+      <a class="m-btn m-btn-accent" href="{% url 'start_live_classroom' %}"><span class="material-symbols-outlined" aria-hidden="true">videocam</span><span>Start Live Class</span></a>
+    </div>
+  </section>
+
+  <section class="m-grid-2" aria-label="Faculty summary">
+    <a class="m-kpi" href="{% url 'staff_students_under_me' %}">
+      <span class="m-kpi-label">Mentored Students</span>
+      <span class="m-kpi-value is-primary" data-stat="students_count">{{ students_count }}</span>
+      <span class="m-kpi-sub">Assigned to you</span>
+    </a>
+    <div class="m-kpi">
+      <span class="m-kpi-label">Subjects Taught</span>
+      <span class="m-kpi-value" data-stat="subject_count">{{ subject_count }}</span>
+      <span class="m-kpi-sub">This term</span>
+    </div>
+    <a class="m-kpi" href="{% url 'staff_update_attendance' %}">
+      <span class="m-kpi-label">Sessions Taken</span>
+      <span class="m-kpi-value" data-stat="attendance_count">{{ attendance_count }}</span>
+      <span class="m-kpi-sub">Attendance records</span>
+    </a>
+    <a class="m-kpi" href="{% url 'staff_apply_leave' %}">
+      <span class="m-kpi-label">Approved Leaves</span>
+      <span class="m-kpi-value is-success" data-stat="leave_count">{{ leave_count }}</span>
+      <span class="m-kpi-sub">Leave requests</span>
+    </a>
+  </section>
+
+  <section class="m-card" aria-labelledby="m-subj-title">
+    <div class="m-section-head">
+      <h3 class="m-h2" id="m-subj-title">Sessions by Subject</h3>
+      <a class="m-link" href="{% url 'staff_update_attendance' %}">Registry</a>
+    </div>
+    <div class="m-bars" id="mSubjectBars"><p class="m-small">No sessions recorded yet.</p></div>
+  </section>
+
+  <section class="m-card" aria-labelledby="m-mentee-title">
+    <div class="m-section-head">
+      <h3 class="m-h2" id="m-mentee-title">Students Under Me</h3>
+      <a class="m-link" href="{% url 'staff_students_under_me' %}">Notify All</a>
+    </div>
+    <div class="m-list" id="mMenteeList"><p class="m-small m-empty">No students are assigned to you yet.</p></div>
+  </section>
+</div>
+
+<!-- ===== Laptop layout ===== -->
+<div class="hidden md:block">
 <!-- Header Section -->
 <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
   <div>
@@ -25,7 +81,7 @@
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Mentees</p>
       <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-primary transition-colors">
-        {{ students_count }}</h3>
+        <span data-stat="students_count">{{ students_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Assigned Students</span>
       <span
         class="text-[11px] font-label font-bold text-primary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -48,7 +104,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Attendance Logs</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-secondary transition-colors">
-        {{ attendance_count }}</h3>
+        <span data-stat="attendance_count">{{ attendance_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Lifetime Records</span>
       <span
         class="text-[11px] font-label font-bold text-secondary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -71,7 +127,7 @@
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Leave Status</p>
       <h3
         class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-tertiary transition-colors">
-        {{ leave_count }}</h3>
+        <span data-stat="leave_count">{{ leave_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Approved Requests</span>
       <span
         class="text-[11px] font-label font-bold text-tertiary mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -92,8 +148,7 @@
     </div>
     <div class="mt-8">
       <p class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Active Subjects</p>
-      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors">{{
-        subject_count }}</h3>
+      <h3 class="text-4xl font-extrabold font-headline mt-1 text-on-surface group-hover:text-error transition-colors"><span data-stat="subject_count">{{ subject_count }}</span></h3>
       <span class="text-xs text-on-surface-variant font-body mt-2 block">Curated Courses</span>
       <span
         class="text-[11px] font-label font-bold text-error mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -104,18 +159,62 @@
   </a>
 </section>
 
-<!-- Activity Section -->
-<div class="bg-surface-container-lowest rounded-2xl p-8">
-  <div class="flex justify-between items-center mb-8">
-    <div>
-      <h4 class="text-xl font-bold font-headline">Recent Academic Activity</h4>
-      <p class="text-sm text-on-surface-variant font-body">Monitor your departmental contributions and student progress.
-      </p>
-    </div>
+<!-- Live faculty analytics -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h4 class="text-xl font-bold font-headline">Sessions by Subject</h4>
+    <p class="text-sm text-on-surface-variant font-body mb-6">Attendance sessions you have taken per subject.</p>
+    <div class="umas-chart-box"><canvas data-chart="sessions_by_subject" aria-label="Sessions by subject" data-empty="No attendance sessions taken yet."></canvas></div>
   </div>
-  <div class="py-12 text-center text-on-surface-variant">
-    <span class="material-symbols-outlined text-6xl opacity-30 mb-4 block">analytics</span>
-    <p class="font-body">Advanced faculty analytics are being calculated...</p>
+  <div class="bg-surface-container-lowest rounded-2xl p-8" data-chart-card>
+    <h4 class="text-xl font-bold font-headline">Mentee Attendance</h4>
+    <p class="text-sm text-on-surface-variant font-body mb-6">Present and absent marks for students you mentor &bull; <span data-stat="mentee_attendance_rate" data-suffix="%">{{ mentee_attendance_rate }}%</span> attendance overall.</p>
+    <div class="umas-chart-box"><canvas data-chart="mentee_attendance" aria-label="Mentee attendance" data-empty="No attendance recorded for your mentees yet."></canvas></div>
   </div>
 </div>
+</div>
 {% endblock main_content %}
+
+{% block custom_js %}
+<script>
+  /* Mobile widgets, redrawn on every live refresh (umas-live.js fires umas:stats) */
+  document.addEventListener("umas:stats", function (e) {
+    var lists = (e.detail && e.detail.lists) || {};
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+
+    /* Sessions per subject, scaled to the busiest subject */
+    var subjects = lists.subjects || [];
+    var bars = document.getElementById("mSubjectBars");
+    if (bars) {
+      bars.innerHTML = "";
+      if (!subjects.length) bars.appendChild(el("p", "m-small", "No subjects assigned yet."));
+      var max = Math.max.apply(null, subjects.map(function (s) { return s.sessions; }).concat([1]));
+      subjects.forEach(function (s) {
+        var pct = Math.round((s.sessions / max) * 100);
+        var row = el("div", "m-bar-row"), head = el("div", "m-bar-head");
+        head.appendChild(el("span", "", s.name));
+        head.appendChild(el("span", "m-mono", s.sessions + (s.sessions === 1 ? " session" : " sessions")));
+        var track = el("div", "m-bar-track"); track.setAttribute("aria-hidden", "true");
+        var fill = el("div", "m-bar-fill"); fill.style.width = pct + "%";
+        track.appendChild(fill); row.appendChild(head); row.appendChild(track); bars.appendChild(row);
+      });
+    }
+
+    /* Mentees with present / absent counts */
+    var mentees = lists.mentees || [];
+    var list = document.getElementById("mMenteeList");
+    if (list) {
+      list.innerHTML = "";
+      if (!mentees.length) list.appendChild(el("p", "m-small m-empty", "No students are assigned to you yet."));
+      mentees.forEach(function (m) {
+        var item = el("div", "m-list-item");
+        item.appendChild(el("span", "m-list-title", m.name));
+        var chips = el("div", "flex items-center gap-2");
+        var p = el("span", "m-chip is-success", m.present + " P"); p.setAttribute("aria-label", m.present + " present");
+        var a = el("span", "m-chip is-error", m.absent + " A"); a.setAttribute("aria-label", m.absent + " absent");
+        chips.appendChild(p); chips.appendChild(a); item.appendChild(chips); list.appendChild(item);
+      });
+    }
+  });
+</script>
+{% endblock custom_js %}
