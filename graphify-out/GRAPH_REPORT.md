@@ -1,12 +1,12 @@
 # Graph Report - U-MAS  (2026-12-07)
 
 ## Corpus Check
-- 2714 files · ~8,413,339 words
+- 2715 files · ~8,413,865 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 9951 nodes · 34218 edges · 139 communities detected
-- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 6558 edges (avg confidence: 0.79)
+- 9968 nodes · 34283 edges · 138 communities detected
+- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 6602 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -71,7 +71,7 @@
 - [[_COMMUNITY_Community 58|Community 58]]
 - [[_COMMUNITY_Community 59|Community 59]]
 - [[_COMMUNITY_Community 60|Community 60]]
-- [[_COMMUNITY_Community 61|Community 61]]
+- [[_COMMUNITY_Community 62|Community 62]]
 - [[_COMMUNITY_Community 63|Community 63]]
 - [[_COMMUNITY_Community 64|Community 64]]
 - [[_COMMUNITY_Community 65|Community 65]]
@@ -131,7 +131,7 @@
 - [[_COMMUNITY_Community 119|Community 119]]
 - [[_COMMUNITY_Community 120|Community 120]]
 - [[_COMMUNITY_Community 121|Community 121]]
-- [[_COMMUNITY_Community 122|Community 122]]
+- [[_COMMUNITY_Community 123|Community 123]]
 - [[_COMMUNITY_Community 124|Community 124]]
 - [[_COMMUNITY_Community 125|Community 125]]
 - [[_COMMUNITY_Community 126|Community 126]]
@@ -145,15 +145,14 @@
 - [[_COMMUNITY_Community 134|Community 134]]
 - [[_COMMUNITY_Community 135|Community 135]]
 - [[_COMMUNITY_Community 136|Community 136]]
-- [[_COMMUNITY_Community 137|Community 137]]
+- [[_COMMUNITY_Community 2045|Community 2045]]
 - [[_COMMUNITY_Community 2046|Community 2046]]
 - [[_COMMUNITY_Community 2047|Community 2047]]
-- [[_COMMUNITY_Community 2048|Community 2048]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `indexOf()` - 344 edges
 2. `apply()` - 340 edges
-3. `get()` - 294 edges
+3. `get()` - 295 edges
 4. `replace()` - 259 edges
 5. `filter()` - 211 edges
 6. `concat()` - 176 edges
@@ -163,14 +162,14 @@
 10. `ToUpperCase()` - 132 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `staff_manage_student()` --calls--> `info()`  [INFERRED]
-  student_management_app/StaffViews.py → /Users/buntie/Desktop/Project ETC/U-MAS/static/datatables-select/js/dataTables.select.js
-- `DecoratedClass()` --calls--> `apply()`  [INFERRED]
-  /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js → student_management_app/static/ui/umas-live.js
-- `SingleSelection()` --calls--> `apply()`  [INFERRED]
-  /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js → student_management_app/static/ui/umas-live.js
-- `MultipleSelection()` --calls--> `apply()`  [INFERRED]
-  /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js → student_management_app/static/ui/umas-live.js
+- `apply()` --calls--> `r()`  [INFERRED]
+  student_management_app/static/ui/umas-live.js → /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.min.js
+- `apply()` --calls--> `DecoratedClass()`  [INFERRED]
+  student_management_app/static/ui/umas-live.js → /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js
+- `apply()` --calls--> `SingleSelection()`  [INFERRED]
+  student_management_app/static/ui/umas-live.js → /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js
+- `apply()` --calls--> `MultipleSelection()`  [INFERRED]
+  student_management_app/static/ui/umas-live.js → /Users/buntie/Desktop/Project ETC/U-MAS/static/admin/js/vendor/select2/select2.full.js
 - `student_profile()` --calls--> `get()`  [INFERRED]
   student_management_app/StudentViews.py → /Users/buntie/Desktop/Project ETC/U-MAS/static/plugins/pdfmake/pdfmake.js
 
@@ -178,251 +177,251 @@
 
 ### Community 0 - "Community 0"
 Cohesion: 0.01
-Nodes (750): r(), t(), reduce(), AATLayoutEngine(), AATLookupTable(), AATMorxProcessor(), AATStateMachine(), addAll() (+742 more)
+Nodes (750): createNewSlider(), defineBridget(), getPositionPercentages(), b(), c(), e(), noop(), vt() (+742 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.01
-Nodes (387): AbstractUser, BaseCommand, BaseEmailBackend, filter(), handleFormReset(), handleInputChange(), ChoiceField, Command (+379 more)
+Nodes (388): AbstractUser, BaseCommand, BaseEmailBackend, filter(), handleFormReset(), handleInputChange(), ChoiceField, Command (+380 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.01
-Nodes (494): format(), buildDayTable(), compareDaySegCols(), DayBgRow(), DayGrid(), DayGridDateProfileGenerator(), DayGridEventRenderer(), DayGridFillRenderer() (+486 more)
+Nodes (485): start(), buildDayTable(), compareDaySegCols(), DayBgRow(), DayGrid(), DayGridDateProfileGenerator(), DayGridEventRenderer(), DayGridFillRenderer() (+477 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.02
-Nodes (404): updateConfig(), updateConfig(), abs(), absCeil(), absFloor(), absRound(), abstract(), add$1() (+396 more)
+Nodes (372): dismissDeleteRelatedObjectPopup(), updateRelatedObjectLinks(), bindEvents(), BootstrapDualListbox(), changeSelectionState(), clearSelections(), formatString(), c() (+364 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.02
-Nodes (333): updateRelatedObjectLinks(), extend(), map(), _addNumericSort(), _fnAddColumn(), _fnAddData(), _fnAddOptionsHtml(), _fnAddTr() (+325 more)
+Nodes (405): updateConfig(), updateConfig(), abs(), absCeil(), absFloor(), absRound(), abstract(), add$1() (+397 more)
 
 ### Community 5 - "Community 5"
+Cohesion: 0.03
+Nodes (325): warn(), applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), clockwise(), computeAutoPlacement(), computeStyle() (+317 more)
+
+### Community 6 - "Community 6"
 Cohesion: 0.02
 Nodes (322): toDate(), valueOf(), addDays(), addDurations(), addEvent(), addMs(), addSources(), addToHash() (+314 more)
 
-### Community 6 - "Community 6"
-Cohesion: 0.03
-Nodes (298): abs(), absCeil(), absFloor(), absRound(), add$1(), addFormatToken(), addParseToken(), addRegexToken() (+290 more)
-
 ### Community 7 - "Community 7"
-Cohesion: 0.02
-Nodes (235): bindEvents(), BootstrapDualListbox(), changeSelectionState(), clearSelections(), formatString(), c(), d(), e() (+227 more)
+Cohesion: 0.03
+Nodes (285): hide(), Alert(), allowedAttribute(), Button(), Carousel(), Collapse(), _createClass(), _defineProperties() (+277 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.03
-Nodes (272): hide(), Alert(), allowedAttribute(), Button(), Carousel(), Collapse(), _createClass(), _defineProperties() (+264 more)
+Nodes (298): abs(), absCeil(), absFloor(), absRound(), add$1(), addFormatToken(), addParseToken(), addRegexToken() (+290 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.03
-Nodes (225): p(), v(), a(), at(), e(), f(), ft(), I() (+217 more)
+Cohesion: 0.04
+Nodes (209): max(), _(), a(), ae(), ai(), an(), At(), b() (+201 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.04
-Nodes (194): warn(), _(), a(), ae(), b(), be(), c(), ce() (+186 more)
+Cohesion: 0.05
+Nodes (198): _(), a(), Ae(), an(), at(), b(), be(), bt() (+190 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.05
-Nodes (199): _(), a(), Ae(), an(), at(), b(), be(), bt() (+191 more)
+Cohesion: 0.03
+Nodes (186): accumulate(), adler32(), arrayLikeToArrayLike(), arrayLikeToString(), ArrayReader(), bi_flush(), bi_reverse(), bi_windup() (+178 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.04
-Nodes (197): max(), _(), a(), ae(), ai(), an(), At(), b() (+189 more)
+Cohesion: 0.03
+Nodes (154): D(), e(), F(), ha(), ia(), K(), ka(), L() (+146 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.06
-Nodes (171): createNewSlider(), defineBridget(), getPositionPercentages(), noop(), toString(), removeListener(), guid(), affectedCheckboxes() (+163 more)
+Cohesion: 0.04
+Nodes (156): A(), Ae(), at(), b(), be(), bt(), ce(), ct() (+148 more)
 
 ### Community 14 - "Community 14"
+Cohesion: 0.06
+Nodes (153): toString(), removeListener(), guid(), alignDigits(), autoEscape(), buildPostMask(), alignDigits(), autoEscape() (+145 more)
+
+### Community 15 - "Community 15"
 Cohesion: 0.04
 Nodes (159): abstract(), addListener(), addResizeListener(), adjustPointPositionForLabelHeight(), arrayUnique(), boundingRects(), buildGraph(), buildLayoutBoxes() (+151 more)
 
-### Community 15 - "Community 15"
-Cohesion: 0.05
-Nodes (152): A(), b(), c(), D(), e(), i(), l(), n() (+144 more)
-
 ### Community 16 - "Community 16"
-Cohesion: 0.05
-Nodes (148): accumulate(), adler32(), arrayLikeToArrayLike(), arrayLikeToString(), ArrayReader(), bi_flush(), bi_reverse(), bi_windup() (+140 more)
+Cohesion: 0.06
+Nodes (144): DependencyLib(), getWindow(), indexOf(), isArraylike(), isValidElement(), isWindow(), isArrayLike(), actualDisplay() (+136 more)
 
 ### Community 17 - "Community 17"
-Cohesion: 0.04
-Nodes (141): D(), e(), F(), ha(), ia(), K(), ka(), L() (+133 more)
+Cohesion: 0.05
+Nodes (138): ToUpperCase(), addCellInfoToVirtual(), adjustStartPoint(), AirPopover(), all(), ancestor(), and(), appendChildNodes() (+130 more)
 
 ### Community 18 - "Community 18"
-Cohesion: 0.07
-Nodes (136): DependencyLib(), getWindow(), indexOf(), isArraylike(), isValidElement(), isWindow(), isArrayLike(), actualDisplay() (+128 more)
-
-### Community 19 - "Community 19"
-Cohesion: 0.04
-Nodes (89): a(), b(), c(), d(), e(), f(), g(), h() (+81 more)
-
-### Community 20 - "Community 20"
 Cohesion: 0.05
 Nodes (137): addCellInfoToVirtual(), adjustStartPoint(), AirPopover(), all(), ancestor(), and(), appendChildNodes(), attachEvents() (+129 more)
 
+### Community 19 - "Community 19"
+Cohesion: 0.04
+Nodes (128): FastClick(), AjaxAdapter(), AllowClear(), ArrayAdapter(), AttachBody(), AttachContainer(), BaseAdapter(), BaseConstructor() (+120 more)
+
+### Community 20 - "Community 20"
+Cohesion: 0.04
+Nodes (118): preventDefault(), BootstrapSwitch(), _classCallCheck(), defineProperties(), getClasses(), _interopRequireDefault(), c(), d() (+110 more)
+
 ### Community 21 - "Community 21"
-Cohesion: 0.06
-Nodes (125): addPopupIndex(), dismissAddRelatedObjectPopup(), dismissChangeRelatedObjectPopup(), dismissChildPopups(), dismissDeleteRelatedObjectPopup(), dismissRelatedLookupPopup(), removePopupIndex(), showAdminPopup() (+117 more)
+Cohesion: 0.04
+Nodes (82): a(), b(), c(), d(), e(), f(), g(), h() (+74 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.07
-Nodes (106): a(), b(), c(), d(), G(), h(), i(), j() (+98 more)
+Cohesion: 0.05
+Nodes (95): a(), at(), c(), e(), f(), ft(), i(), l() (+87 more)
 
 ### Community 23 - "Community 23"
 Cohesion: 0.08
 Nodes (111): _(), _a(), Aa(), ad(), Ae(), an(), b(), be() (+103 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.07
-Nodes (108): Animation(), base3(), bezlen(), cacher(), catmullRom2bezier(), clone(), clrToString(), CubicBezierAtTime() (+100 more)
-
-### Community 25 - "Community 25"
 Cohesion: 0.09
 Nodes (110): $(), a(), ae(), ar(), at(), b(), be(), bt() (+102 more)
+
+### Community 25 - "Community 25"
+Cohesion: 0.08
+Nodes (107): Animation(), base3(), bezlen(), cacher(), catmullRom2bezier(), clone(), clrToString(), CubicBezierAtTime() (+99 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.07
 Nodes (72): _init(), _classCallCheck(), DateTimePicker(), defineProperties(), _inherits(), _possibleConstructorReturn(), TempusDominusBootstrap4(), CheckboxField() (+64 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.08
-Nodes (72): a(), ae(), bn(), Bt(), c(), ce(), ee(), fe() (+64 more)
+Cohesion: 0.12
+Nodes (70): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+62 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.11
-Nodes (64): applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), clockwise(), computeAutoPlacement(), computeStyle(), destroy() (+56 more)
+Cohesion: 0.09
+Nodes (64): addNamespace(), addNamespacesAndStylesheet(), appendFill(), appendStroke(), assertImageIsValid(), bezierCurveTo(), bind(), buildStyle() (+56 more)
 
 ### Community 29 - "Community 29"
 Cohesion: 0.09
 Nodes (69): addCombinator(), addGetHookIf(), addHandle(), adjustCSS(), adoptValue(), assert(), boxModelAdjustment(), buildFragment() (+61 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.13
-Nodes (65): applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), clockwise(), computeAutoPlacement(), computeStyle(), defineProperties() (+57 more)
+Cohesion: 0.11
+Nodes (64): applyStyle(), applyStyleOnLoad(), arrow(), attachToScrollParents(), clockwise(), computeAutoPlacement(), computeStyle(), destroy() (+56 more)
 
 ### Community 31 - "Community 31"
+Cohesion: 0.09
+Nodes (63): a(), ae(), bn(), Bt(), c(), ce(), ee(), fe() (+55 more)
+
+### Community 32 - "Community 32"
+Cohesion: 0.1
+Nodes (58): addPopupIndex(), dismissAddRelatedObjectPopup(), dismissChangeRelatedObjectPopup(), dismissChildPopups(), dismissRelatedLookupPopup(), removePopupIndex(), showAdminPopup(), showRelatedObjectLookupPopup() (+50 more)
+
+### Community 33 - "Community 33"
 Cohesion: 0.11
 Nodes (55): eifelerRegelAppliesToNumber(), format(), forms(), isFunction(), lastNumber(), mutation(), numberAsNoun(), plural() (+47 more)
 
-### Community 32 - "Community 32"
-Cohesion: 0.12
-Nodes (45): e(), t(), cellRange(), clear(), disableMouseSelection(), enabled(), enableMouseSelection(), eventTrigger() (+37 more)
-
-### Community 33 - "Community 33"
+### Community 34 - "Community 34"
 Cohesion: 0.18
 Nodes (45): cloneInline(), _(), a(), b(), be(), c(), ce(), d() (+37 more)
 
-### Community 34 - "Community 34"
+### Community 35 - "Community 35"
 Cohesion: 0.11
 Nodes (49): AjaxAdapter(), AllowClear(), ArrayAdapter(), AttachBody(), BaseAdapter(), BaseConstructor(), BaseSelection(), callDep() (+41 more)
 
-### Community 35 - "Community 35"
-Cohesion: 0.07
-Nodes (39): isRegExp(), addMatch(), asXRegExp(), augment(), buildAstral(), cacheAstral(), cacheInvertedBmp(), charCode() (+31 more)
-
 ### Community 36 - "Community 36"
-Cohesion: 0.17
-Nodes (45): Ae(), B(), be(), C(), ce(), de(), e(), Ee() (+37 more)
+Cohesion: 0.18
+Nodes (44): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+36 more)
 
 ### Community 37 - "Community 37"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (44): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+36 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.17
-Nodes (44): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+36 more)
+Cohesion: 0.09
+Nodes (29): r(), t(), AjaxMonitor(), Bar(), ctor(), DocumentMonitor(), ElementMonitor(), ElementTracker() (+21 more)
 
 ### Community 39 - "Community 39"
 Cohesion: 0.18
-Nodes (44): attachToScrollParents(), computeAutoPlacement(), find(), findCommonOffsetParent(), findIndex(), getArea(), getBordersSize(), getBoundaries() (+36 more)
-
-### Community 40 - "Community 40"
-Cohesion: 0.18
 Nodes (36): AddonHandler(), assertArray(), buildGraph(), clamp(), _classCallCheck(), Color(), ColorHandler(), ColorItem() (+28 more)
 
-### Community 41 - "Community 41"
+### Community 40 - "Community 40"
 Cohesion: 0.16
 Nodes (35): Ae(), b(), be(), ca(), D(), de(), ea(), fe() (+27 more)
 
+### Community 41 - "Community 41"
+Cohesion: 0.36
+Nodes (24): a(), b(), c(), d(), G(), h(), i(), j() (+16 more)
+
 ### Community 42 - "Community 42"
-Cohesion: 0.24
-Nodes (26): a(), aa(), ac(), af(), B(), c(), D(), E() (+18 more)
+Cohesion: 0.37
+Nodes (24): a(), b(), c(), d(), G(), h(), i(), j() (+16 more)
 
 ### Community 43 - "Community 43"
 Cohesion: 0.21
 Nodes (24): Calendar, CalendarComponent, CmdFormatter, Component, DateComponent, DateEnv, DateProfileGenerator, DayHeader (+16 more)
 
 ### Community 44 - "Community 44"
+Cohesion: 0.26
+Nodes (12): analyseMask(), getTokenizer(), isDateInRange(), isValidDate(), analyseMask(), getTokenizer(), isDateInRange(), isValidDate() (+4 more)
+
+### Community 45 - "Community 45"
 Cohesion: 0.34
 Nodes (12): AutoScroller, ElementMirror, ElementScrollGeomCache, ExternalDraggable, ExternalElementDragging, FeaturefulElementDragging, HitDragging, InferredElementDragging (+4 more)
 
-### Community 45 - "Community 45"
+### Community 46 - "Community 46"
 Cohesion: 0.41
 Nodes (9): DayBgRow, DayGrid, DayGridEventRenderer, DayGridSlicer, DayGridView, DayTile, DayTileEventRenderer, Popover (+1 more)
 
-### Community 46 - "Community 46"
+### Community 47 - "Community 47"
 Cohesion: 0.53
 Nodes (7): categoriesTickGenerator(), getNextIndex(), init(), processDatapoints(), processRawData(), setupCategoriesForAxis(), transformPointsOnAxis()
 
-### Community 47 - "Community 47"
+### Community 48 - "Community 48"
 Cohesion: 0.56
 Nodes (6): DependencyLib(), getWindow(), indexOf(), isArraylike(), isValidElement(), isWindow()
 
-### Community 48 - "Community 48"
-Cohesion: 0.56
-Nodes (6): analyseMask(), getTokenizer(), isDateInRange(), isValidDate(), pad(), parse()
-
 ### Community 49 - "Community 49"
-Cohesion: 0.56
-Nodes (6): analyseMask(), getTokenizer(), isDateInRange(), isValidDate(), pad(), parse()
+Cohesion: 0.68
+Nodes (5): dateGenerator(), floorInBase(), formatDate(), init(), makeUtcWrapper()
 
 ### Community 50 - "Community 50"
 Cohesion: 0.68
 Nodes (5): dateGenerator(), floorInBase(), formatDate(), init(), makeUtcWrapper()
 
 ### Community 51 - "Community 51"
-Cohesion: 0.68
-Nodes (5): dateGenerator(), floorInBase(), formatDate(), init(), makeUtcWrapper()
-
-### Community 52 - "Community 52"
 Cohesion: 0.54
 Nodes (5): AllDaySplitter, SimpleTimeGrid, TimeGrid, TimeGridSlicer, TimeGridView
 
-### Community 53 - "Community 53"
+### Community 52 - "Community 52"
 Cohesion: 0.68
 Nodes (5): forms(), special(), translate(), translateSeconds(), translateSingular()
 
-### Community 54 - "Community 54"
+### Community 53 - "Community 53"
 Cohesion: 0.64
 Nodes (5): lastNumber(), mutation(), relativeTimeWithMutation(), softMutation(), specialMutationForYears()
 
-### Community 55 - "Community 55"
+### Community 54 - "Community 54"
 Cohesion: 0.67
 Nodes (4): format(), relativeSeconds(), relativeTimeWithPlural(), relativeTimeWithSingular()
 
-### Community 56 - "Community 56"
+### Community 55 - "Community 55"
 Cohesion: 0.29
 Nodes (1): Filterizr
 
-### Community 57 - "Community 57"
+### Community 56 - "Community 56"
 Cohesion: 0.6
 Nodes (3): drawSeries(), init(), processRawData()
+
+### Community 57 - "Community 57"
+Cohesion: 0.67
+Nodes (3): indexOf(), isArraylike(), isWindow()
 
 ### Community 58 - "Community 58"
+Cohesion: 0.67
+Nodes (3): indexOf(), isArraylike(), isWindow()
+
+### Community 59 - "Community 59"
+Cohesion: 0.6
+Nodes (3): fnArraySwitch(), fnDomSwitch(), fnInvertKeyValues()
+
+### Community 60 - "Community 60"
 Cohesion: 0.6
 Nodes (3): drawSeries(), init(), processRawData()
 
-### Community 59 - "Community 59"
-Cohesion: 0.67
-Nodes (3): indexOf(), isArraylike(), isWindow()
-
-### Community 60 - "Community 60"
-Cohesion: 0.67
-Nodes (3): indexOf(), isArraylike(), isWindow()
-
-### Community 61 - "Community 61"
-Cohesion: 0.6
-Nodes (3): fnArraySwitch(), fnDomSwitch(), fnInvertKeyValues()
+### Community 62 - "Community 62"
+Cohesion: 0.7
+Nodes (2): plural(), translate()
 
 ### Community 63 - "Community 63"
 Cohesion: 0.7
@@ -430,11 +429,11 @@ Nodes (2): plural(), translate()
 
 ### Community 64 - "Community 64"
 Cohesion: 0.7
-Nodes (2): plural(), translate()
+Nodes (2): translate(), verbalNumber()
 
 ### Community 65 - "Community 65"
 Cohesion: 0.7
-Nodes (2): translate(), verbalNumber()
+Nodes (2): plural(), relativeTimeWithPlural()
 
 ### Community 66 - "Community 66"
 Cohesion: 0.7
@@ -442,15 +441,15 @@ Nodes (2): plural(), relativeTimeWithPlural()
 
 ### Community 67 - "Community 67"
 Cohesion: 0.7
-Nodes (2): plural(), relativeTimeWithPlural()
+Nodes (2): plural(), translate()
 
 ### Community 68 - "Community 68"
-Cohesion: 0.7
-Nodes (2): plural(), translate()
+Cohesion: 0.4
+Nodes (1): e()
 
 ### Community 69 - "Community 69"
 Cohesion: 0.4
-Nodes (1): e()
+Nodes (1): n()
 
 ### Community 70 - "Community 70"
 Cohesion: 0.4
@@ -462,39 +461,39 @@ Nodes (1): n()
 
 ### Community 72 - "Community 72"
 Cohesion: 0.4
-Nodes (1): n()
+Nodes (1): e()
 
 ### Community 73 - "Community 73"
 Cohesion: 0.4
-Nodes (1): e()
+Nodes (1): n()
 
 ### Community 74 - "Community 74"
 Cohesion: 0.4
-Nodes (1): n()
+Nodes (1): e()
 
 ### Community 75 - "Community 75"
 Cohesion: 0.4
-Nodes (1): e()
+Nodes (1): n()
 
 ### Community 76 - "Community 76"
 Cohesion: 0.4
 Nodes (1): n()
 
 ### Community 77 - "Community 77"
-Cohesion: 0.4
-Nodes (1): n()
-
-### Community 78 - "Community 78"
 Cohesion: 0.6
 Nodes (2): r(), t()
 
-### Community 79 - "Community 79"
+### Community 78 - "Community 78"
 Cohesion: 0.6
 Nodes (2): _childNodes(), _childNodesRestore()
 
-### Community 80 - "Community 80"
+### Community 79 - "Community 79"
 Cohesion: 0.5
 Nodes (2): MiddlewareMixin, LoginCheckMiddleWare
+
+### Community 80 - "Community 80"
+Cohesion: 0.5
+Nodes (2): AppConfig, StudentManagementAppConfig
 
 ### Community 81 - "Community 81"
 Cohesion: 0.5
@@ -658,11 +657,11 @@ Nodes (1): Packer
 
 ### Community 121 - "Community 121"
 Cohesion: 0.67
-Nodes (2): AppConfig, StudentManagementAppConfig
-
-### Community 122 - "Community 122"
-Cohesion: 0.67
 Nodes (1): Django settings for student_management_system project.  Generated by 'django-adm
+
+### Community 123 - "Community 123"
+Cohesion: 1.0
+Nodes (1): Migration
 
 ### Community 124 - "Community 124"
 Cohesion: 1.0
@@ -714,64 +713,62 @@ Nodes (1): Migration
 
 ### Community 136 - "Community 136"
 Cohesion: 1.0
-Nodes (1): Migration
-
-### Community 137 - "Community 137"
-Cohesion: 1.0
 Nodes (1): WSGI config for student_management_system project.  It exposes the WSGI callable
 
-### Community 2046 - "Community 2046"
+### Community 2045 - "Community 2045"
 Cohesion: 1.0
 Nodes (1): Send a transactional email using the Brevo (Sendinblue) v3 REST API.          Ar
 
-### Community 2047 - "Community 2047"
+### Community 2046 - "Community 2046"
 Cohesion: 1.0
 Nodes (1): Custom Django EmailBackend that dispatches emails via Brevo (Sendinblue) REST AP
 
-### Community 2048 - "Community 2048"
+### Community 2047 - "Community 2047"
 Cohesion: 1.0
 Nodes (1): Send one or more EmailMessage objects via Brevo.         Returns the number of s
 
 ## Knowledge Gaps
-- **37 isolated node(s):** `Meta`, `OwnerProfile`, `Timetable`, `Extract clean Brevo API key handling raw xkeysib keys, JSON, or base64 JSON.`, `Return configured sender name and email for Brevo.` (+32 more)
+- **39 isolated node(s):** `Meta`, `OwnerProfile`, `Timetable`, `Extract clean Brevo API key handling raw xkeysib keys, JSON, or base64 JSON.`, `Return configured sender name and email for Brevo.` (+34 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 56`** (7 nodes): `Filterizr`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`
+- **Thin community `Community 55`** (7 nodes): `Filterizr`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`, `Filterizr.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 63`** (5 nodes): `plural()`, `translate()`, `pl.js`, `pl.js`, `pl.js`
+- **Thin community `Community 62`** (5 nodes): `plural()`, `translate()`, `pl.js`, `pl.js`, `pl.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 64`** (5 nodes): `plural()`, `translate()`, `is.js`, `is.js`, `is.js`
+- **Thin community `Community 63`** (5 nodes): `plural()`, `translate()`, `is.js`, `is.js`, `is.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 65`** (5 nodes): `translate()`, `verbalNumber()`, `fi.js`, `fi.js`, `fi.js`
+- **Thin community `Community 64`** (5 nodes): `translate()`, `verbalNumber()`, `fi.js`, `fi.js`, `fi.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 66`** (5 nodes): `plural()`, `relativeTimeWithPlural()`, `ru.js`, `ru.js`, `ru.js`
+- **Thin community `Community 65`** (5 nodes): `plural()`, `relativeTimeWithPlural()`, `ru.js`, `ru.js`, `ru.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 67`** (5 nodes): `plural()`, `relativeTimeWithPlural()`, `be.js`, `be.js`, `be.js`
+- **Thin community `Community 66`** (5 nodes): `plural()`, `relativeTimeWithPlural()`, `be.js`, `be.js`, `be.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 68`** (5 nodes): `plural()`, `translate()`, `cs.js`, `cs.js`, `cs.js`
+- **Thin community `Community 67`** (5 nodes): `plural()`, `translate()`, `cs.js`, `cs.js`, `cs.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 69`** (5 nodes): `e()`, `lv.js`, `lv.js`, `lv.js`, `lv.js`
+- **Thin community `Community 68`** (5 nodes): `e()`, `lv.js`, `lv.js`, `lv.js`, `lv.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 70`** (5 nodes): `n()`, `hr.js`, `hr.js`, `hr.js`, `hr.js`
+- **Thin community `Community 69`** (5 nodes): `n()`, `hr.js`, `hr.js`, `hr.js`, `hr.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 71`** (5 nodes): `n()`, `ru.js`, `ru.js`, `ru.js`, `ru.js`
+- **Thin community `Community 70`** (5 nodes): `n()`, `ru.js`, `ru.js`, `ru.js`, `ru.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 72`** (5 nodes): `n()`, `sr-Cyrl.js`, `sr-Cyrl.js`, `sr-Cyrl.js`, `sr-Cyrl.js`
+- **Thin community `Community 71`** (5 nodes): `n()`, `sr-Cyrl.js`, `sr-Cyrl.js`, `sr-Cyrl.js`, `sr-Cyrl.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 73`** (5 nodes): `e()`, `bs.js`, `bs.js`, `bs.js`, `bs.js`
+- **Thin community `Community 72`** (5 nodes): `e()`, `bs.js`, `bs.js`, `bs.js`, `bs.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 74`** (5 nodes): `n()`, `uk.js`, `uk.js`, `uk.js`, `uk.js`
+- **Thin community `Community 73`** (5 nodes): `n()`, `uk.js`, `uk.js`, `uk.js`, `uk.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 75`** (5 nodes): `e()`, `cs.js`, `cs.js`, `cs.js`, `cs.js`
+- **Thin community `Community 74`** (5 nodes): `e()`, `cs.js`, `cs.js`, `cs.js`, `cs.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 76`** (5 nodes): `n()`, `sr.js`, `sr.js`, `sr.js`, `sr.js`
+- **Thin community `Community 75`** (5 nodes): `n()`, `sr.js`, `sr.js`, `sr.js`, `sr.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 77`** (5 nodes): `n()`, `lt.js`, `lt.js`, `lt.js`, `lt.js`
+- **Thin community `Community 76`** (5 nodes): `n()`, `lt.js`, `lt.js`, `lt.js`, `lt.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 78`** (5 nodes): `r()`, `t()`, `dataTables.responsive.min.js`, `dataTables.responsive.min.js`, `dataTables.responsive.min.js`
+- **Thin community `Community 77`** (5 nodes): `r()`, `t()`, `dataTables.responsive.min.js`, `dataTables.responsive.min.js`, `dataTables.responsive.min.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 79`** (5 nodes): `_childNodes()`, `_childNodesRestore()`, `dataTables.responsive.js`, `dataTables.responsive.js`, `dataTables.responsive.js`
+- **Thin community `Community 78`** (5 nodes): `_childNodes()`, `_childNodesRestore()`, `dataTables.responsive.js`, `dataTables.responsive.js`, `dataTables.responsive.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 80`** (4 nodes): `MiddlewareMixin`, `LoginCheckMiddleWare`, `.process_view()`, `LoginCheckMiddleWare.py`
+- **Thin community `Community 79`** (4 nodes): `MiddlewareMixin`, `LoginCheckMiddleWare`, `.process_view()`, `LoginCheckMiddleWare.py`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 80`** (4 nodes): `AppConfig`, `apps.py`, `StudentManagementAppConfig`, `.ready()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 81`** (4 nodes): `init()`, `jquery.flot.fillbetween.min.js`, `jquery.flot.fillbetween.min.js`, `jquery.flot.fillbetween.min.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -853,59 +850,57 @@ Nodes (1): Send one or more EmailMessage objects via Brevo.         Returns the 
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 120`** (4 nodes): `Packer`, `Packer.d.ts`, `Packer.d.ts`, `Packer.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 121`** (3 nodes): `AppConfig`, `StudentManagementAppConfig`, `apps.py`
+- **Thin community `Community 121`** (3 nodes): `settings.py`, `Django settings for student_management_system project.  Generated by 'django-adm`, `_split_csv_env()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 122`** (3 nodes): `settings.py`, `Django settings for student_management_system project.  Generated by 'django-adm`, `_split_csv_env()`
+- **Thin community `Community 123`** (2 nodes): `Migration`, `0005_alter_customuser_email_alter_customuser_id.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 124`** (2 nodes): `Migration`, `0005_alter_customuser_email_alter_customuser_id.py`
+- **Thin community `Community 124`** (2 nodes): `Migration`, `0012_notification_student_read_state.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 125`** (2 nodes): `Migration`, `0012_notification_student_read_state.py`
+- **Thin community `Community 125`** (2 nodes): `Migration`, `0011_merge_20260408_1651.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 126`** (2 nodes): `Migration`, `0011_merge_20260408_1651.py`
+- **Thin community `Community 126`** (2 nodes): `Migration`, `0018_notificationstaffs_is_read_notificationhod.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 127`** (2 nodes): `Migration`, `0018_notificationstaffs_is_read_notificationhod.py`
+- **Thin community `Community 127`** (2 nodes): `Migration`, `0007_live_class_upgrade.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 128`** (2 nodes): `Migration`, `0007_live_class_upgrade.py`
+- **Thin community `Community 128`** (2 nodes): `Migration`, `0016_classmodel_collegeadmin_department_hod_institution_and_more.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 129`** (2 nodes): `Migration`, `0016_classmodel_collegeadmin_department_hod_institution_and_more.py`
+- **Thin community `Community 129`** (2 nodes): `Migration`, `0003_alter_customuser_first_name.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 130`** (2 nodes): `Migration`, `0003_alter_customuser_first_name.py`
+- **Thin community `Community 130`** (2 nodes): `Migration`, `0006_alter_customuser_id.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 131`** (2 nodes): `Migration`, `0006_alter_customuser_id.py`
+- **Thin community `Community 131`** (2 nodes): `Migration`, `0002_onlineclassroom.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 132`** (2 nodes): `Migration`, `0002_onlineclassroom.py`
+- **Thin community `Community 132`** (2 nodes): `Migration`, `0001_initial.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 133`** (2 nodes): `Migration`, `0001_initial.py`
+- **Thin community `Community 133`** (2 nodes): `Migration`, `0017_alter_semestermodel_managers.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 134`** (2 nodes): `Migration`, `0017_alter_semestermodel_managers.py`
+- **Thin community `Community 134`** (2 nodes): `Migration`, `0014_semester_refactor.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 135`** (2 nodes): `Migration`, `0014_semester_refactor.py`
+- **Thin community `Community 135`** (2 nodes): `Migration`, `0004_alter_customuser_id.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 136`** (2 nodes): `Migration`, `0004_alter_customuser_id.py`
+- **Thin community `Community 136`** (2 nodes): `WSGI config for student_management_system project.  It exposes the WSGI callable`, `wsgi.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 137`** (2 nodes): `WSGI config for student_management_system project.  It exposes the WSGI callable`, `wsgi.py`
+- **Thin community `Community 2045`** (1 nodes): `Send a transactional email using the Brevo (Sendinblue) v3 REST API.          Ar`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 2046`** (1 nodes): `Send a transactional email using the Brevo (Sendinblue) v3 REST API.          Ar`
+- **Thin community `Community 2046`** (1 nodes): `Custom Django EmailBackend that dispatches emails via Brevo (Sendinblue) REST AP`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 2047`** (1 nodes): `Custom Django EmailBackend that dispatches emails via Brevo (Sendinblue) REST AP`
-  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 2048`** (1 nodes): `Send one or more EmailMessage objects via Brevo.         Returns the number of s`
+- **Thin community `Community 2047`** (1 nodes): `Send one or more EmailMessage objects via Brevo.         Returns the number of s`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `apply()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 26`, `Community 27`, `Community 29`, `Community 34`, `Community 36`, `Community 42`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **Why does `indexOf()` connect `Community 10` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 27`, `Community 28`, `Community 29`, `Community 30`, `Community 31`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 37`, `Community 38`, `Community 39`, `Community 40`, `Community 42`, `Community 48`, `Community 49`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Why does `get()` connect `Community 1` to `Community 0`, `Community 34`, `Community 36`, `Community 7`, `Community 40`, `Community 9`, `Community 11`, `Community 13`, `Community 15`, `Community 17`, `Community 18`, `Community 21`, `Community 26`, `Community 29`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `indexOf()` connect `Community 5` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 27`, `Community 28`, `Community 29`, `Community 30`, `Community 31`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 37`, `Community 38`, `Community 39`, `Community 41`, `Community 42`, `Community 44`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `apply()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`, `Community 8`, `Community 9`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 15`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 23`, `Community 24`, `Community 25`, `Community 26`, `Community 28`, `Community 29`, `Community 31`, `Community 32`, `Community 35`, `Community 38`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `get()` connect `Community 1` to `Community 0`, `Community 32`, `Community 35`, `Community 38`, `Community 39`, `Community 7`, `Community 9`, `Community 10`, `Community 12`, `Community 13`, `Community 14`, `Community 16`, `Community 19`, `Community 20`, `Community 22`, `Community 26`, `Community 29`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Are the 340 inferred relationships involving `indexOf()` (e.g. with `refresh()` and `getRgbHslContent()`) actually correct?**
   _`indexOf()` has 340 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 336 inferred relationships involving `apply()` (e.g. with `enhanceSidebar()` and `bind()`) actually correct?**
   _`apply()` has 336 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 286 inferred relationships involving `get()` (e.g. with `student_home()` and `join_class_room()`) actually correct?**
-  _`get()` has 286 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 287 inferred relationships involving `get()` (e.g. with `student_home()` and `join_class_room()`) actually correct?**
+  _`get()` has 287 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 248 inferred relationships involving `replace()` (e.g. with `migrate_file()` and `render_notification_email_html()`) actually correct?**
   _`replace()` has 248 INFERRED edges - model-reasoned connections that need verification._

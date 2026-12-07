@@ -15,6 +15,9 @@ services:
           property: connectionString
       - key: DJANGO_ALLOWED_HOSTS
         value: "localhost,127.0.0.1" # Render external hostname added automatically in settings.py
+      # Mail goes through the Brevo HTTPS API. Do not set EMAIL_BACKEND here or in
+      # the dashboard: Render blocks outbound SMTP, and without BREVO_API_KEY mail
+      # is only written to files. Check with: python manage.py check_brevo
       - key: BREVO_API_KEY
         sync: false # set the secret value in the Render dashboard
       - key: BREVO_SENDER_EMAIL

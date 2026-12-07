@@ -168,12 +168,12 @@ BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
 BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "umas.notification@11042440.brevosend.com").strip()
 BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "U-MAS University").strip()
 
-DEFAULT_EMAIL_BACKEND = (
-    "student_management_app.brevo_backend.BrevoEmailBackend"
-    if BREVO_API_KEY
-    else "django.core.mail.backends.filebased.EmailBackend"
-)
-EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", DEFAULT_EMAIL_BACKEND)
+from student_management_app.email_config import resolve_email_backend  # noqa: E402
+
+# Problems found here are logged at startup and on every send attempt (see
+# StudentManagementAppConfig.ready and notification_utils), so a misconfigured
+# server says why mail is not going out instead of failing silently.
+EMAIL_BACKEND, EMAIL_CONFIG_PROBLEMS = resolve_email_backend(os.environ, DEBUG)
 
 if EMAIL_BACKEND == "django.core.mail.backends.smtp.EmailBackend":
     EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp-relay.brevo.com")

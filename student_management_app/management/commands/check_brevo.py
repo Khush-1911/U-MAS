@@ -22,10 +22,12 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.stdout.write(f"EMAIL_BACKEND      : {settings.EMAIL_BACKEND}")
+        for problem in getattr(settings, "EMAIL_CONFIG_PROBLEMS", []):
+            self.stdout.write(self.style.WARNING(f"Config problem     : {problem}"))
         api_key = get_brevo_api_key()
         if not api_key:
             raise CommandError("BREVO_API_KEY is not set in this environment.")
-        self.stdout.write(f"BREVO_API_KEY      : {api_key[:8]}... ({len(api_key)} chars)")
+        self.stdout.write(f"BREVO_API_KEY      : set ({len(api_key)} chars)")
         if not api_key.startswith("xkeysib-"):
             self.stdout.write(self.style.WARNING(
                 "API key does not start with 'xkeysib-'. Use a v3 API key, not an SMTP key."

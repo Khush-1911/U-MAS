@@ -397,3 +397,66 @@ class NotificationDispatchIntegrationTests(TestCase):
         self.assertGreaterEqual(len(mail.outbox), 1)
         all_recipients = [addr for msg in mail.outbox for addr in msg.to]
         self.assertIn("student.personal@example.com", all_recipients)
+
+
+class EmailBackendResolutionTests(TestCase):
+    """settings.EMAIL_BACKEND selection (student_management_app.email_config)."""
+
+    def resolve(self, debug=False, **env):
+        from student_management_app.email_config import resolve_email_backend
+
+        return resolve_email_backend(env, debug)
+
+    def test_brevo_key_selects_brevo_api_backend(self):
+        backend, problems = self.resolve(BREVO_API_KEY="xkeysib-k")
+        self.assertEqual(backend, "student_management_app.brevo_backend.BrevoEmailBackend")
+        self.assertEqual(problems, [])
+
+    def test_leftover_smtp_backend_is_replaced_by_brevo_api(self):
+        backend, problems = self.resolve(
+            BREVO_API_KEY="xkeysib-k",
+            EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+        )
+        self.assertEqual(backend, "student_management_app.brevo_backend.BrevoEmailBackend")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("SMTP", problems[0])
+
+    def test_smtp_can_be_forced(self):
+        backend, problems = self.resolve(
+            BREVO_API_KEY="xkeysib-k",
+            EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend",
+            EMAIL_FORCE_SMTP="true",
+        )
+        self.assertEqual(backend, "django.core.mail.backends.smtp.EmailBackend")
+        self.assertEqual(problems, [])
+
+    def test_missing_key_in_production_is_reported(self):
+        backend, problems = self.resolve(debug=False)
+        self.assertEqual(backend, "django.core.mail.backends.filebased.EmailBackend")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("BREVO_API_KEY is not set", problems[0])
+
+    def test_missing_key_in_development_is_fine(self):
+        backend, problems = self.resolve(debug=True)
+        self.assertEqual(backend, "django.core.mail.backends.filebased.EmailBackend")
+        self.assertEqual(problems, [])
+
+    def test_explicit_non_delivering_backend_in_production_is_reported(self):
+        backend, problems = self.resolve(
+            BREVO_API_KEY="xkeysib-k",
+            EMAIL_BACKEND="django.core.mail.backends.console.EmailBackend",
+        )
+        self.assertEqual(backend, "django.core.mail.backends.console.EmailBackend")
+        self.assertIn("does not deliver email", problems[0])
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        EMAIL_CONFIG_PROBLEMS=["BREVO_API_KEY is not set, so outgoing email is written to files"],
+    )
+    def test_config_problem_is_logged_when_notification_email_is_sent(self):
+        user = CustomUser.objects.create_user(
+            username="cfg-warn", email="cfg-warn@example.com", password="x", user_type=1
+        )
+        with self.assertLogs("student_management_app.notification_utils", level="WARNING") as logs:
+            send_user_notification_emails([user], sender_name="Admin", title="T", message="M")
+        self.assertIn("BREVO_API_KEY is not set", "\n".join(logs.output))

@@ -131,6 +131,9 @@ def _send_notification_emails(
         email_message.attach_alternative(html_body, "text/html")
         email_messages.append(email_message)
 
+    for problem in getattr(settings, "EMAIL_CONFIG_PROBLEMS", []):
+        logger.warning("Email configuration: %s", problem)
+
     try:
         sent = get_connection(fail_silently=False).send_messages(email_messages) or 0
     except Exception as exc:
@@ -150,6 +153,13 @@ def _send_notification_emails(
             title,
             sent,
             len(email_messages),
+        )
+    else:
+        logger.info(
+            "Notification email '%s' handed to %s for %d recipient(s).",
+            title,
+            getattr(settings, "EMAIL_BACKEND", "?"),
+            sent,
         )
     return sent
 
